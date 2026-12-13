@@ -17,10 +17,22 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "companies.json"
 EXTRA = ROOT / "companies_extra.json"
 
+# job lists whose entries link straight to company job boards
 SOURCES = [
     "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json",
     "https://raw.githubusercontent.com/SimplifyJobs/Summer2026-Internships/dev/.github/scripts/listings.json",
+    "https://raw.githubusercontent.com/SimplifyJobs/Summer2025-Internships/dev/.github/scripts/listings.json",
+    "https://raw.githubusercontent.com/vanshb03/New-Grad-2027/dev/.github/scripts/listings.json",
+    "https://raw.githubusercontent.com/vanshb03/Summer2026-Internships/dev/.github/scripts/listings.json",
 ]
+# README pages: every job-board link in the text is used
+README_SOURCES = [
+    "https://raw.githubusercontent.com/speedyapply/2026-SWE-College-Jobs/main/README.md",
+    "https://raw.githubusercontent.com/speedyapply/2027-SWE-College-Jobs/main/README.md",
+    "https://raw.githubusercontent.com/speedyapply/2026-AI-College-Jobs/main/README.md",
+    "https://raw.githubusercontent.com/speedyapply/2027-AI-College-Jobs/main/README.md",
+]
+DISCOVERED = ROOT / "companies_discovered.json"  # written by discover_startups.py
 
 PATTERNS = [
     ("greenhouse", re.compile(r"(?:job-)?boards(?:\.eu)?\.greenhouse\.io/(?:embed/job_app\?for=)?([A-Za-z0-9_-]+)")),
@@ -53,25 +65,42 @@ def board_from_url(url):
     return None
 
 
+def fetch(url):
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return r.read().decode("utf-8", "replace")
+
+
 def main():
     boards = {}
+
+    def add(b, name):
+        if b:
+            b["name"] = (name or b.get("slug") or b.get("tenant") or "").strip()
+            boards.setdefault(b["id"], b)
+
     for src in SOURCES:
         try:
-            with urllib.request.urlopen(src, timeout=60) as r:
-                listings = json.load(r)
-        except Exception as e:  # keep going with the other source
+            listings = json.loads(fetch(src))
+        except Exception as e:  # keep going with the other sources
             print(f"could not load {src}: {e}", file=sys.stderr)
             continue
         for item in listings:
-            b = board_from_url(item.get("url", ""))
-            if not b:
-                continue
-            b["name"] = (item.get("company_name") or b.get("slug") or b.get("tenant")).strip()
-            boards.setdefault(b["id"], b)
+            add(board_from_url(item.get("url", "")), item.get("company_name"))
 
-    if EXTRA.exists():
-        for b in json.loads(EXTRA.read_text()):
-            boards[b["id"]] = b
+    for src in README_SOURCES:
+        try:
+            text = fetch(src)
+        except Exception as e:
+            print(f"could not load {src}: {e}", file=sys.stderr)
+            continue
+        for url in re.findall(r"https?://[^\s)\"'<>|\]]+", text):
+            b = board_from_url(url)
+            add(b, b and (b.get("slug") or b.get("tenant")))
+
+    for extra in (DISCOVERED, EXTRA):
+        if extra.exists():
+            for b in json.loads(extra.read_text()):
+                boards[b["id"]] = b
 
     if not boards:
         sys.exit("No companies found, keeping the old companies.json")
