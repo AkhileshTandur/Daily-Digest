@@ -2,7 +2,7 @@ name: refresh company list
 
 on:
   schedule:
-    - cron: "17 9 * * 0"     # Sundays
+    - cron: "17 9 * * *"     # every day
   workflow_dispatch:
 
 permissions:
