@@ -1,38 +1,73 @@
-import json, re, urllib.request, urllib.error
+import json, re, urllib.request, urllib.error, time
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
       "Accept-Language": "en-US,en;q=0.9"}
-def get(name, url, data=None, headers=None, pat=None):
+
+
+def get(url, data=None, headers=None):
     h = dict(UA); h.update(headers or {})
+    req = urllib.request.Request(url, data=data.encode() if data else None, headers=h)
     try:
-        req = urllib.request.Request(url, data=data.encode() if data else None, headers=h)
         with urllib.request.urlopen(req, timeout=25) as r:
-            body = r.read().decode("utf-8", "replace"); code = r.status
+            return r.status, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", "replace")[:300]; code = e.code
-    except Exception as e:
-        print(f"== {name}: ERROR {type(e).__name__} {e}"); return
-    hits = re.findall(pat, body)[:5] if pat else []
-    print(f"== {name}: HTTP {code}, {len(body)} bytes, matches={len(re.findall(pat, body)) if pat else '-'}")
-    print("   sample:", hits if hits else body[:400].replace("\n", " "))
-get("google html", "https://www.google.com/about/careers/applications/jobs/results/?location=United%20States&target_level=EARLY&sort_by=date",
-    pat=r"jobs/results/(\d{6,}-[a-z0-9-]+)")
-get("google api v3", "https://careers.google.com/api/v3/search/?location=United%20States&page_size=20&sort_by=date&target_level=EARLY")
-get("ms gcs", "https://gcsservices.careers.microsoft.com/search/api/v1/search?l=en_us&pg=1&pgSz=20&o=Recent&flt=true&lc=United%20States",
-    pat=r'"title":"([^"]+)"')
-get("ms eightfold", "https://apply.careers.microsoft.com/api/apply/v2/jobs?domain=microsoft.com&start=0&num=20&location=United%20States&sort_by=timestamp",
-    pat=r'"name":"([^"]+)"')
-get("ms pcsx", "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&location=United%20States&start=0&sort_by=timestamp",
-    pat=r'"name":"([^"]+)"')
-get("apple html", "https://jobs.apple.com/en-us/search?location=united-states-USA&sort=newest", pat=r'/en-us/details/(\d+[^"]*)')
-get("apple api", "https://jobs.apple.com/api/role/search",
-    data=json.dumps({"query": "", "filters": {"postingpostLocation": ["postLocation-USA"]}, "page": 1, "locale": "en-us", "sort": "newest"}),
-    headers={"Content-Type": "application/json"}, pat=r'"postingTitle":"([^"]+)"')
-get("apple api v1", "https://jobs.apple.com/api/v1/search",
-    data=json.dumps({"query": "", "filters": {"locations": ["postLocation-USA"]}, "page": 1, "locale": "en-us", "sort": "newest", "format": {"longDate": "MMMM D, YYYY", "mediumDate": "MMM D, YYYY"}}),
-    headers={"Content-Type": "application/json"}, pat=r'"postingTitle":"([^"]+)"')
-get("meta html", "https://www.metacareers.com/jobs?sort_by_new=true&offices[0]=North%20America", pat=r'/jobs/(\d{10,})')
-get("meta v2", "https://www.metacareers.com/jobsearch?sort_by_new=true", pat=r'/(?:v2/)?jobs/(\d{10,})')
-get("linkedin guest", "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=new%20grad%20software%20engineer&location=United%20States&f_TPR=r3600&start=0",
-    pat=r'urn:li:jobPosting:(\d+)')
-get("linkedin guest2", "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=entry%20level%20data&location=United%20States&f_TPR=r3600&f_E=2&start=0",
-    pat=r'base-search-card__title">\s*([^<]+)')
+        return e.code, e.read().decode("utf-8", "replace")
+
+
+def show(name, x):
+    print(f"== {name}:", str(x)[:1800].replace("\n", " "))
+
+
+# Apple
+c, b = get("https://jobs.apple.com/api/v1/search",
+           json.dumps({"query": "", "filters": {"locations": ["postLocation-USA"]}, "page": 1, "locale": "en-us",
+                       "sort": "newest", "format": {"longDate": "MMMM D, YYYY", "mediumDate": "MMM D, YYYY"}}),
+           {"Content-Type": "application/json"})
+try:
+    d = json.loads(b)
+    show("apple top", list(d.keys()))
+    res = d.get("res", d)
+    show("apple res keys", list(res.keys()))
+    sr = res.get("searchResults") or []
+    show("apple count", (len(sr), res.get("totalRecords")))
+    show("apple item", sr[0] if sr else "")
+    if sr:
+        pid = sr[0].get("positionId") or sr[0].get("id")
+        for u in [f"https://jobs.apple.com/api/v1/jobDetails/{pid}", f"https://jobs.apple.com/api/role/detail/{pid}"]:
+            c2, b2 = get(u)
+            show(f"apple detail {u[-40:]} HTTP {c2}", b2[:700])
+except Exception as e:
+    show("apple error", (c, e, b[:300]))
+
+# Microsoft (retry if rate limited)
+for attempt in range(3):
+    c, b = get("https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&location=United%20States&start=0&sort_by=timestamp")
+    if c == 200:
+        break
+    time.sleep(10)
+try:
+    d = json.loads(b)
+    pos = d["data"]["positions"]
+    show("ms count", (len(pos), d["data"].get("count"), list(d["data"].keys())))
+    show("ms item keys", list(pos[0].keys()))
+    show("ms item", {k: pos[0].get(k) for k in ("id", "displayJobId", "name", "standardizedLocations", "postedTs", "positionUrl")})
+    pid = pos[0]["id"]
+    for u in [f"https://apply.careers.microsoft.com/api/pcsx/position_details?position_id={pid}&domain=microsoft.com&hl=en",
+              f"https://apply.careers.microsoft.com/careers/job/{pid}"]:
+        time.sleep(2)
+        c2, b2 = get(u)
+        show(f"ms detail {u[-70:]} HTTP {c2}", re.sub(r"\s+", " ", b2)[:700])
+except Exception as e:
+    show("ms error", (c, e, b[:300]))
+
+# Google
+c, b = get("https://www.google.com/about/careers/applications/jobs/results/?location=United%20States&target_level=EARLY&sort_by=date")
+i = b.find("jobs/results/")
+show("google around first link", re.sub(r"\s+", " ", b[max(0, i - 1200):i + 1500]))
+m = re.search(r"AF_initDataCallback\(\{key: 'ds:1'.{0,2500}", b, re.S)
+show("google ds1", m.group(0) if m else "none")
+links = re.findall(r"jobs/results/(\d{6,}-[a-z0-9-]+)", b)
+if links:
+    c2, b2 = get("https://www.google.com/about/careers/applications/jobs/results/" + links[0])
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", b2))
+    j = t.find("Minimum qualifications")
+    show(f"google detail HTTP {c2}", t[max(0, j - 300):j + 600])
