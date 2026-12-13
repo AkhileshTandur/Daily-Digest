@@ -617,7 +617,8 @@ async def run():
                 region = region_of(j["location"])
                 if region not in filters.regions:
                     continue
-                if not filters.title_ok(j["title"]) or not filters.company_ok(j["company"]):
+                any_title = dry and os.getenv("JOBWATCH_DRY_ANY") == "true"
+                if not any_title and (not filters.title_ok(j["title"]) or not filters.company_ok(j["company"])):
                     continue
                 p = parse_iso(j["posted"])
                 if p and NOW - p > max_age:
@@ -638,7 +639,12 @@ async def run():
             j["sponsorship"], j["sponsor_quote"] = sponsorship(text)
 
         if dry:
-            new = new[:8]
+            picked = {}
+            for j in new:
+                picked.setdefault(j["company"], [])
+                if len(picked[j["company"]]) < 3:
+                    picked[j["company"]].append(j)
+            new = [j for js in picked.values() for j in js]
         if new:
             await asyncio.gather(*(check(j) for j in new))
         if dry:

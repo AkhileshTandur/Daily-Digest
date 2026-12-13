@@ -16,3 +16,4 @@ jobs:
         env:
           JOBWATCH_DRYRUN: "true"
           JOBWATCH_ONLY: google,microsoft,apple
+          JOBWATCH_DRY_ANY: "true"
