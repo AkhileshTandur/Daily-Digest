@@ -37,6 +37,12 @@ jobs:
           cache: pip
           cache-dependency-path: Code/requirements.txt
       - run: pip install -r requirements.txt
+      - name: Load which jobs were already seen
+        uses: actions/cache/restore@v4
+        with:
+          path: Code/seen.json
+          key: jobwatch-state-${{ github.run_id }}
+          restore-keys: jobwatch-state-
       - name: Check job boards every 15 minutes
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -52,15 +58,21 @@ jobs:
             git pull -q --rebase || true
             JOBWATCH_TEST="$test" python jobwatch.py || echo "check failed, will retry next round"
             test=false
-            git add seen.json recent_jobs.json
+            git add recent_jobs.json
             if ! git diff --cached --quiet; then
-              git commit -qm "jobwatch state"
+              git commit -qm "new job alerts sent"
               git pull -q --rebase && git push -q || echo "push failed, will retry next round"
             fi
             now=$(date +%s); next=$(( (now / 900 + 1) * 900 ))
             [ "$next" -ge "$end" ] && break
             sleep $(( next - now ))
           done
+      - name: Save which jobs were already seen
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: Code/seen.json
+          key: jobwatch-state-${{ github.run_id }}
       - name: Start the next run
         if: always()
         env:

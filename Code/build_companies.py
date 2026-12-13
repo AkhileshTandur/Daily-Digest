@@ -33,6 +33,7 @@ README_SOURCES = [
     "https://raw.githubusercontent.com/speedyapply/2027-AI-College-Jobs/main/README.md",
 ]
 DISCOVERED = ROOT / "companies_discovered.json"  # written by discover_startups.py
+DISCOVERED_CC = ROOT / "companies_discovered_cc.json"  # written by discover_commoncrawl.py
 
 PATTERNS = [
     ("greenhouse", re.compile(r"(?:job-)?boards(?:\.eu)?\.greenhouse\.io/(?:embed/job_app\?for=)?([A-Za-z0-9_-]+)")),
@@ -97,7 +98,7 @@ def main():
             b = board_from_url(url)
             add(b, b and (b.get("slug") or b.get("tenant")))
 
-    for extra in (DISCOVERED, EXTRA):
+    for extra in (DISCOVERED, DISCOVERED_CC, EXTRA):
         if extra.exists():
             for b in json.loads(extra.read_text()):
                 boards[b["id"]] = b

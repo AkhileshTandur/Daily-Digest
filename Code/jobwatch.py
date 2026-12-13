@@ -566,6 +566,9 @@ async def run():
 
     state = load_json(SEEN_FILE, {"jobs": {}, "companies": []})
     seen, known = state.get("jobs", {}), set(state.get("companies", []))
+    # never alert twice, even if the saved state was lost: skip anything already sent recently
+    for r in load_json(RECENT_FILE, []):
+        seen.setdefault(r.get("key"), int(time.time()))
     now_ts = int(NOW.timestamp())
     # boards that answered 404/410 are skipped for a week, then tried again
     dead = {k: v for k, v in state.get("dead", {}).items() if now_ts - v < 7 * 86400}
