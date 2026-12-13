@@ -1,6 +1,6 @@
 {
  "sponsorship_mode": "allow_unmentioned",
- "regions": ["US", "IN"],
+ "regions": ["US"],
  "max_age_days": 3,
  "concurrency": 80,
  "workday_concurrency": 3,
