@@ -426,6 +426,9 @@ class Fetcher:
             d = await self.request("GET", f"https://api.smartrecruiters.com/v1/companies/{c['slug']}/postings/{jid}")
             secs = ((d.get("jobAd") or {}).get("sections") or {}).values()
             return html_to_text(" ".join((x or {}).get("text") or "" for x in secs))
+        if c["ats"] == "google":
+            page = await self.request("GET", j["url"], text=True)
+            return html_to_text(re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", page))
         if c["ats"] == "apple":
             d = await self.request("GET", f"https://jobs.apple.com/api/v1/jobDetails/{jid}",
                                    headers={"Accept": "application/json"})
