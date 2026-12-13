@@ -440,6 +440,11 @@ async def run():
     print(f"skipped {n_dead} dead boards, checked {ok}/{len(companies)} boards, {total} open jobs, {len(new)} new matches, "
           f"{len(f.failed)} boards failed, {n_unfinished} not reached (time limit), {time.time() - t0:.0f}s")
     if f.failed:
+        reasons = {}
+        for cid, why in f.failed.items():
+            k = f"{cid.split(':')[0]} {why}"
+            reasons[k] = reasons.get(k, 0) + 1
+        print("failures by type: " + ", ".join(f"{k}: {v}" for k, v in sorted(reasons.items(), key=lambda x: -x[1])[:12]))
         sample = list(f.failed.items())[:15]
         print("failed (sample): " + ", ".join(f"{k} [{v}]" for k, v in sample))
 
