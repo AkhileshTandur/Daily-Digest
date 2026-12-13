@@ -21,7 +21,7 @@ import sys
 import time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 from zoneinfo import ZoneInfo
 
 import aiohttp
@@ -148,8 +148,11 @@ def parse_workday_posted(text):
     return None
 
 
-def job(company, ats, jid, title, location, url, posted, date_only=False):
+def job(company, ats, jid, title, location, url, posted, date_only=False, desc=None):
     return {
+        "_c": company,
+        "_jid": jid,
+        "_desc": desc,
         "date_only": date_only,
         "key": f"{company['id']}#{jid}",
         "company": company["name"],
@@ -161,6 +164,69 @@ def job(company, ats, jid, title, location, url, posted, date_only=False):
     }
 
 
+def html_to_text(h):
+    if not h:
+        return ""
+    t = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</div>|</h\d>", "\n", h)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"[ \t\r\f\v]+", " ", html.unescape(t))
+
+
+SPONSOR_WORDS = r"(?:visa|immigration|employment|work|h-?1-?b|h1b)?\s*(?:visa\s+)?sponsor(?:ship|ed|ing|s)?"
+RE_SPONSOR_NO = [re.compile(p, re.I) for p in [
+    r"(?:not|unable to|cannot|can't|won't|will not|does not|doesn't|do not|don't|is not able to|"
+    r"are not able to|not able to|no longer|unable to provide)\s+(?:currently\s+)?(?:able to\s+)?"
+    r"(?:provide|offer|support|consider|accept)?\s*(?:any\s+)?(?:candidates?\s+(?:who|that)\s+(?:will\s+)?(?:now or in the future\s+)?require\s+)?"
+    + SPONSOR_WORDS,
+    r"without\s+(?:the\s+)?(?:need\s+for\s+|requiring\s+)?(?:current\s+or\s+future\s+|now\s+or\s+in\s+the\s+future\s+)?" + SPONSOR_WORDS,
+    r"sponsorship\s+(?:is\s+|will\s+)?(?:not|unavailable)",
+    r"\bno\s+(?:visa\s+|h-?1-?b\s+|immigration\s+)?sponsorship",
+    r"not\s+eligible\s+for\s+(?:visa\s+|immigration\s+)?sponsorship",
+    r"(?:must|required to|need to)\s+be\s+(?:a\s+)?u\.?s\.?\s+citizen",
+    r"u\.?s\.?\s+citizenship\s+(?:is\s+)?required",
+    r"(?:requires?|must\s+(?:have|hold|possess|be\s+able\s+to\s+obtain)|eligib\w+\s+(?:for|to\s+obtain))\s+(?:an?\s+)?(?:active\s+)?(?:u\.?s\.?\s+)?(?:government\s+|dod\s+)?(?:security\s+)?clearance",
+    r"\b(?:active|current)\s+(?:secret|top secret|ts/sci|security)\s+clearance",
+    r"\bitar\b|u\.?s\.?\s+persons?\s+(?:as\s+defined|status|only)",
+    r"(?:green\s+card|permanent\s+resident)\s+(?:holders?\s+)?(?:only|required)",
+    r"(?:only|must\s+be)\s+(?:a\s+)?(?:u\.?s\.?\s+citizens?\s+(?:or|and)\s+)?(?:green\s+card\s+holders?|permanent\s+residents?)",
+    r"authoriz\w+\s+to\s+work\s+in\s+the\s+(?:u\.?s\.?|united states)\s+without\s+(?:the\s+need\s+for\s+)?(?:current\s+or\s+future\s+)?(?:visa\s+|employer\s+)?sponsorship",
+    r"(?:opt|cpt|f-?1|stem\s+opt)\b[^.\n]{0,60}\bnot\s+(?:eligible|accepted|considered)",
+]]
+RE_SPONSOR_YES = [re.compile(p, re.I) for p in [
+    r"(?:will|can|may|able to|happy to|we)\s+(?:also\s+)?(?:provide|offer|support|consider)\s+(?:visa|immigration|h-?1-?b|work\s+visa|employment\s+visa)\s+sponsorship",
+    r"(?:visa|immigration|h-?1-?b)\s+sponsorship\s+(?:is\s+|may\s+be\s+|will\s+be\s+)?(?:available|provided|offered|supported|possible)",
+    r"sponsorship\s+(?:is\s+)?available",
+    r"\bwe\s+(?:do\s+)?sponsor\s+(?:visas|h-?1-?b|work\s+visas|immigration)",
+    r"(?:open\s+to|willing\s+to|eligible\s+for)\s+(?:visa\s+|h-?1-?b\s+|immigration\s+)?sponsor(?:ing|ship)",
+    r"(?:support|sponsor)s?\s+(?:new\s+)?h-?1-?b",
+    r"(?:visa|immigration)\s+support\s+(?:is\s+)?(?:available|provided|offered)",
+]]
+
+
+def quote_around(t, m):
+    """The sentence around a match, cut at sentence edges where possible."""
+    start = max(t.rfind(". ", 0, m.start()) + 2, m.start() - 120, 0)
+    end = t.find(".", m.end())
+    end = min(end + 1 if end != -1 else len(t), m.end() + 120)
+    return t[start:end].strip()
+
+
+def sponsorship(text):
+    """('yes'|'no'|'unknown', short quote from the description)."""
+    t = re.sub(r"\s+", " ", text or "")
+    if len(t) < 200:
+        return "unreadable", ""
+    for rx in RE_SPONSOR_NO:
+        m = rx.search(t)
+        if m:
+            return "no", quote_around(t, m)
+    for rx in RE_SPONSOR_YES:
+        m = rx.search(t)
+        if m:
+            return "yes", quote_around(t, m)
+    return "unknown", ""
+
+
 class Fetcher:
     def __init__(self, session, sem, timeout, workday_sem=None):
         self.s = session
@@ -169,6 +235,7 @@ class Fetcher:
         self.timeout = aiohttp.ClientTimeout(total=timeout)
         self.failed = {}  # company id -> reason
         self.workday_429 = 0
+        self.wants = lambda title: True  # set by run(): only keep descriptions for likely matches
 
     async def request(self, method, url, **kw):
         sem = self.workday_sem if "myworkdayjobs.com" in url else self.sem
@@ -205,12 +272,18 @@ class Fetcher:
         for j in d if isinstance(d, list) else []:
             cat = j.get("categories") or {}
             locs = cat.get("allLocations") or [cat.get("location") or ""]
+            desc = None
+            if self.wants(j.get("text")):
+                parts = [j.get("descriptionPlain") or "", j.get("additionalPlain") or ""]
+                for l in j.get("lists") or []:
+                    parts += [l.get("text") or "", re.sub(r"<[^>]+>", " ", l.get("content") or "")]
+                desc = "\n".join(parts)
             out.append(job(c, "lever", j["id"], j.get("text"), "; ".join(l for l in locs if l),
-                           j.get("hostedUrl"), parse_ms(j.get("createdAt"))))
+                           j.get("hostedUrl"), parse_ms(j.get("createdAt")), desc=desc))
         return out
 
     async def ashby(self, c):
-        d = await self.request("GET", f"https://api.ashbyhq.com/posting-api/job-board/{quote(c['slug'])}")
+        d = await self.request("GET", f"https://api.ashbyhq.com/posting-api/job-board/{quote(unquote(c['slug']))}")
         out = []
         for j in d.get("jobs", []):
             if j.get("isListed") is False:
@@ -220,8 +293,11 @@ class Fetcher:
             loc = "; ".join(l for l in locs if l)
             if country and country not in loc:
                 loc = f"{loc} ({country})" if loc else country
+            desc = None
+            if self.wants(j.get("title")):
+                desc = j.get("descriptionPlain") or html_to_text(j.get("descriptionHtml"))
             out.append(job(c, "ashby", j["id"], j.get("title"), loc, j.get("jobUrl"),
-                           parse_iso(j.get("publishedAt"))))
+                           parse_iso(j.get("publishedAt")), desc=desc))
         return out
 
     async def smartrecruiters(self, c):
@@ -269,10 +345,32 @@ class Fetcher:
                     posted = datetime.strptime(j.get("posted_date", ""), "%B %d, %Y").replace(tzinfo=timezone.utc)
                 except ValueError:
                     pass
+                desc = "\n".join(html_to_text(j.get(k)) for k in
+                                 ("description", "basic_qualifications", "preferred_qualifications"))
                 out.append(job(c, "amazon", j.get("id_icims") or j.get("id"), j.get("title"),
                                j.get("normalized_location") or j.get("location"),
-                               "https://www.amazon.jobs" + (j.get("job_path") or ""), posted, date_only=True))
+                               "https://www.amazon.jobs" + (j.get("job_path") or ""), posted,
+                               date_only=True, desc=desc))
         return out
+
+    async def describe(self, j):
+        """Full description text for one job (fetched only for new matches)."""
+        if j.get("_desc"):
+            return j["_desc"]
+        c, jid = j["_c"], j["_jid"]
+        if c["ats"] == "greenhouse":
+            d = await self.request("GET", f"https://boards-api.greenhouse.io/v1/boards/{c['slug']}/jobs/{jid}")
+            return html_to_text(html.unescape(d.get("content") or ""))
+        if c["ats"] == "smartrecruiters":
+            d = await self.request("GET", f"https://api.smartrecruiters.com/v1/companies/{c['slug']}/postings/{jid}")
+            secs = ((d.get("jobAd") or {}).get("sections") or {}).values()
+            return html_to_text(" ".join((x or {}).get("text") or "" for x in secs))
+        if c["ats"] == "workday":
+            base = f"https://{c['tenant']}.{c['dc']}.myworkdayjobs.com"
+            d = await self.request("GET", f"{base}/wday/cxs/{c['tenant']}/{c['site']}{jid}",
+                                   headers={"Accept": "application/json"})
+            return html_to_text((d.get("jobPostingInfo") or {}).get("jobDescription"))
+        return None
 
     async def fetch(self, c, cfg):
         try:
@@ -316,6 +414,9 @@ def format_messages(jobs, limit=3800):
         blocks.append(
             f"{flag}<b>{html.escape(j['company'])}</b> · {html.escape(j['title'])}\n"
             f"📍 {html.escape(j['location'] or 'Location not listed')} · {ago(j['posted'], j.get('date_only'))}\n"
+            + (f"✅ Sponsors: <i>\u201c{html.escape(j['sponsor_quote'][:160])}\u201d</i>\n" if j.get("sponsorship") == "yes"
+               else "🟡 Sponsorship not mentioned in the description\n")
+            + 
             f"<a href=\"{html.escape(j['url'] or '', quote=True)}\">Apply</a>\n"
         )
     msgs, cur = [], head
@@ -398,6 +499,7 @@ async def run():
     async with aiohttp.ClientSession(connector=conn, headers={"User-Agent": UA}) as session:
         wsem = asyncio.Semaphore(cfg.get("workday_concurrency", 8))
         f = Fetcher(session, sem, cfg.get("request_timeout_sec", 10), wsem)
+        f.wants = filters.title_ok
         random.shuffle(companies)  # if time runs out, different boards get cut each run
         tasks = [asyncio.create_task(f.fetch(c, cfg)) for c in companies]
         budget = cfg.get("time_budget_sec", 480)
@@ -434,7 +536,32 @@ async def run():
                 j["found"] = NOW.isoformat()
                 new.append(j)
 
+        # read each new match's description and check sponsorship
+        mode = cfg.get("sponsorship_mode", "explicit_only")
+        dropped = {"no": 0, "unknown": 0, "unreadable": 0}
+
+        async def check(j):
+            try:
+                text = await asyncio.wait_for(f.describe(j), timeout=40)
+            except Exception:
+                text = None
+            j["sponsorship"], j["sponsor_quote"] = sponsorship(text)
+
+        if new:
+            await asyncio.gather(*(check(j) for j in new))
+        keep = []
+        for j in new:
+            st = j["sponsorship"]
+            if st == "yes" or (mode == "allow_unmentioned" and st == "unknown"):
+                keep.append(j)
+            else:
+                dropped[st] += 1
+        new = keep
+        for j in new:
+            for k in ("_c", "_jid", "_desc"):
+                j.pop(k, None)
         new.sort(key=lambda j: j["posted"] or "", reverse=True)
+        new.sort(key=lambda j: j["sponsorship"] != "yes")
         await send_alerts(session, new)
 
     # keep state small: forget jobs not seen for a long time
@@ -456,7 +583,10 @@ async def run():
     ok = len(companies) - len(f.failed) - n_unfinished
     print(f"Workday batch {cursor}-{cursor + len(wd_batch)} of {len(wd)}, {f.workday_429} Workday 429s. "
           f"skipped {n_dead} dead boards, checked {ok}/{len(companies)} boards, {total} open jobs, {len(new)} new matches, "
-          f"{len(f.failed)} boards failed, {n_unfinished} not reached (time limit), {time.time() - t0:.0f}s")
+          f"{len(f.failed)} boards failed, {n_unfinished} not reached (time limit), {time.time() - t0:.0f}s. "
+          f"Sponsorship check dropped: {dropped['no']} say no sponsorship/citizenship/clearance, "
+          f"{dropped['unknown']} don't mention it, {dropped['unreadable']} description unreadable "
+          f"(mode: {mode})")
     if f.failed:
         reasons = {}
         for cid, why in f.failed.items():

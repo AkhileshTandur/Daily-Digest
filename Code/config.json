@@ -1,4 +1,5 @@
 {
+ "sponsorship_mode": "explicit_only",
  "regions": ["US", "IN"],
  "max_age_days": 3,
  "concurrency": 80,
