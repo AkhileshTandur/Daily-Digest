@@ -3,7 +3,7 @@
  "max_age_days": 3,
  "concurrency": 80,
  "workday_concurrency": 3,
- "workday_per_run": 60,
+ "workday_per_run": 30,
  "request_timeout_sec": 10,
  "time_budget_sec": 480,
  "seen_retention_days": 120,
