@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Build companies.json: every company job board found in Simplify's public job data.
+
+Simplify's listings link straight to each company's job board (Greenhouse, Lever,
+Ashby, Workday, SmartRecruiters), so the links tell us the exact board name for
+thousands of companies. Run this once a week to pick up new companies.
+
+Add companies by hand in companies_extra.json (same format as companies.json).
+"""
+import json
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "companies.json"
+EXTRA = ROOT / "companies_extra.json"
+
+SOURCES = [
+    "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json",
+    "https://raw.githubusercontent.com/SimplifyJobs/Summer2026-Internships/dev/.github/scripts/listings.json",
+]
+
+PATTERNS = [
+    ("greenhouse", re.compile(r"(?:job-)?boards(?:\.eu)?\.greenhouse\.io/(?:embed/job_app\?for=)?([A-Za-z0-9_-]+)")),
+    ("lever", re.compile(r"jobs\.lever\.co/([A-Za-z0-9_.-]+)")),
+    ("ashby", re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9_.%-]+)")),
+    ("smartrecruiters", re.compile(r"(?:jobs|careers)\.smartrecruiters\.com/([A-Za-z0-9_-]+)")),
+    ("workday", re.compile(r"https?://([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)")),
+]
+SKIP_SLUGS = {"embed", "jobs", "job", "v1", "boards", "agency", "careers", "en-US", "wday"}
+SKIP_WORKDAY_SITES = {"job", "details", "wday", "login"}
+
+
+def board_from_url(url):
+    for ats, pat in PATTERNS:
+        m = pat.search(url or "")
+        if not m:
+            continue
+        if ats == "workday":
+            tenant, dc, site = m.groups()
+            if site in SKIP_WORKDAY_SITES or "internal" in site.lower():
+                return None
+            return {"ats": ats, "tenant": tenant, "dc": dc, "site": site,
+                    "id": f"workday:{tenant}/{dc}/{site}"}
+        slug = m.group(1)
+        if slug in SKIP_SLUGS:
+            return None
+        if ats == "greenhouse" and ".eu." in url:
+            return None  # EU-hosted boards are almost all non-US jobs
+        return {"ats": ats, "slug": slug, "id": f"{ats}:{slug.lower()}"}
+    return None
+
+
+def main():
+    boards = {}
+    for src in SOURCES:
+        try:
+            with urllib.request.urlopen(src, timeout=60) as r:
+                listings = json.load(r)
+        except Exception as e:  # keep going with the other source
+            print(f"could not load {src}: {e}", file=sys.stderr)
+            continue
+        for item in listings:
+            b = board_from_url(item.get("url", ""))
+            if not b:
+                continue
+            b["name"] = (item.get("company_name") or b.get("slug") or b.get("tenant")).strip()
+            boards.setdefault(b["id"], b)
+
+    if EXTRA.exists():
+        for b in json.loads(EXTRA.read_text()):
+            boards[b["id"]] = b
+
+    if not boards:
+        sys.exit("No companies found, keeping the old companies.json")
+
+    out = sorted(boards.values(), key=lambda b: (b["ats"], b["name"].lower()))
+    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    counts = {}
+    for b in out:
+        counts[b["ats"]] = counts.get(b["ats"], 0) + 1
+    print(f"{len(out)} company boards -> {OUT.name}: {counts}")
+
+
+if __name__ == "__main__":
+    main()
