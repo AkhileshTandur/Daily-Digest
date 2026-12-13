@@ -20,6 +20,7 @@ from build_companies import board_from_url
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "companies_discovered_cc.json"
+PROGRESS = ROOT / "cc_progress.json"  # which (site, index) pairs are already fully read
 KNOWN_FILES = [ROOT / "companies.json", ROOT / "companies_discovered.json", OUT]
 INDEXES_TO_USE = 3
 CRAWL_BUDGET = 25 * 60   # seconds for reading the index
@@ -52,8 +53,12 @@ async def crawl_slugs(session):
     info = json.loads(await get_text(session, "https://index.commoncrawl.org/collinfo.json"))
     indexes = [x["cdx-api"] for x in info[:INDEXES_TO_USE]]
     boards, t0 = {}, time.time()
+    done = set(json.loads(PROGRESS.read_text())) if PROGRESS.exists() else set()
     for prefix in PREFIXES:
         for api in indexes:
+            pair = f"{prefix} {api.rsplit('/', 1)[-1]}"
+            if pair in done:
+                continue
             q = f"{api}?url={urllib.parse.quote(prefix)}&matchType=prefix&output=json&fl=url"
             meta = await get_text(session, q + "&showNumPages=true")
             try:
@@ -78,6 +83,8 @@ async def crawl_slugs(session):
                         boards.setdefault(b["id"], b)
                 await asyncio.sleep(1)
             print(f"  {prefix} in {api.rsplit('/', 1)[-1]}: {pages} pages, +{len(boards) - before} board names")
+            done.add(pair)
+            PROGRESS.write_text(json.dumps(sorted(done), indent=1))
     return boards
 
 

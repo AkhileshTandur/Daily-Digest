@@ -4,7 +4,7 @@ name: find more companies
 # (Greenhouse, Lever, Ashby, SmartRecruiters) and adds every real one.
 on:
   schedule:
-    - cron: "41 10 * * 3"    # Wednesdays
+    - cron: "41 10 * * *"    # daily, continues where the last run stopped
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
       - run: |
           git config user.name "jobwatch-bot"
           git config user.email "jobwatch-bot@users.noreply.github.com"
-          git add companies.json companies_discovered_cc.json
+          git add companies.json companies_discovered_cc.json cc_progress.json
           git diff --cached --quiet && exit 0
           git commit -m "add companies found in Common Crawl"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
