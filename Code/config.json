@@ -1,11 +1,12 @@
 {
  "regions": ["US", "IN"],
  "max_age_days": 3,
- "concurrency": 40,
- "request_timeout_sec": 20,
+ "concurrency": 80,
+ "request_timeout_sec": 10,
+ "time_budget_sec": 480,
  "seen_retention_days": 120,
  "recent_jobs_hours": 72,
- "workday_queries": ["", "graduate", "entry level", "early career"],
+ "workday_queries": ["", "graduate", "entry level"],
  "include_plain_titles": false,
 
  "level_words": "new grad|new graduate|graduate|university|college|campus|entry[- ]level|early[- ]career|early talent|junior|jr\\.?|associate|class of 20(26|27)|20(26|27) start|rotational|apprentice",

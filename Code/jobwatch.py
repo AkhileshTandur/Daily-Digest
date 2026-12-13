@@ -15,6 +15,7 @@ import asyncio
 import html
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -168,23 +169,22 @@ class Fetcher:
         self.failed = {}  # company id -> reason
 
     async def request(self, method, url, **kw):
-        for attempt in range(3):
+        for attempt in range(2):
+            retry = None
             async with self.sem:
                 try:
                     async with self.s.request(method, url, timeout=self.timeout, **kw) as r:
                         if r.status == 200:
                             return await r.json(content_type=None)
-                        if r.status in (404, 410, 400, 401, 403):
-                            raise LookupError(f"HTTP {r.status}")
                         if r.status == 429 or r.status >= 500:
-                            await asyncio.sleep(2 + attempt * 4)
-                            continue
-                        raise LookupError(f"HTTP {r.status}")
+                            retry = f"HTTP {r.status}"
+                        else:
+                            raise LookupError(f"HTTP {r.status}")
                 except (aiohttp.ClientError, asyncio.TimeoutError, json.JSONDecodeError) as e:
-                    if attempt == 2:
-                        raise LookupError(type(e).__name__)
-                    await asyncio.sleep(1 + attempt * 2)
-        raise LookupError("gave up after retries")
+                    retry = type(e).__name__
+            if attempt == 0:
+                await asyncio.sleep(3)  # wait without holding a connection slot
+        raise LookupError(retry or "gave up")
 
     # --- one function per job board type -------------------------------
 
@@ -381,8 +381,17 @@ async def run():
     sem = asyncio.Semaphore(cfg.get("concurrency", 40))
     conn = aiohttp.TCPConnector(limit=cfg.get("concurrency", 40), ttl_dns_cache=600)
     async with aiohttp.ClientSession(connector=conn, headers={"User-Agent": UA}) as session:
-        f = Fetcher(session, sem, cfg.get("request_timeout_sec", 20))
-        results = await asyncio.gather(*(f.fetch(c, cfg) for c in companies))
+        f = Fetcher(session, sem, cfg.get("request_timeout_sec", 10))
+        random.shuffle(companies)  # if time runs out, different boards get cut each run
+        tasks = [asyncio.create_task(f.fetch(c, cfg)) for c in companies]
+        budget = cfg.get("time_budget_sec", 480)
+        done, pending = await asyncio.wait(tasks, timeout=budget)
+        for t in pending:
+            t.cancel()
+        if pending:
+            await asyncio.gather(*pending, return_exceptions=True)
+        results = [t.result() if t in done and not t.cancelled() else None for t in tasks]
+        n_unfinished = len(pending)
 
         new, total = [], 0
         for c, jobs in zip(companies, results):
@@ -427,9 +436,9 @@ async def run():
     recent = new + recent
     RECENT_FILE.write_text(json.dumps(recent, indent=1, ensure_ascii=False))
 
-    ok = len(companies) - len(f.failed)
+    ok = len(companies) - len(f.failed) - n_unfinished
     print(f"skipped {n_dead} dead boards, checked {ok}/{len(companies)} boards, {total} open jobs, {len(new)} new matches, "
-          f"{len(f.failed)} boards failed, {time.time() - t0:.0f}s")
+          f"{len(f.failed)} boards failed, {n_unfinished} not reached (time limit), {time.time() - t0:.0f}s")
     if f.failed:
         sample = list(f.failed.items())[:15]
         print("failed (sample): " + ", ".join(f"{k} [{v}]" for k, v in sample))
