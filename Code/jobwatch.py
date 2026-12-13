@@ -168,6 +168,7 @@ class Fetcher:
         self.workday_sem = workday_sem or sem
         self.timeout = aiohttp.ClientTimeout(total=timeout)
         self.failed = {}  # company id -> reason
+        self.workday_429 = 0
 
     async def request(self, method, url, **kw):
         sem = self.workday_sem if "myworkdayjobs.com" in url else self.sem
@@ -180,6 +181,8 @@ class Fetcher:
                             return await r.json(content_type=None)
                         if r.status == 429 or r.status >= 500:
                             retry = f"HTTP {r.status}"
+                            if r.status == 429 and sem is self.workday_sem:
+                                self.workday_429 += 1
                         else:
                             raise LookupError(f"HTTP {r.status}")
                 except (aiohttp.ClientError, asyncio.TimeoutError, json.JSONDecodeError) as e:
@@ -237,6 +240,8 @@ class Fetcher:
         return out
 
     async def workday(self, c, queries):
+        if self.workday_429 > 25:
+            raise LookupError("skipped, Workday rate limit hit this run")
         base = f"https://{c['tenant']}.{c['dc']}.myworkdayjobs.com"
         api = f"{base}/wday/cxs/{c['tenant']}/{c['site']}/jobs"
         found = {}
@@ -375,6 +380,14 @@ async def run():
     now_ts = int(NOW.timestamp())
     # boards that answered 404/410 are skipped for a week, then tried again
     dead = {k: v for k, v in state.get("dead", {}).items() if now_ts - v < 7 * 86400}
+    # Workday blocks fast scanning, so check a rotating batch of Workday boards each run
+    wd = [c for c in companies if c["ats"] == "workday"]
+    others = [c for c in companies if c["ats"] != "workday"]
+    per_run = cfg.get("workday_per_run", 100)
+    cursor = state.get("workday_cursor", 0) % max(len(wd), 1)
+    wd_batch = (wd + wd)[cursor:cursor + min(per_run, len(wd))]
+    next_cursor = (cursor + len(wd_batch)) % max(len(wd), 1)
+    companies = others + wd_batch
     n_dead = len(companies)
     companies = [c for c in companies if c["id"] not in dead]
     n_dead -= len(companies)
@@ -430,7 +443,8 @@ async def run():
     for cid, reason in f.failed.items():
         if "HTTP 404" in reason or "HTTP 410" in reason:
             dead[cid] = now_ts
-    SEEN_FILE.write_text(json.dumps({"jobs": seen, "companies": sorted(known), "dead": dead},
+    SEEN_FILE.write_text(json.dumps({"jobs": seen, "companies": sorted(known), "dead": dead,
+                                     "workday_cursor": next_cursor},
                                     separators=(",", ":")))
 
     # rolling list of recent alerts (handy for other tools to read)
@@ -440,7 +454,8 @@ async def run():
     RECENT_FILE.write_text(json.dumps(recent, indent=1, ensure_ascii=False))
 
     ok = len(companies) - len(f.failed) - n_unfinished
-    print(f"skipped {n_dead} dead boards, checked {ok}/{len(companies)} boards, {total} open jobs, {len(new)} new matches, "
+    print(f"Workday batch {cursor}-{cursor + len(wd_batch)} of {len(wd)}, {f.workday_429} Workday 429s. "
+          f"skipped {n_dead} dead boards, checked {ok}/{len(companies)} boards, {total} open jobs, {len(new)} new matches, "
           f"{len(f.failed)} boards failed, {n_unfinished} not reached (time limit), {time.time() - t0:.0f}s")
     if f.failed:
         reasons = {}
