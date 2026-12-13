@@ -21,7 +21,8 @@ OUT = ROOT / "companies_discovered.json"
 COMPANIES = ROOT / "companies.json"
 YC_URL = "https://raw.githubusercontent.com/yc-oss/api/main/companies/all.json"
 US_REGIONS = {"United States of America", "America / Canada", "Remote", "Fully Remote", "Partly Remote"}
-TIME_BUDGET = 1200  # seconds
+TIME_BUDGET = 1300  # seconds
+STATS = {"retry": 0, "gave_up": 0}
 
 
 def candidates(co):
@@ -44,12 +45,22 @@ async def try_board(session, ats, slug):
         "greenhouse": f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs",
         "lever": f"https://api.lever.co/v0/postings/{slug}?mode=json&limit=5",
     }
-    try:
-        async with session.get(urls[ats], timeout=aiohttp.ClientTimeout(total=12)) as r:
-            if r.status != 200:
-                return False
-            d = await r.json(content_type=None)
-    except Exception:
+    d = None
+    for attempt in range(4):
+        try:
+            async with session.get(urls[ats], timeout=aiohttp.ClientTimeout(total=15)) as r:
+                if r.status == 429 or r.status >= 500:
+                    STATS["retry"] += 1
+                    await asyncio.sleep(3 * (attempt + 1))
+                    continue
+                if r.status != 200:
+                    return False
+                d = await r.json(content_type=None)
+                break
+        except Exception:
+            await asyncio.sleep(2)
+    if d is None:
+        STATS["gave_up"] += 1
         return False
     jobs = d if isinstance(d, list) else (d.get("jobs") if isinstance(d, dict) else None)
     return bool(jobs)
@@ -66,7 +77,7 @@ async def main():
         todo = [c for c in yc if c.get("status") in ("Active", "Public")
                 and US_REGIONS & set(c.get("regions") or [])]
         print(f"{len(todo)} active US/remote YC companies to check")
-        sem = asyncio.Semaphore(40)
+        sem = asyncio.Semaphore(20)
         t0 = time.time()
 
         async def check(co):
@@ -86,7 +97,8 @@ async def main():
         await asyncio.gather(*(check(c) for c in todo))
 
     OUT.write_text(json.dumps(sorted(found.values(), key=lambda b: b["name"].lower()), indent=1, ensure_ascii=False))
-    print(f"{len(found)} startup boards saved to {OUT.name} ({time.time() - t0:.0f}s)")
+    print(f"{len(found)} startup boards saved to {OUT.name} ({time.time() - t0:.0f}s, "
+          f"{STATS['retry']} rate-limit retries, {STATS['gave_up']} checks gave up)")
 
 
 if __name__ == "__main__":
