@@ -1,3 +1,22 @@
 [
- {"ats": "amazon", "id": "amazon:amazon", "name": "Amazon"}
+ {
+  "ats": "amazon",
+  "id": "amazon:amazon",
+  "name": "Amazon"
+ },
+ {
+  "ats": "google",
+  "id": "google:google",
+  "name": "Google"
+ },
+ {
+  "ats": "microsoft",
+  "id": "microsoft:microsoft",
+  "name": "Microsoft"
+ },
+ {
+  "ats": "apple",
+  "id": "apple:apple",
+  "name": "Apple"
+ }
 ]

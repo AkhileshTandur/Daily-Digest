@@ -3,6 +3,16 @@ on: workflow_dispatch
 jobs:
   probe:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Code
     steps:
       - uses: actions/checkout@v4
-      - run: python tools/probe.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python jobwatch.py
+        env:
+          JOBWATCH_DRYRUN: "true"
+          JOBWATCH_ONLY: google,microsoft,apple

@@ -164,6 +164,15 @@ def job(company, ats, jid, title, location, url, posted, date_only=False, desc=N
     }
 
 
+def _strings(x):
+    """Every string inside a nested list (used for Google's page data)."""
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, list):
+        for y in x:
+            yield from _strings(y)
+
+
 def html_to_text(h):
     if not h:
         return ""
@@ -237,7 +246,7 @@ class Fetcher:
         self.workday_429 = 0
         self.wants = lambda title: True  # set by run(): only keep descriptions for likely matches
 
-    async def request(self, method, url, **kw):
+    async def request(self, method, url, text=False, **kw):
         sem = self.workday_sem if "myworkdayjobs.com" in url else self.sem
         for attempt in range(3):
             retry = None
@@ -245,7 +254,7 @@ class Fetcher:
                 try:
                     async with self.s.request(method, url, timeout=self.timeout, **kw) as r:
                         if r.status == 200:
-                            return await r.json(content_type=None)
+                            return await (r.text() if text else r.json(content_type=None))
                         if r.status == 429 or r.status >= 500:
                             retry = f"HTTP {r.status}"
                             if r.status == 429 and sem is self.workday_sem:
@@ -353,6 +362,58 @@ class Fetcher:
                                date_only=True, desc=desc))
         return out
 
+    async def apple(self, c):
+        out = []
+        for page in (1, 2, 3):
+            body = {"query": "", "filters": {"locations": ["postLocation-USA"]}, "page": page,
+                    "locale": "en-us", "sort": "newest",
+                    "format": {"longDate": "MMMM D, YYYY", "mediumDate": "MMM D, YYYY"}}
+            d = await self.request("POST", "https://jobs.apple.com/api/v1/search", json=body,
+                                   headers={"Accept": "application/json"})
+            for j in (d.get("res") or {}).get("searchResults") or []:
+                pid = j.get("positionId") or j.get("id")
+                locs = ["; ".join(x for x in [l.get("city"), l.get("stateProvince"), l.get("countryName")] if x)
+                        or l.get("name", "") for l in j.get("locations") or []]
+                out.append(job(c, "apple", pid, j.get("postingTitle"), " | ".join(locs),
+                               f"https://jobs.apple.com/en-us/details/{pid}/{j.get('transformedPostingTitle', '')}",
+                               parse_iso(j.get("postDateInGMT"))))
+        return out
+
+    async def microsoft(self, c):
+        out = []
+        for start in (0, 10, 20, 30, 40):
+            d = await self.request("GET", "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com"
+                                          f"&query=&location=United%20States&start={start}&sort_by=timestamp")
+            for j in (d.get("data") or {}).get("positions") or []:
+                out.append(job(c, "microsoft", j["id"], j.get("name"),
+                               "; ".join(j.get("standardizedLocations") or j.get("locations") or []),
+                               f"https://apply.careers.microsoft.com/careers/job/{j['id']}",
+                               datetime.fromtimestamp(j["postedTs"], tz=timezone.utc) if j.get("postedTs") else None))
+        return out
+
+    async def google(self, c):
+        out = []
+        for page in (1, 2, 3):
+            html_page = await self.request(
+                "GET", "https://www.google.com/about/careers/applications/jobs/results/"
+                       f"?location=United%20States&target_level=EARLY&sort_by=date&page={page}", text=True)
+            m = re.search(r"AF_initDataCallback\(\{key: 'ds:1', hash: '\d+', data:(.*?), sideChannel: \{\}\}\);",
+                          html_page, re.S)
+            if not m:
+                raise LookupError("Google page format changed")
+            rows = (json.loads(m.group(1)) or [[]])[0] or []
+            for row in rows:
+                if not isinstance(row, list) or len(row) < 2:
+                    continue
+                strings = list(_strings(row))
+                locs = sorted({x for x in strings if re.search(r", USA$|United States$", x) and len(x) < 80})
+                slug = re.sub(r"[^a-z0-9]+", "-", str(row[1]).lower()).strip("-")
+                desc = html_to_text(" ".join(x for x in strings if len(x) > 40))
+                out.append(job(c, "google", row[0], row[1], "; ".join(locs) or "United States",
+                               f"https://www.google.com/about/careers/applications/jobs/results/{row[0]}-{slug}",
+                               None, desc=desc if self.wants(row[1]) else None))
+        return out
+
     async def describe(self, j):
         """Full description text for one job (fetched only for new matches)."""
         if j.get("_desc"):
@@ -365,6 +426,15 @@ class Fetcher:
             d = await self.request("GET", f"https://api.smartrecruiters.com/v1/companies/{c['slug']}/postings/{jid}")
             secs = ((d.get("jobAd") or {}).get("sections") or {}).values()
             return html_to_text(" ".join((x or {}).get("text") or "" for x in secs))
+        if c["ats"] == "apple":
+            d = await self.request("GET", f"https://jobs.apple.com/api/v1/jobDetails/{jid}",
+                                   headers={"Accept": "application/json"})
+            r = d.get("res") or {}
+            return html_to_text(" \n".join(str(v) for v in r.values() if isinstance(v, str)))
+        if c["ats"] == "microsoft":
+            d = await self.request("GET", "https://apply.careers.microsoft.com/api/pcsx/position_details"
+                                          f"?position_id={jid}&domain=microsoft.com&hl=en")
+            return html_to_text((d.get("data") or {}).get("jobDescription"))
         if c["ats"] == "workday":
             base = f"https://{c['tenant']}.{c['dc']}.myworkdayjobs.com"
             d = await self.request("GET", f"{base}/wday/cxs/{c['tenant']}/{c['site']}{jid}",
@@ -483,6 +553,10 @@ async def run():
     companies = load_json(COMPANIES_FILE, [])
     if not companies:
         sys.exit("companies.json is empty. Run: python build_companies.py")
+    only = [a for a in os.getenv("JOBWATCH_ONLY", "").split(",") if a]
+    if only:
+        companies = [c for c in companies if c["ats"] in only]
+    dry = os.getenv("JOBWATCH_DRYRUN") == "true"
     limit = int(os.getenv("JOBWATCH_LIMIT", "0") or 0)
     if limit:
         companies = companies[:limit]
@@ -531,11 +605,14 @@ async def run():
             total += len(jobs)
             first_time = c["id"] not in known  # new board: remember its jobs quietly, no flood
             known.add(c["id"])
+            if dry:
+                print(f"[dry run] {c['name']}: {len(jobs)} jobs, e.g. " +
+                      " | ".join(f"{j['title']} ({j['location'][:40]})" for j in jobs[:3]))
             for j in jobs:
-                if j["key"] in seen:
+                if j["key"] in seen and not dry:
                     continue
                 seen[j["key"]] = now_ts
-                if first_time:
+                if first_time and not dry:
                     continue
                 region = region_of(j["location"])
                 if region not in filters.regions:
@@ -560,8 +637,16 @@ async def run():
                 text = None
             j["sponsorship"], j["sponsor_quote"] = sponsorship(text)
 
+        if dry:
+            new = new[:8]
         if new:
             await asyncio.gather(*(check(j) for j in new))
+        if dry:
+            for j in new:
+                print(f"[dry run] match: {j['company']} | {j['title']} | {j['location'][:50]} | "
+                      f"sponsorship={j['sponsorship']} {j['sponsor_quote'][:120]} | {j['url']}")
+            print(f"[dry run] failures: {f.failed}")
+            return
         keep = []
         for j in new:
             st = j["sponsorship"]
