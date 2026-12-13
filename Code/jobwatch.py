@@ -430,6 +430,17 @@ def format_messages(jobs, limit=3800):
     return msgs
 
 
+async def send_text(session, text):
+    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    if not (token and chat):
+        print("Telegram secrets are missing, test message not sent")
+        return
+    async with session.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                            json={"chat_id": chat, "text": text}) as r:
+        body = await r.text()
+        print(f"Telegram test message: HTTP {r.status}" + ("" if r.status == 200 else f" {body[:200]}"))
+
+
 async def send_alerts(session, jobs):
     if not jobs:
         return
@@ -500,6 +511,8 @@ async def run():
         wsem = asyncio.Semaphore(cfg.get("workday_concurrency", 8))
         f = Fetcher(session, sem, cfg.get("request_timeout_sec", 10), wsem)
         f.wants = filters.title_ok
+        if os.getenv("JOBWATCH_TEST") == "true":
+            await send_text(session, "✅ Connected. New entry-level jobs will show up here every 15 minutes.")
         random.shuffle(companies)  # if time runs out, different boards get cut each run
         tasks = [asyncio.create_task(f.fetch(c, cfg)) for c in companies]
         budget = cfg.get("time_budget_sec", 480)
