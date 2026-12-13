@@ -2,6 +2,7 @@
  "regions": ["US", "IN"],
  "max_age_days": 3,
  "concurrency": 80,
+ "workday_concurrency": 8,
  "request_timeout_sec": 10,
  "time_budget_sec": 480,
  "seen_retention_days": 120,

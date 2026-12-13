@@ -162,16 +162,18 @@ def job(company, ats, jid, title, location, url, posted, date_only=False):
 
 
 class Fetcher:
-    def __init__(self, session, sem, timeout):
+    def __init__(self, session, sem, timeout, workday_sem=None):
         self.s = session
         self.sem = sem
+        self.workday_sem = workday_sem or sem
         self.timeout = aiohttp.ClientTimeout(total=timeout)
         self.failed = {}  # company id -> reason
 
     async def request(self, method, url, **kw):
-        for attempt in range(2):
+        sem = self.workday_sem if "myworkdayjobs.com" in url else self.sem
+        for attempt in range(3):
             retry = None
-            async with self.sem:
+            async with sem:
                 try:
                     async with self.s.request(method, url, timeout=self.timeout, **kw) as r:
                         if r.status == 200:
@@ -182,8 +184,8 @@ class Fetcher:
                             raise LookupError(f"HTTP {r.status}")
                 except (aiohttp.ClientError, asyncio.TimeoutError, json.JSONDecodeError) as e:
                     retry = type(e).__name__
-            if attempt == 0:
-                await asyncio.sleep(3)  # wait without holding a connection slot
+            if attempt < 2:
+                await asyncio.sleep(4 + attempt * 6)  # wait without holding a connection slot
         raise LookupError(retry or "gave up")
 
     # --- one function per job board type -------------------------------
@@ -381,7 +383,8 @@ async def run():
     sem = asyncio.Semaphore(cfg.get("concurrency", 40))
     conn = aiohttp.TCPConnector(limit=cfg.get("concurrency", 40), ttl_dns_cache=600)
     async with aiohttp.ClientSession(connector=conn, headers={"User-Agent": UA}) as session:
-        f = Fetcher(session, sem, cfg.get("request_timeout_sec", 10))
+        wsem = asyncio.Semaphore(cfg.get("workday_concurrency", 8))
+        f = Fetcher(session, sem, cfg.get("request_timeout_sec", 10), wsem)
         random.shuffle(companies)  # if time runs out, different boards get cut each run
         tasks = [asyncio.create_task(f.fetch(c, cfg)) for c in companies]
         budget = cfg.get("time_budget_sec", 480)
