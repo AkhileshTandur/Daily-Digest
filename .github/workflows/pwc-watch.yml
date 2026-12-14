@@ -1,0 +1,48 @@
+name: pwc watch
+
+# Full scan of PwC's US Workday boards for entry-level engineering roles
+# (SWE, AI/ML, data, cloud, FDE). Sends new ones to the same Telegram / ntfy as jobwatch.
+on:
+  schedule:
+    - cron: "23 */3 * * *"   # every 3 hours
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send a Telegram test message"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pwc-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: Code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan PwC boards
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PWC_TEST: ${{ inputs.test }}
+        run: python pwc_watch.py
+      - name: Save seen PwC jobs
+        run: |
+          git config user.name "jobwatch-bot"
+          git config user.email "jobwatch-bot@users.noreply.github.com"
+          git add pwc_seen.json
+          git diff --cached --quiet && exit 0
+          git commit -m "pwc watch: update seen jobs"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

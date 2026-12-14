@@ -112,3 +112,13 @@ Without the Telegram values, it prints the matches in the terminal. `JOBWATCH_LI
 Google, Meta, Apple and Microsoft run their own career sites with no public feed, so they aren't checked here. Your hourly Claude search covers them in its nightly "Company Sites – Posted Today" list.
 
 Boards that return "not found" are skipped for a week and then tried again. The Actions log for each run shows how many boards were checked and which ones failed.
+
+## PwC watch
+
+`pwc_watch.py` (workflow: **pwc watch**, every 3 hours) does a full keyword search of PwC's US Workday boards, because the main jobwatch only sees the 20 newest postings per Workday board. It sends new entry-level engineering roles (software, AI/ML, data science/engineering, cloud, DevOps, forward deployed) to the same Telegram chat or ntfy topic.
+
+- Keeps: titles with "Associate" (new-grad "Associate - Summer/Fall 2027" and "Experienced Associate"), "new grad", "entry level" or 2027/2028
+- Skips: Senior Associate and above, intern/trainee, audit/tax/accounting, start years before 2027, non-US locations
+- Each message shows locations, pay range when listed, and flags PwC's H-1B lottery line
+- The first run sends every role that matches right now. After that, only new ones
+- State is in `pwc_seen.json`. Change keywords or filters at the top of `pwc_watch.py`
