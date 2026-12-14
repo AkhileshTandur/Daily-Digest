@@ -1,5 +1,35 @@
 [
  {
+  "date_only": true,
+  "key": "workday:wiley/wd1/wiley_careers#/job/Hoboken-HQ-NJ-USA/AI-Solutions-Engineer_R2601331",
+  "company": "John Wiley & Sons",
+  "ats": "workday",
+  "title": "AI Solutions Engineer",
+  "location": "Hoboken (HQ), NJ, USA",
+  "url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers/job/Hoboken-HQ-NJ-USA/AI-Solutions-Engineer_R2601331",
+  "posted": "2026-12-14T14:45:00.765495+00:00",
+  "region": "US",
+  "found": "2026-12-14T14:45:00.765495+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "lever:sfgiants#63aa5938-8b11-4dd5-83cb-8163c278a854",
+  "company": "SF Giants",
+  "ats": "lever",
+  "title": "Baseball Operations Associate Analyst",
+  "location": "Papago, AZ",
+  "url": "https://jobs.lever.co/sfgiants/63aa5938-8b11-4dd5-83cb-8163c278a854",
+  "posted": "2026-12-14T14:32:13.946000+00:00",
+  "region": "US",
+  "found": "2026-12-14T14:45:00.765495+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
   "date_only": false,
   "key": "greenhouse:appian#8476867",
   "company": "Appian",
