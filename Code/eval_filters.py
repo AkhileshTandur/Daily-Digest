@@ -46,6 +46,16 @@ async def main():
             stage["passed title+location"] += 1
             j["region"] = reg
             cands.append(j)
+        # entry-level looking titles that the strict title rule drops: are any of them good jobs?
+        lost = [j for j in all_jobs
+                if (not jw.parse_iso(j["posted"]) or jw.NOW - jw.parse_iso(j["posted"]) <= timedelta(days=days))
+                and jw.region_of(j["location"]) in filters.regions
+                and (filters.level.search(j["title"]) or jw.RE_LEVEL_NUM.search(j["title"]))
+                and not filters.title_ok(j["title"])]
+        random.shuffle(lost)
+        print(f"EVAL entry-level titles dropped by the title rule: {len(lost)}")
+        for j in lost[:150]:
+            print(f"EVAL LOST | {j['company'][:28]} | {j['title'][:80]}")
         print(f"EVAL boards read: {sum(1 for r in results if r)}/{len(companies)}, open jobs: {len(all_jobs)}")
         print("EVAL stages:", dict(stage))
 

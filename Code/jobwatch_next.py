@@ -95,7 +95,7 @@ RE_FOREIGN_CITY = re.compile(
     r"chengdu|wuhan|nanjing|suzhou|penang|cebu|da nang|phnom penh|yangon|chiang mai|amman|beirut|muscat|"
     r"manama|accra|kigali|addis ababa|casablanca|tunis|kampala|dar es salaam|lusaka|querétaro|queretaro|"
     r"tijuana|puebla|rosario|curitiba|porto alegre|recife|florianópolis|florianopolis|belo horizonte|"
-    r"campinas|quito|guayaquil|santo domingo|asunción|asuncion|caracas|noida|bangalore)\b")
+    r"campinas|quito|guayaquil|santo domingo|asunción|asuncion|caracas|noida|bangalore|hsin-?chu|taoyuan|tainan)\b")
 
 
 def region_of(location):
@@ -153,7 +153,9 @@ RE_NOT_TECH = re.compile(
     r"fraud|geopolitical|hedging|workforce management|contact center|call center|"
     r"contract|contractor|temporary|temp|part[- ]time|fixed[- ]term|ftc|freelance|seasonal|1099|"
     r"expressions? of interest|work from home|shift|supervisor|officer|concierge|inspector|"
-    r"coordinator|representative|mechanic|operator|assistant engineer)\b")
+    r"coordinator|representative|mechanic|operator|assistant engineer|component|field|satellites?|spacecraft|"
+    r"avionics|nand|metrology|hardware engineer|vibration|condition monitoring|people operations|people ops|"
+    r"internal\s*-|internal candidates?|internal only)\b")
 # "Software Engineer 3", "Engineer IV", "SDE III": past entry level
 RE_SENIOR_NUM = re.compile(r"(?i)\b(?:engineer|developer|scientist|analyst|sde|swe|architect)\s*[,-]?\s*(?:3|4|5|6|iii|iv|v|vi)\b"
                            r"|\b(?:l[4-9]|level\s*[3-9]|e[4-9]|ic[3-9])\b")
