@@ -15,6 +15,7 @@
  "seen_retention_days": 120,
  "recent_jobs_hours": 72,
  "workday_queries": [
+  "graduate",
   ""
  ],
  "include_plain_titles": true,

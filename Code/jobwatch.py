@@ -414,9 +414,34 @@ RE_ENTRY_DESC = re.compile(
 )
 
 
+# Graduation window in the description. You graduate May 2027, so a role only for
+# people who graduated by 2026 (or earlier) is not for you.
+RE_GRAD_CONTEXT = re.compile(
+    r"(?i)(?:graduat\w*|class of|degree\s+(?:by|between|completed|conferred)|completed\s+(?:a|your)\s+degree|"
+    r"recent\s+grad\w*)[^.\n]{0,90}")
+RE_YEAR = re.compile(r"\b(20[1-3]\d)\b")
+YOUR_GRAD_YEAR = 2027
+
+
+def grad_year_ok(text, title=""):
+    """False when the posting is clearly for an earlier graduating class than yours."""
+    years = []
+    for src in (title or "", text or ""):
+        for m in RE_GRAD_CONTEXT.finditer(src):
+            years += [int(y) for y in RE_YEAR.findall(m.group(0))]
+    tyears = [int(y) for y in re.findall(r"\b(202[4-9])\b", title or "")]
+    if tyears and max(tyears) < YOUR_GRAD_YEAR and re.search(r"(?i)new grad|graduate|class of|university|college|campus", title):
+        return False
+    if not years:
+        return True
+    return max(years) >= YOUR_GRAD_YEAR
+
+
 def decide(j, filters, mode):
     """Final yes/no for a job whose description was checked. Returns (send?, reason)."""
     yrs = j.get("years")
+    if j.get("grad_ok") is False:
+        return False, "for an earlier graduating class than 2027"
     if yrs is not None and yrs > filters.max_years:
         return False, f"asks {yrs}+ years"
     if filters.is_plain(j["title"]):
@@ -925,6 +950,7 @@ async def run():
             # unreadable description counts as senior-sounding, so a plain title is not sent blind
             j["senior_desc"] = not text or bool(RE_SENIOR_DESC.search(text))
             j["entry_desc"] = bool(text and RE_ENTRY_DESC.search(text))
+            j["grad_ok"] = grad_year_ok(text, j["title"])
 
         if dry:
             picked = {}
@@ -952,7 +978,7 @@ async def run():
                 dropped[j["sponsorship"]] = dropped.get(j["sponsorship"], 0) + 1
         new = keep
         for j in new:
-            for k in ("_c", "_jid", "_desc", "senior_desc", "entry_desc"):
+            for k in ("_c", "_jid", "_desc", "senior_desc", "entry_desc", "grad_ok"):
                 j.pop(k, None)
         new.sort(key=lambda j: j["posted"] or "", reverse=True)
         new.sort(key=lambda j: j["sponsorship"] != "yes")
