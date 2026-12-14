@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "lever:gridware#60d4ea34-08c4-43ef-8101-40137f2dc6e2",
+  "company": "Gridware",
+  "ats": "lever",
+  "title": "Software Engineer, Data Platform",
+  "location": "San Francisco, CA",
+  "url": "https://jobs.lever.co/gridware/60d4ea34-08c4-43ef-8101-40137f2dc6e2",
+  "posted": "2026-12-14T18:08:36.367000+00:00",
+  "region": "US",
+  "found": "2026-12-14T18:15:00.662031+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "apple:apple#200699388",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Embedded Firmware Engineer - Image Signal Processor (ISP)",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200699388/embedded-firmware-engineer-image-signal-processor-isp",
+  "posted": "2026-12-14T18:07:23.887000+00:00",
+  "region": "US",
+  "found": "2026-12-14T18:15:00.662031+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "ashby:1x#fe350cca-d648-4c64-a054-be804bcd1729",
   "company": "1X",
   "ats": "ashby",
