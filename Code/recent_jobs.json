@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "ashby:amplitude#42f140f6-8eab-49f4-bdb1-5091c1d6f4e2",
+  "company": "Amplitude",
+  "ats": "ashby",
+  "title": "Security Engineer II",
+  "location": "San Francisco  (United States)",
+  "url": "https://jobs.ashbyhq.com/amplitude/42f140f6-8eab-49f4-bdb1-5091c1d6f4e2",
+  "posted": "2026-12-14T22:35:14.167000+00:00",
+  "region": "US",
+  "found": "2026-12-14T22:45:01.151914+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "ashby:amplitude#10e009bb-1c27-4e01-8221-a706fc065e58",
+  "company": "Amplitude",
+  "ats": "ashby",
+  "title": "Software Engineer II, Session Replay - Product Engineering",
+  "location": "San Francisco  (United States)",
+  "url": "https://jobs.ashbyhq.com/amplitude/10e009bb-1c27-4e01-8221-a706fc065e58",
+  "posted": "2026-12-14T22:30:54.765000+00:00",
+  "region": "US",
+  "found": "2026-12-14T22:45:01.151914+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:contoro#3c793553-db53-47ac-90ae-b25186a39923",
   "company": "Contoro",
   "ats": "ashby",
