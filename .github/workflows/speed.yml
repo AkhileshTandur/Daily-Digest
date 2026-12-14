@@ -18,4 +18,4 @@ jobs:
           echo "SECONDS_TAKEN $(( $(date +%s) - start ))"
           echo "BOARDS_READ $(grep -c "^\[dry run\] .*: [0-9]* jobs" out.txt)"
           grep -c "dry run\] match" out.txt || true
-          tail -c 600 out.txt
+          grep -oE "'[a-z]+:[^']+': '[^']+'" out.txt | sed -E "s/'([a-z]+):[^']+': '([^']+)'/\\1 \\2/" | sort | uniq -c | sort -rn | head -15
