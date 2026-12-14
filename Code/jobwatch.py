@@ -59,8 +59,12 @@ RE_US = re.compile(rf"(?i)united states|\busa\b|\bu\.s\.a?\b|\bus\b|\bamericas?\
 RE_US_ABBR = re.compile(rf"(?:,|\s-)\s*(?:{US_ABBR})\b")
 RE_INDIA = re.compile(
     r"(?i)\bindia\b|bangalore|bengaluru|hyderabad|pune|chennai|mumbai|delhi|gurgaon|gurugram|"
-    r"noida|kolkata|ahmedabad|kochi|coimbatore|jaipur|thiruvananthapuram|trivandrum|mysore|mysuru"
+    r"noida|kolkata|ahmedabad|kochi|coimbatore|jaipur|thiruvananthapuram|trivandrum|mysore|mysuru|"
+    r"karnataka|telangana|maharashtra|tamil nadu|andhra pradesh|kerala|gujarat|haryana|"
+    r"uttar pradesh|west bengal"
 )
+# "City, KA, IN": a region code then IN means India, "Indianapolis, IN" stays Indiana
+RE_INDIA_CODE = re.compile(r",\s*[A-Za-z]{2,}\s*,\s*IN\s*$")
 RE_NON_US = re.compile(
     r"(?i)\b(canada|toronto|vancouver|montreal|uk|united kingdom|england|london|ireland|dublin|"
     r"germany|berlin|munich|france|paris|netherlands|amsterdam|spain|madrid|barcelona|portugal|"
@@ -87,10 +91,12 @@ def region_of(location):
     code = RE_COUNTRY_CODE.search(loc)
     if code:
         return {"US": "US", "IN": "IN"}.get(code.group(1).upper())
+    # India first: "Bengaluru, KA, IN" and "Chennai, TN" look like US state codes
+    # but a posting listing a US city too ("San Francisco, CA; Bangalore") stays US
+    if RE_INDIA.search(loc) or RE_INDIA_CODE.search(loc):
+        return "US" if RE_US.search(loc) else "IN"
     if RE_US.search(loc) or RE_US_ABBR.search(loc):
         return "US"
-    if RE_INDIA.search(loc):
-        return "IN"
     if RE_NON_US.search(loc):
         return None
     # a city we don't recognise ("Cupertino", "Hybrid") or plain "Remote": keep it,
