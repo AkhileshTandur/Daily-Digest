@@ -243,6 +243,19 @@ RE_YEARS = re.compile(
     r"(?:or more\s+)?(?:years?|yrs?)\b(?:'|’)?[^.;\n]{0,60}?\b(?:experience|exp\b)"
 )
 
+# "7+ years in security engineering", "at least 5 years building distributed systems",
+# "5 years working with Kubernetes": years without the word "experience"
+RE_YEARS_ALT = re.compile(
+    rf"(?i)(?:\b(?:at least|minimum(?: of)?|min\.?|over|more than)\s+{_N}\s*\+?\s*(?:years?|yrs?)\b"
+    rf"|\b{_N}\s*\+\s*(?:years?|yrs?)\b"
+    rf"|\b{_N}\s*(?:years?|yrs?)\s+(?:of\s+)?(?:in|with|as an?|working|building|developing|designing|leading|"
+    r"doing|shipping|writing|hands-on|professional|industry|relevant|related|practical|production|"
+    r"software|engineering|security|backend|frontend|full[- ]stack|data|ml|machine learning)\b)"
+)
+# phrases where a number of years is about the company, not the candidate
+RE_YEARS_NOT_YOU = re.compile(r"(?i)(?:for (?:the )?(?:past|over|nearly|almost)|we(?:'ve| have)|founded|since|"
+                              r"company|history|track record of|in business)[^.]{0,40}$")
+
 
 RE_DEGREE = re.compile(r"(?i)\b(bachelor'?s?|b\.?s\.?|b\.?a\.?|undergraduate|master'?s?|m\.?s\.?|mba|"
                        r"graduate degree|advanced degree|ph\.?d\.?|doctorate|doctoral)\b")
@@ -264,8 +277,15 @@ def years_required(text):
     PhD-only paths are ignored. Otherwise the highest stated minimum wins."""
     t = re.sub(r"\s+", " ", text or "")
     by_kind = {"bachelor": [], "master": [], "phd": [], "none": []}
-    for m in RE_YEARS.finditer(t):
-        raw = m.group(1).lower()
+    matches = list(RE_YEARS.finditer(t))
+    for m in RE_YEARS_ALT.finditer(t):
+        if any(m.start() < x.end() and x.start() < m.end() for x in matches):
+            continue  # already counted by the main pattern
+        if RE_YEARS_NOT_YOU.search(t[max(0, m.start() - 60):m.start()]):
+            continue
+        matches.append(m)
+    for m in matches:
+        raw = next(g for g in m.groups() if g).lower()
         n = int(raw) if raw.isdigit() else NUM_WORDS[raw]
         if n >= 20:  # skip "our 25 years of experience in the industry"
             continue
