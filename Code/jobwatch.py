@@ -250,16 +250,50 @@ RE_YEARS = re.compile(
 )
 
 
+RE_DEGREE = re.compile(r"(?i)\b(bachelor'?s?|b\.?s\.?|b\.?a\.?|undergraduate|master'?s?|m\.?s\.?|mba|"
+                       r"graduate degree|advanced degree|ph\.?d\.?|doctorate|doctoral)\b")
+
+
+def _degree_kind(word):
+    w = word.lower().replace(".", "")
+    if w.startswith(("ph", "doctor")):
+        return "phd"
+    if w.startswith(("master", "ms", "mba", "graduate", "advanced")):
+        return "master"
+    return "bachelor"
+
+
 def years_required(text):
-    """Highest minimum years of experience the description asks for, or None if it never says."""
+    """Minimum years of experience the description asks of someone with a Master's, or None.
+
+    "Bachelor's and 5 years, or Master's and 3 years" gives 3 (the Master's path).
+    PhD-only paths are ignored. Otherwise the highest stated minimum wins."""
     t = re.sub(r"\s+", " ", text or "")
-    found = []
+    by_kind = {"bachelor": [], "master": [], "phd": [], "none": []}
     for m in RE_YEARS.finditer(t):
         raw = m.group(1).lower()
         n = int(raw) if raw.isdigit() else NUM_WORDS[raw]
-        if n < 20:  # skip "our 25 years of experience in the industry"
-            found.append(n)
-    return max(found) if found else None
+        if n >= 20:  # skip "our 25 years of experience in the industry"
+            continue
+        # which degree this number belongs to: the closest degree word just before it
+        # (same sentence only, so "PhD and 1 year. Otherwise 5+ years" keeps the 5 general)
+        start = max(0, m.start() - 90, t.rfind(". ", 0, m.start()) + 1)
+        degs = list(RE_DEGREE.finditer(t, start, m.start()))
+        kind = _degree_kind(degs[-1].group(1)) if degs else "none"
+        by_kind[kind].append(n)
+    if by_kind["master"]:
+        return max(by_kind["master"])
+    rest = by_kind["bachelor"] + by_kind["none"]
+    return max(rest) if rest else None
+
+
+# a plain title with no years stated is kept unless the description reads senior
+RE_SENIOR_DESC = re.compile(
+    r"(?i)\b(senior[- ]level|staff[- ]level|"
+    r"extensive experience|significant experience|substantial experience|proven track record|"
+    r"seasoned|deep expertise|expert[- ]level|several years|many years|multiple years|"
+    r"mentor(?:ing)? (?:junior|other) engineers|people manager|manage a team)\b"
+)
 
 
 def sponsorship(text):
@@ -736,6 +770,8 @@ async def run():
                 text = None
             j["sponsorship"], j["sponsor_quote"] = sponsorship(text)
             j["years"] = years_required(text)
+            # unreadable description counts as senior-sounding, so a plain title is not sent blind
+            j["senior_desc"] = not text or bool(RE_SENIOR_DESC.search(text))
 
         if dry:
             picked = {}
@@ -760,7 +796,7 @@ async def run():
             if yrs is not None and yrs > filters.max_years:
                 dropped["years"] += 1
                 continue
-            if yrs is None and filters.is_plain(j["title"]):
+            if yrs is None and filters.is_plain(j["title"]) and j.get("senior_desc", True):
                 dropped["years"] += 1
                 continue
             keep.append(j)
@@ -774,7 +810,7 @@ async def run():
                 dropped[st] += 1
         new = keep
         for j in new:
-            for k in ("_c", "_jid", "_desc"):
+            for k in ("_c", "_jid", "_desc", "senior_desc"):
                 j.pop(k, None)
         new.sort(key=lambda j: j["posted"] or "", reverse=True)
         new.sort(key=lambda j: j["sponsorship"] != "yes")
