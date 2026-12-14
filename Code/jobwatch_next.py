@@ -79,6 +79,25 @@ RE_LEVEL_NUM = re.compile(r"(?<![\w./&])(?:I|1)(?![\w./+&])")
 RE_COUNTRY_CODE = re.compile(r"\(country ([A-Za-z]{2})\)")
 
 
+# ISO codes that are not also US state codes, as their own token: "-REMOTE, AU-", "Belo Horizonte, BRA"
+RE_FOREIGN_CODE = re.compile(
+    r"(?:^|[\s,(/-])(AU|UK|GB|FR|NL|ES|IE|PL|SG|JP|CN|KR|BR|MX|CL|PH|VN|AE|NZ|SE|DK|NO|FI|CH|AT|BE|PT|CZ|"
+    r"RO|HU|GR|TR|EG|NG|KE|ZA|TW|HK|TH|PK|BD|LK|UA|RU|CR|UY|PE|EE|LV|LT|BG|RS|HR|SK|SI|LU|IS|"
+    r"BRA|CAN|GBR|DEU|FRA|MEX|JPN|CHN|AUS|IRL|ESP|ITA|NLD|POL|ISR|SGP|KOR|ARE|SAU|CRI|ARG|COL|CHL|PHL|"
+    r"VNM|ZAF|EGY|TUR|ROU|CZE|HUN|SWE|NOR|DNK|FIN|CHE|AUT|BEL|PRT|NZL|TWN|HKG|THA|PAK|UKR|POR)(?=$|[\s,)/-])")
+RE_FOREIGN_CITY = re.compile(
+    r"(?i)\b(adelaide|perth|canberra|hobart|gold coast|wellington|christchurch|edmonton|winnipeg|halifax|"
+    r"quebec|edinburgh|glasgow|leeds|belfast|cardiff|lyon|marseille|toulouse|rotterdam|utrecht|eindhoven|"
+    r"the hague|antwerp|ghent|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|nuremberg|"
+    r"gothenburg|malmö|malmo|aarhus|bergen|tampere|espoo|porto|seville|bilbao|turin|bologna|florence|"
+    r"gdansk|poznan|poznań|lodz|łódź|brno|bratislava|ljubljana|zagreb|thessaloniki|ankara|izmir|tbilisi|"
+    r"yerevan|baku|almaty|tashkent|minsk|gibraltar|hsinchu|kaohsiung|busan|fukuoka|nagoya|kyoto|yokohama|"
+    r"chengdu|wuhan|nanjing|suzhou|penang|cebu|da nang|phnom penh|yangon|chiang mai|amman|beirut|muscat|"
+    r"manama|accra|kigali|addis ababa|casablanca|tunis|kampala|dar es salaam|lusaka|querétaro|queretaro|"
+    r"tijuana|puebla|rosario|curitiba|porto alegre|recife|florianópolis|florianopolis|belo horizonte|"
+    r"campinas|quito|guayaquil|santo domingo|asunción|asuncion|caracas|noida|bangalore)\b")
+
+
 def region_of(location):
     """Return 'US', 'IN' or None for a location string."""
     loc = (location or "").strip()
@@ -97,13 +116,52 @@ def region_of(location):
     if RE_US.search(us_text):
         return "US"
     # a foreign country or city beats a bare two-letter code ("Berlin, DE" is not Delaware)
-    if RE_NON_US.search(loc) or RE_NOT_US_AMERICA.search(loc):
+    if (RE_NON_US.search(loc) or RE_NOT_US_AMERICA.search(loc) or RE_FOREIGN_CODE.search(loc)
+            or RE_FOREIGN_CITY.search(loc)):
         return None
     if RE_US_ABBR.search(loc):
         return "US"
     # a city we don't recognise ("Cupertino", "Hybrid") or plain "Remote": keep it,
     # a few false alarms are better than missing a US job
     return "US"
+
+
+# A title must name a tech ROLE and a tech AREA. "Software Engineer", "Data Analyst",
+# "Security Engineer" pass. "Security Officer", "Electrical Engineer", "Finance Analyst" do not.
+RE_ROLE = re.compile(
+    r"(?i)\b(engineer(?:ing)?|developer|programmer|scientist|analyst|architect|consultant|"
+    r"swe|sde|sdet|product manager|program manager|apm|tpm|atpm)\b")
+RE_TECH_AREA = re.compile(
+    r"(?i)\b(software|data|ml|machine learning|ai|a\.i\.|artificial intelligence|llm|genai|gen ai|nlp|"
+    r"computer vision|vision|deep learning|cloud|devops|devsecops|mlops|platform|infrastructure|site reliability|"
+    r"reliability|sre|backend|back[- ]end|frontend|front[- ]end|full[- ]?stack|web|mobile|ios|android|"
+    r"security|cyber|cybersecurity|appsec|network|soc|incident response|threat|detection|firmware|"
+    r"embedded software|embedded|qa|quality assurance|test automation|automation|test|sdet|solutions|"
+    r"forward deployed|support|implementation|integration|analytics|business intelligence|bi|"
+    r"research|applied|perception|autonomy|robotics|distributed|compute|kernel|compiler|graphics|game|"
+    r"api|systems|database|sql|etl|it|product|tools|build|release|growth|payments|java|python|golang|"
+    r"c\+\+|\.net|salesforce|unity|quant|quantitative|business|operations|marketing|insights|technical|"
+    r"computer|computing|information|digital|swe|sde|sdet|drivers?|linux|unix|storage)\b")
+# words that turn a tech-looking title into a different field
+RE_NOT_TECH = re.compile(
+    r"(?i)\b(electrical|electronics?|mechanical|civil|structural|chemical|environmental|transportation|"
+    r"traffic|geotechnical|hydraulic|hvac|plumbing|controls engineer|airframe|propulsion|thermal|optical|"
+    r"photonics|materials?|manufacturing|industrial|ehs|asic|rtl|design verification|analog|pcb|"
+    r"components? engineer|vehicle|cfd|aeroacoustics?|rf|gnc|flight control|chip design|silicon|"
+    r"product developer|project developer|business developer|land developer|lab|commissioning|"
+    r"sox|commissions|capital markets|yield|benefits|people analyst|behavior(?:al)? analyst|bcba|"
+    r"fraud|geopolitical|hedging|workforce management|contact center|call center|"
+    r"contract|contractor|temporary|temp|part[- ]time|fixed[- ]term|ftc|freelance|seasonal|1099|"
+    r"expressions? of interest|work from home|shift|supervisor|officer|concierge|inspector|"
+    r"coordinator|representative|mechanic|operator|assistant engineer)\b")
+# "Software Engineer 3", "Engineer IV", "SDE III": past entry level
+RE_SENIOR_NUM = re.compile(r"(?i)\b(?:engineer|developer|scientist|analyst|sde|swe|architect)\s*[,-]?\s*(?:3|4|5|6|iii|iv|v|vi)\b"
+                           r"|\b(?:l[4-9]|level\s*[3-9]|e[4-9]|ic[3-9])\b")
+# government employers and contractors, matched on the company name
+RE_GOV_COMPANY = re.compile(
+    r"(?i)\b(city and county|city of|county of|state of|department of|commonwealth of|school district|"
+    r"public schools|federal|government|national laborator(?:y|ies)|national lab|nasa|jet propulsion|"
+    r"army|navy|air force|marine corps|veterans affairs)\b")
 
 
 class Filters:
@@ -125,6 +183,12 @@ class Filters:
             return False
         if not self.tech.search(t):
             return False
+        # strict check: a tech role plus a tech area, nothing from another field, not past level 2
+        area_text = re.sub(r"(?i)data\s+cent(?:er|re)s?", " ", t)  # "Data Center" ops is not data work
+        if not RE_ROLE.search(t) or not RE_TECH_AREA.search(area_text):
+            return False
+        if RE_NOT_TECH.search(t_check) or RE_SENIOR_NUM.search(t):
+            return False
         if self.level.search(t) or RE_LEVEL_NUM.search(t):
             return True
         return self.plain_ok
@@ -136,7 +200,7 @@ class Filters:
 
     def company_ok(self, name):
         n = (name or "").lower()
-        return not any(b in n for b in self.blocked)
+        return not any(b in n for b in self.blocked) and not RE_GOV_COMPANY.search(name or "")
 
 
 # ---------------------------------------------------------------- helpers
@@ -476,7 +540,11 @@ class Fetcher:
                 for l in j.get("lists") or []:
                     parts += [l.get("text") or "", re.sub(r"<[^>]+>", " ", l.get("content") or "")]
                 desc = "\n".join(parts)
-            out.append(job(c, "lever", j["id"], j.get("text"), "; ".join(l for l in locs if l),
+            loc = "; ".join(l for l in locs if l)
+            country = (j.get("country") or "").upper()
+            if country and country != "US":
+                loc = f"{loc} (country {country})"
+            out.append(job(c, "lever", j["id"], j.get("text"), loc,
                            j.get("hostedUrl"), parse_ms(j.get("createdAt")), desc=desc))
         return out
 
