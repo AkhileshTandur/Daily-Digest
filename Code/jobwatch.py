@@ -624,7 +624,12 @@ class Fetcher:
                 path = j.get("externalPath")
                 if not path or path in found:
                     continue
-                found[path] = job(c, "workday", path, j.get("title"), j.get("locationsText"),
+                loc = j.get("locationsText") or ""
+                hint = re.match(r"/job/([^/]+)/", path)
+                if hint and (re.search(r"(?i)\d+\s+locations", loc) or not loc):
+                    # "2 Locations" hides the places; the job's web address starts with the main one
+                    loc = f"{loc} ({hint.group(1).replace('-', ' ').strip()})"
+                found[path] = job(c, "workday", path, j.get("title"), loc,
                                   f"{base}/en-US/{c['site']}{path}", parse_workday_posted(j.get("postedOn")),
                                   date_only=True)
         return list(found.values())
@@ -729,7 +734,13 @@ class Fetcher:
             base = f"https://{c['tenant']}.{c['dc']}.myworkdayjobs.com"
             d = await self.request("GET", f"{base}/wday/cxs/{c['tenant']}/{c['site']}{jid}",
                                    headers={"Accept": "application/json"})
-            return html_to_text((d.get("jobPostingInfo") or {}).get("jobDescription"))
+            info = d.get("jobPostingInfo") or {}
+            locs = [info.get("location") or ""] + list(info.get("additionalLocations") or [])
+            country = ((info.get("country") or {}).get("descriptor") or "")
+            real = "; ".join(l for l in locs if l)
+            if real or country:
+                j["location"] = real + (f" ({country})" if country and country not in real else "")
+            return html_to_text(info.get("jobDescription"))
         return None
 
     async def fetch(self, c, cfg):
@@ -961,6 +972,16 @@ async def run():
             new = [j for js in picked.values() for j in js]
         if new:
             await asyncio.gather(*(check(j) for j in new))
+        # the job page can reveal the real locations ("2 Locations" on Workday): check again
+        still_us = []
+        for j in new:
+            reg = region_of(j["location"])
+            if reg in filters.regions:
+                j["region"] = reg
+                still_us.append(j)
+            else:
+                dropped["not US"] = dropped.get("not US", 0) + 1
+        new = still_us
         if dry:
             for j in new:
                 print(f"[dry run] match: {j['company']} | {j['title']} | {j['location'][:50]} | "
