@@ -1,0 +1,29 @@
+name: new grad catch-up list
+
+# One-time (or on demand): list every new grad / entry-level role open right now.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  backlog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: Code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python backlog.py
+      - run: |
+          git config user.name "jobwatch-bot"
+          git config user.email "jobwatch-bot@users.noreply.github.com"
+          git add backlog_newgrad.json backlog_newgrad.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "new grad catch-up list"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
