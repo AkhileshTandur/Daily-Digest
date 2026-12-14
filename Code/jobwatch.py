@@ -249,20 +249,60 @@ def sponsorship(text):
     return "unknown", ""
 
 
+class Lane:
+    """A request lane for one host: caps parallel requests, spaces them out, and
+    pauses the whole lane when the host says 429, so one block doesn't fail every board."""
+
+    def __init__(self, parallel, gap_sec):
+        self.sem = asyncio.Semaphore(parallel)
+        self.gap = gap_sec
+        self.next_at = 0.0
+        self.paused_until = 0.0
+        self.lock = asyncio.Lock()
+
+    async def wait_turn(self):
+        async with self.lock:
+            now = time.monotonic()
+            start = max(now, self.next_at, self.paused_until)
+            self.next_at = start + self.gap
+        if start > now:
+            await asyncio.sleep(start - now)
+
+    def pause(self, sec):
+        self.paused_until = max(self.paused_until, time.monotonic() + sec)
+
+
+def retry_after(r, default):
+    try:
+        return min(max(float(r.headers.get("Retry-After", default)), 1.0), 60.0)
+    except ValueError:
+        return default
+
+
 class Fetcher:
-    def __init__(self, session, sem, timeout, workday_sem=None):
+    def __init__(self, session, sem, timeout, workday_sem=None, cfg=None):
+        cfg = cfg or {}
         self.s = session
         self.sem = sem
-        self.workday_sem = workday_sem or sem
         self.timeout = aiohttp.ClientTimeout(total=timeout)
         self.failed = {}  # company id -> reason
         self.workday_429 = 0
+        self.greenhouse_429 = 0
+        # Greenhouse and Workday rate-limit by IP, so each gets its own slow lane
+        self.lanes = {
+            "greenhouse.io": Lane(cfg.get("greenhouse_concurrency", 8), cfg.get("greenhouse_gap_sec", 0.1)),
+            "myworkdayjobs.com": Lane(cfg.get("workday_concurrency", 2), cfg.get("workday_gap_sec", 1.2)),
+        }
         self.wants = lambda title: True  # set by run(): only keep descriptions for likely matches
 
     async def request(self, method, url, text=False, **kw):
-        sem = self.workday_sem if "myworkdayjobs.com" in url else self.sem
-        for attempt in range(3):
-            retry = None
+        lane = next((l for host, l in self.lanes.items() if host in url), None)
+        sem = lane.sem if lane else self.sem
+        tries = 4 if lane else 3
+        for attempt in range(tries):
+            retry, wait = None, 4 + attempt * 6
+            if lane:
+                await lane.wait_turn()
             async with sem:
                 try:
                     async with self.s.request(method, url, timeout=self.timeout, **kw) as r:
@@ -270,14 +310,20 @@ class Fetcher:
                             return await (r.text() if text else r.json(content_type=None))
                         if r.status == 429 or r.status >= 500:
                             retry = f"HTTP {r.status}"
-                            if r.status == 429 and sem is self.workday_sem:
-                                self.workday_429 += 1
+                            if r.status == 429:
+                                wait = retry_after(r, 10 + attempt * 10)
+                                if lane:
+                                    lane.pause(wait)  # back off the whole host, not just this board
+                                if "myworkdayjobs.com" in url:
+                                    self.workday_429 += 1
+                                elif "greenhouse.io" in url:
+                                    self.greenhouse_429 += 1
                         else:
                             raise LookupError(f"HTTP {r.status}")
                 except (aiohttp.ClientError, asyncio.TimeoutError, json.JSONDecodeError) as e:
                     retry = type(e).__name__
-            if attempt < 2:
-                await asyncio.sleep(4 + attempt * 6)  # wait without holding a connection slot
+            if attempt < tries - 1:
+                await asyncio.sleep(wait)  # wait without holding a connection slot
         raise LookupError(retry or "gave up")
 
     # --- one function per job board type -------------------------------
@@ -338,7 +384,7 @@ class Fetcher:
         return out
 
     async def workday(self, c, queries):
-        if self.workday_429 > 25:
+        if self.workday_429 > 60:
             raise LookupError("skipped, Workday rate limit hit this run")
         base = f"https://{c['tenant']}.{c['dc']}.myworkdayjobs.com"
         api = f"{base}/wday/cxs/{c['tenant']}/{c['site']}/jobs"
@@ -590,8 +636,13 @@ async def run():
     others = [c for c in companies if c["ats"] != "workday"]
     per_run = cfg.get("workday_per_run", 100)
     cursor = state.get("workday_cursor", 0) % max(len(wd), 1)
-    wd_batch = (wd + wd)[cursor:cursor + min(per_run, len(wd))]
-    next_cursor = (cursor + len(wd_batch)) % max(len(wd), 1)
+    # boards that were rate-limited last round go first, so none get skipped for a full rotation
+    by_id = {c["id"]: c for c in wd}
+    retry_wd = [by_id[i] for i in state.get("workday_retry", []) if i in by_id][:per_run // 2]
+    fresh = (wd + wd)[cursor:cursor + min(per_run - len(retry_wd), len(wd))]
+    next_cursor = (cursor + len(fresh)) % max(len(wd), 1)
+    retry_ids = {c["id"] for c in retry_wd}
+    wd_batch = retry_wd + [c for c in fresh if c["id"] not in retry_ids]
     companies = others + wd_batch
     n_dead = len(companies)
     companies = [c for c in companies if c["id"] not in dead]
@@ -601,8 +652,7 @@ async def run():
     sem = asyncio.Semaphore(cfg.get("concurrency", 40))
     conn = aiohttp.TCPConnector(limit=cfg.get("concurrency", 40), ttl_dns_cache=600)
     async with aiohttp.ClientSession(connector=conn, headers={"User-Agent": UA}) as session:
-        wsem = asyncio.Semaphore(cfg.get("workday_concurrency", 8))
-        f = Fetcher(session, sem, cfg.get("request_timeout_sec", 10), wsem)
+        f = Fetcher(session, sem, cfg.get("request_timeout_sec", 10), cfg=cfg)
         f.wants = filters.title_ok
         if os.getenv("JOBWATCH_TEST") == "true":
             await send_text(session, "✅ Connected. New entry-level jobs will show up here every 15 minutes.")
@@ -693,8 +743,12 @@ async def run():
     for cid, reason in f.failed.items():
         if "HTTP 404" in reason or "HTTP 410" in reason:
             dead[cid] = now_ts
+    # Workday boards that got blocked or ran out of time this round are retried next round
+    workday_retry = [c["id"] for c, jobs in zip(companies, results)
+                     if c["ats"] == "workday" and jobs is None and c["id"] not in dead
+                     and any(k in f.failed.get(c["id"], "429") for k in ("429", "rate limit"))]
     SEEN_FILE.write_text(json.dumps({"jobs": seen, "companies": sorted(known), "dead": dead,
-                                     "workday_cursor": next_cursor},
+                                     "workday_cursor": next_cursor, "workday_retry": workday_retry},
                                     separators=(",", ":")))
 
     # rolling list of recent alerts (handy for other tools to read)
@@ -704,7 +758,8 @@ async def run():
     RECENT_FILE.write_text(json.dumps(recent, indent=1, ensure_ascii=False))
 
     ok = len(companies) - len(f.failed) - n_unfinished
-    print(f"Workday batch {cursor}-{cursor + len(wd_batch)} of {len(wd)}, {f.workday_429} Workday 429s. "
+    print(f"Workday batch {cursor}-{next_cursor} of {len(wd)} (+{len(retry_wd)} retried), {f.workday_429} Workday 429s, "
+          f"{f.greenhouse_429} Greenhouse 429s. "
           f"skipped {n_dead} dead boards, checked {ok}/{len(companies)} boards, {total} open jobs, {len(new)} new matches, "
           f"{len(f.failed)} boards failed, {n_unfinished} not reached (time limit), {time.time() - t0:.0f}s. "
           f"Sponsorship check dropped: {dropped['no']} say no sponsorship/citizenship/clearance, "
