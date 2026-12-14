@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:contoro#3c793553-db53-47ac-90ae-b25186a39923",
+  "company": "Contoro",
+  "ats": "ashby",
+  "title": "Robotics Engineer, Deployment",
+  "location": "Stockton, CA (United States)",
+  "url": "https://jobs.ashbyhq.com/contoro/3c793553-db53-47ac-90ae-b25186a39923",
+  "posted": "2026-12-14T22:26:17.356000+00:00",
+  "region": "US",
+  "found": "2026-12-14T22:30:00.917359+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:people-data-labs#ff8fe7ac-5204-4f7b-95f9-428f4e93b6eb",
   "company": "People Data Labs",
   "ats": "ashby",
