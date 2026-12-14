@@ -55,7 +55,9 @@ US_CITIES = (
     "Silicon Valley|Pittsburgh|Philadelphia|Dallas|Houston|Miami|Phoenix|Salt Lake City|Portland|"
     "San Diego|Raleigh|Durham|Nashville|Detroit|Minneapolis|Columbus|Charlotte|Washington DC"
 )
-RE_US = re.compile(rf"(?i)united states|\busa\b|\bu\.s\.a?\b|\bus\b|\bamericas?\b|\b(?:{US_STATES})\b|\b(?:{US_CITIES})\b")
+RE_US = re.compile(rf"(?i)united states|\busa\b|\bu\.s\.a?\b|\bus\b|\b(?:north )?americas?\b|\b(?:{US_STATES})\b|\b(?:{US_CITIES})\b")
+# "Latin America", "South America" are not the US
+RE_NOT_US_AMERICA = re.compile(r"(?i)\b(?:latin|south|central)\s+america")
 RE_US_ABBR = re.compile(rf"(?:,|\s-)\s*(?:{US_ABBR})\b")
 RE_INDIA = re.compile(
     r"(?i)\bindia\b|bangalore|bengaluru|hyderabad|pune|chennai|mumbai|delhi|gurgaon|gurugram|"
@@ -73,7 +75,29 @@ RE_NON_US = re.compile(
 RE_LEVEL_NUM = re.compile(r"(?<![\w./&])(?:I|1)(?![\w./+&])")
 
 
-RE_COUNTRY_CODE = re.compile(r"\(([A-Za-z]{2})\)\s*(?:Remote)?\s*$")
+# SmartRecruiters jobs carry their country as "(country VN)", written by our own fetcher
+RE_COUNTRY_CODE = re.compile(r"\(country ([A-Za-z]{2})\)")
+
+
+# ISO codes that are not also US state codes, as their own token: "-REMOTE, AU-", "Belo Horizonte, BRA"
+RE_FOREIGN_CODE = re.compile(
+    r"(?:^|[\s,(/-])(AU|UK|GB|FR|NL|ES|IE|PL|SG|JP|CN|KR|BR|MX|CL|PH|VN|AE|NZ|SE|DK|NO|FI|CH|AT|BE|PT|CZ|"
+    r"RO|HU|GR|TR|EG|NG|KE|ZA|TW|HK|TH|PK|BD|LK|UA|RU|CR|UY|PE|EE|LV|LT|BG|RS|HR|SK|SI|LU|IS|"
+    r"BRA|CAN|GBR|DEU|FRA|MEX|JPN|CHN|AUS|IRL|ESP|ITA|NLD|POL|ISR|SGP|KOR|ARE|SAU|CRI|ARG|COL|CHL|PHL|"
+    r"VNM|ZAF|EGY|TUR|ROU|CZE|HUN|SWE|NOR|DNK|FIN|CHE|AUT|BEL|PRT|NZL|TWN|HKG|THA|PAK|UKR|POR)(?=$|[\s,)/-])")
+RE_FOREIGN_CITY = re.compile(
+    r"(?i)\b(adelaide|perth|canberra|hobart|gold coast|wellington|christchurch|edmonton|winnipeg|halifax|"
+    r"quebec|edinburgh|glasgow|leeds|belfast|cardiff|lyon|marseille|toulouse|rotterdam|utrecht|eindhoven|"
+    r"the hague|antwerp|ghent|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|nuremberg|"
+    r"gothenburg|malmö|malmo|aarhus|bergen|tampere|espoo|porto|seville|bilbao|turin|bologna|florence|"
+    r"gdansk|poznan|poznań|lodz|łódź|brno|bratislava|ljubljana|zagreb|thessaloniki|ankara|izmir|tbilisi|"
+    r"yerevan|baku|almaty|tashkent|minsk|gibraltar|hsinchu|kaohsiung|busan|fukuoka|nagoya|kyoto|yokohama|"
+    r"chengdu|wuhan|nanjing|suzhou|penang|cebu|da nang|phnom penh|yangon|chiang mai|amman|beirut|muscat|"
+    r"manama|accra|kigali|addis ababa|casablanca|tunis|kampala|dar es salaam|lusaka|querétaro|queretaro|"
+    r"tijuana|puebla|rosario|curitiba|porto alegre|recife|florianópolis|florianopolis|belo horizonte|"
+    r"campinas|quito|guayaquil|santo domingo|asunción|asuncion|caracas|noida|bangalore|hsin-?chu|taoyuan|tainan|"
+    r"basingstoke|guildford|swindon|bracknell|slough|milton keynes|sheffield|nottingham|dundee|stevenage|"
+    r"farnborough|crawley|cheltenham)\b")
 
 
 def region_of(location):
@@ -89,13 +113,60 @@ def region_of(location):
     # but a posting listing a US city too ("San Francisco, CA; Bangalore") stays US
     if RE_INDIA.search(loc) or RE_INDIA_CODE.search(loc):
         return "US" if RE_US.search(loc) else "IN"
-    if RE_US.search(loc) or RE_US_ABBR.search(loc):
+    us_text = RE_NOT_US_AMERICA.sub(" ", loc)
+    # a US state, city or "United States" wins, even next to a foreign city
+    if RE_US.search(us_text):
         return "US"
-    if RE_NON_US.search(loc):
+    # a foreign country or city beats a bare two-letter code ("Berlin, DE" is not Delaware)
+    if (RE_NON_US.search(loc) or RE_NOT_US_AMERICA.search(loc) or RE_FOREIGN_CODE.search(loc)
+            or RE_FOREIGN_CITY.search(loc)):
         return None
+    if RE_US_ABBR.search(loc):
+        return "US"
     # a city we don't recognise ("Cupertino", "Hybrid") or plain "Remote": keep it,
     # a few false alarms are better than missing a US job
     return "US"
+
+
+# A title must name a tech ROLE and a tech AREA. "Software Engineer", "Data Analyst",
+# "Security Engineer" pass. "Security Officer", "Electrical Engineer", "Finance Analyst" do not.
+RE_ROLE = re.compile(
+    r"(?i)\b(engineer(?:ing)?|developer|programmer|scientist|researcher|analyst|architect|consultant|"
+    r"swe|sde|sdet|product manager|program manager|apm|tpm|atpm)\b")
+RE_TECH_AREA = re.compile(
+    r"(?i)\b(software|data|ml|machine learning|ai|a\.i\.|artificial intelligence|llm|genai|gen ai|nlp|"
+    r"computer vision|vision|deep learning|cloud|devops|devsecops|mlops|platform|infrastructure|site reliability|"
+    r"reliability|sre|backend|back[- ]end|frontend|front[- ]end|full[- ]?stack|web|mobile|ios|android|"
+    r"security|cyber|cybersecurity|appsec|network|soc|incident response|threat|detection|firmware|"
+    r"embedded software|embedded|qa|quality assurance|test automation|automation|test|sdet|solutions|"
+    r"forward deployed|support|implementation|integration|analytics|business intelligence|bi|"
+    r"research|applied|perception|autonomy|robotics|distributed|compute|kernel|compiler|graphics|game|"
+    r"api|systems|database|sql|etl|it|product|tools|build|release|growth|payments|java|python|golang|"
+    r"c\+\+|\.net|salesforce|unity|quant|quantitative|business|operations|marketing|insights|technical|"
+    r"computer|computing|information|digital|swe|sde|sdet|drivers?|linux|unix|storage)\b")
+# words that turn a tech-looking title into a different field
+RE_NOT_TECH = re.compile(
+    r"(?i)\b(electrical|electronics?|mechanical|civil|structural|chemical|environmental|transportation|"
+    r"traffic|geotechnical|hydraulic|hvac|plumbing|controls engineer|airframe|propulsion|thermal|optical|"
+    r"photonics|materials?|manufacturing|industrial|ehs|asic|rtl|design verification|analog|pcb|"
+    r"components? engineer|vehicle|cfd|aeroacoustics?|rf|gnc|flight control|chip design|silicon|"
+    r"product developer|project developer|business developer|land developer|lab|commissioning|"
+    r"sox|commissions|capital markets|yield|benefits|people analyst|behavior(?:al)? analyst|bcba|"
+    r"fraud|geopolitical|hedging|workforce management|contact center|call center|"
+    r"contract|contractor|temporary|temp|part[- ]time|fixed[- ]term|ftc|freelance|seasonal|1099|"
+    r"expressions? of interest|work from home|shift|supervisor|officer|concierge|inspector|"
+    r"coordinator|representative|mechanic|operator|assistant engineer|component|field|satellites?|spacecraft|"
+    r"avionics|nand|metrology|hardware engineer|vibration|condition monitoring|people operations|people ops|"
+    r"internal(?=\s*[-–:])|internal candidates?|internal only|soc (?:integration|design|architect\w*|verification)|"
+    r"afsim|fedramp|govcloud|il[456]|controls|actuation|actuators?|gas|custodian|hardware)\b")
+# "Software Engineer 3", "Engineer IV", "SDE III": past entry level
+RE_SENIOR_NUM = re.compile(r"(?i)\b(?:engineer|developer|scientist|analyst|sde|swe|architect)\s*[,-]?\s*(?:3|4|5|6|iii|iv|v|vi)\b"
+                           r"|\b(?:l[4-9]|level\s*[3-9]|e[4-9]|ic[3-9])\b")
+# government employers and contractors, matched on the company name
+RE_GOV_COMPANY = re.compile(
+    r"(?i)\b(city and county|city of|county of|state of|department of|commonwealth of|school district|"
+    r"public schools|federal|government|national laborator(?:y|ies)|national lab|nasa|jet propulsion|"
+    r"army|navy|air force|marine corps|veterans affairs)\b")
 
 
 class Filters:
@@ -111,10 +182,17 @@ class Filters:
     def title_ok(self, title):
         t = title or ""
         # "Associate Product Manager" / APM are entry-level even though they say manager
-        t_check = re.sub(r"(?i)associate product manager|\bapm\b", "associate product", t)
+        t_check = re.sub(r"(?i)associate (?:technical )?(?:product|program) manager|\bapm\b|\batpm\b",
+                         "associate product", t)
         if self.exclude.search(t_check) or re.search(r"(?i)data entry", t):
             return False
         if not self.tech.search(t):
+            return False
+        # strict check: a tech role plus a tech area, nothing from another field, not past level 2
+        area_text = re.sub(r"(?i)data\s+cent(?:er|re)s?", " ", t)  # "Data Center" ops is not data work
+        if not RE_ROLE.search(t) or not RE_TECH_AREA.search(area_text):
+            return False
+        if RE_NOT_TECH.search(t_check) or RE_SENIOR_NUM.search(t):
             return False
         if self.level.search(t) or RE_LEVEL_NUM.search(t):
             return True
@@ -127,7 +205,7 @@ class Filters:
 
     def company_ok(self, name):
         n = (name or "").lower()
-        return not any(b in n for b in self.blocked)
+        return not any(b in n for b in self.blocked) and not RE_GOV_COMPANY.search(name or "")
 
 
 # ---------------------------------------------------------------- helpers
@@ -213,6 +291,14 @@ RE_SPONSOR_NO = [re.compile(p, re.I) for p in [
     r"(?:only|must\s+be)\s+(?:a\s+)?(?:u\.?s\.?\s+citizens?\s+(?:or|and)\s+)?(?:green\s+card\s+holders?|permanent\s+residents?)",
     r"authoriz\w+\s+to\s+work\s+in\s+the\s+(?:u\.?s\.?|united states)\s+without\s+(?:the\s+need\s+for\s+)?(?:current\s+or\s+future\s+)?(?:visa\s+|employer\s+)?sponsorship",
     r"(?:opt|cpt|f-?1|stem\s+opt)\b[^.\n]{0,60}\bnot\s+(?:eligible|accepted|considered)",
+    r"requir\w*\s+(?:u\.?s\.?|united\s+states)\s+citizenship",
+    r"(?:must|required to|need to)\s+be\s+(?:a\s+)?united\s+states\s+citizens?",
+    r"(?:only|open\s+to)\s+(?:u\.?s\.?|united\s+states)\s+citizens",
+    r"citizenship\s+(?:is\s+)?(?:required|mandatory)",
+    r"(?:security\s+)?clearance\s+(?:is\s+)?required",
+    r"ability\s+to\s+(?:obtain|maintain|hold|acquire)[^.\n]{0,40}clearance",
+    r"(?:secret|top\s+secret|ts/sci|public\s+trust)\s+clearance",
+    r"export\s+control[^.\n]{0,100}\b(?:u\.?s\.?\s+persons?|citizens?)",
 ]]
 RE_SPONSOR_YES = [re.compile(p, re.I) for p in [
     r"(?:will|can|may|able to|happy to|we)\s+(?:also\s+)?(?:provide|offer|support|consider)\s+(?:visa|immigration|h-?1-?b|work\s+visa|employment\s+visa)\s+sponsorship",
@@ -285,6 +371,15 @@ def years_required(text):
             continue
         matches.append(m)
     for m in matches:
+        # skip "Preferred: 5+ years" style lines: the nearest heading before the number decides
+        before = t[max(0, m.start() - 400):m.start()].lower()
+        pref = max((before.rfind(w) for w in ("preferred", "nice to have", "nice-to-have", "bonus", "plus if",
+                                                "ideally", "desired")), default=-1)
+        req = max((before.rfind(w) for w in ("required", "requirements", "minimum", "basic qualifications",
+                                               "must have", "you have", "what you bring", "required qualifications")),
+                  default=-1)
+        if pref > req:
+            continue
         raw = next(g for g in m.groups() if g).lower()
         n = int(raw) if raw.isdigit() else NUM_WORDS[raw]
         if n >= 20:  # skip "our 25 years of experience in the industry"
@@ -308,6 +403,33 @@ RE_SENIOR_DESC = re.compile(
     r"seasoned|deep expertise|expert[- ]level|several years|many years|multiple years|"
     r"mentor(?:ing)? (?:junior|other) engineers|people manager|manage a team)\b"
 )
+
+
+# a plain title ("Software Engineer") is only sent when the description itself says it is junior
+RE_ENTRY_DESC = re.compile(
+    r"(?i)\b(new\s+grad(?:uate)?s?|recent\s+grad(?:uate)?s?|recently\s+graduated|entry[- ]level|"
+    r"early[- ]career|early\s+in\s+your\s+career|university\s+grad(?:uate)?s?|college\s+grad(?:uate)?s?|"
+    r"class\s+of\s+20(?:25|26|27)|graduating\s+(?:in\s+)?20(?:25|26|27)|0\s*(?:-|–|to)\s*[1-3]\s+years?|"
+    r"no\s+(?:prior\s+)?(?:professional\s+)?experience\s+(?:is\s+)?required)\b"
+)
+
+
+def decide(j, filters, mode):
+    """Final yes/no for a job whose description was checked. Returns (send?, reason)."""
+    yrs = j.get("years")
+    if yrs is not None and yrs > filters.max_years:
+        return False, f"asks {yrs}+ years"
+    if filters.is_plain(j["title"]):
+        # no level word in the title: the description must show it is entry level
+        if not (j.get("entry_desc") or (yrs is not None and yrs <= filters.max_years)):
+            return False, "plain title, description does not show entry level"
+        if j.get("senior_desc") and yrs is None:
+            return False, "plain title, description reads senior"
+    st = j.get("sponsorship")
+    if st == "yes" or (mode == "allow_unmentioned" and st == "unknown"):
+        return True, "ok"
+    return False, {"no": "no sponsorship / citizenship / clearance", "unreadable": "description unreadable",
+                   "unknown": "sponsorship not mentioned"}.get(st, st)
 
 
 def sponsorship(text):
@@ -423,7 +545,11 @@ class Fetcher:
                 for l in j.get("lists") or []:
                     parts += [l.get("text") or "", re.sub(r"<[^>]+>", " ", l.get("content") or "")]
                 desc = "\n".join(parts)
-            out.append(job(c, "lever", j["id"], j.get("text"), "; ".join(l for l in locs if l),
+            loc = "; ".join(l for l in locs if l)
+            country = (j.get("country") or "").upper()
+            if country and country != "US":
+                loc = f"{loc} (country {country})"
+            out.append(job(c, "lever", j["id"], j.get("text"), loc,
                            j.get("hostedUrl"), parse_ms(j.get("createdAt")), desc=desc))
         return out
 
@@ -452,7 +578,7 @@ class Fetcher:
             l = j.get("location") or {}
             country = (l.get("country") or "").upper()
             loc = ", ".join(x for x in [l.get("city"), l.get("region")] if x)
-            loc = f"{loc} ({'United States' if country == 'US' else country})" if country else loc
+            loc = f"{loc} ({'United States' if country == 'US' else 'country ' + country})" if country else loc
             if l.get("remote"):
                 loc += " Remote"
             out.append(job(c, "smartrecruiters", j["id"], j.get("name"), loc,
@@ -798,6 +924,7 @@ async def run():
             j["years"] = years_required(text)
             # unreadable description counts as senior-sounding, so a plain title is not sent blind
             j["senior_desc"] = not text or bool(RE_SENIOR_DESC.search(text))
+            j["entry_desc"] = bool(text and RE_ENTRY_DESC.search(text))
 
         if dry:
             picked = {}
@@ -814,29 +941,18 @@ async def run():
                       f"years={j.get('years')} sponsorship={j['sponsorship']} {j['sponsor_quote'][:120]} | {j['url']}")
             print(f"[dry run] failures: {f.failed}")
             return
-        # experience check: drop jobs asking for more years than you have. A plain title like
-        # "Software Engineer" must also say a number of years, since the title proves nothing
         keep = []
         for j in new:
-            yrs = j.get("years")
-            if yrs is not None and yrs > filters.max_years:
-                dropped["years"] += 1
-                continue
-            if yrs is None and filters.is_plain(j["title"]) and j.get("senior_desc", True):
-                dropped["years"] += 1
-                continue
-            keep.append(j)
-        new = keep
-        keep = []
-        for j in new:
-            st = j["sponsorship"]
-            if st == "yes" or (mode == "allow_unmentioned" and st == "unknown"):
+            ok, why = decide(j, filters, mode)
+            if ok:
                 keep.append(j)
+            elif why.startswith(("asks", "plain")):
+                dropped["years"] += 1
             else:
-                dropped[st] += 1
+                dropped[j["sponsorship"]] = dropped.get(j["sponsorship"], 0) + 1
         new = keep
         for j in new:
-            for k in ("_c", "_jid", "_desc", "senior_desc"):
+            for k in ("_c", "_jid", "_desc", "senior_desc", "entry_desc"):
                 j.pop(k, None)
         new.sort(key=lambda j: j["posted"] or "", reverse=True)
         new.sort(key=lambda j: j["sponsorship"] != "yes")
