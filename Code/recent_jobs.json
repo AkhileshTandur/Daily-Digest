@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:bridgeway#8985797002",
+  "company": "Bridgeway Benefit Technologies",
+  "ats": "greenhouse",
+  "title": "Associate Platform Engineer",
+  "location": "Remote",
+  "url": "https://www.bridgewaybentech.com/job-posting?gh_jid=8985797002",
+  "posted": "2026-12-14T20:51:35+00:00",
+  "region": "US",
+  "found": "2026-12-14T21:00:00.633509+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
+  "key": "ashby:oneapp#fbc0f334-5613-41fc-b5d7-87f2e5a20bee",
+  "company": "ONE Finance",
+  "ats": "ashby",
+  "title": "Platform Engineer, Builder Experience",
+  "location": "United States (Remote) (USA)",
+  "url": "https://jobs.ashbyhq.com/oneapp/fbc0f334-5613-41fc-b5d7-87f2e5a20bee",
+  "posted": "2026-12-14T20:45:11.017000+00:00",
+  "region": "US",
+  "found": "2026-12-14T21:00:00.633509+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:appian#8485159",
   "company": "Appian",
   "ats": "greenhouse",
