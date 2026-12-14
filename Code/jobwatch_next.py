@@ -1,0 +1,931 @@
+#!/usr/bin/env python3
+"""jobwatch: check thousands of company job boards and alert on new entry-level tech jobs.
+
+Every run it pulls each company's public job feed (Greenhouse, Lever, Ashby,
+Workday, SmartRecruiters, Amazon), finds jobs it has never seen before, keeps the
+entry-level tech ones in the US (and India if enabled), and sends them to Telegram
+and/or ntfy. State lives in seen.json, so a job is only ever sent once.
+
+Env vars (all optional):
+  TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   send alerts to Telegram
+  NTFY_TOPIC                            send alerts to https://ntfy.sh/<topic>
+  JOBWATCH_LIMIT                        only check the first N companies (testing)
+"""
+import asyncio
+import html
+import json
+import os
+import random
+import re
+import sys
+import time
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from urllib.parse import quote, unquote
+from zoneinfo import ZoneInfo
+
+import aiohttp
+
+ROOT = Path(__file__).resolve().parent
+COMPANIES_FILE = ROOT / "companies.json"
+CONFIG_FILE = ROOT / "config_next.json"
+SEEN_FILE = ROOT / "seen.json"
+RECENT_FILE = ROOT / "recent_jobs.json"
+
+UA = "Mozilla/5.0 (compatible; jobwatch/1.0; personal job alerts)"
+NOW = datetime.now(timezone.utc)
+
+# ---------------------------------------------------------------- filters
+
+US_STATES = (
+    "Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|"
+    "Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|"
+    "Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|"
+    "New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|"
+    "Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|"
+    "West Virginia|Wisconsin|Wyoming|District of Columbia"
+)
+US_ABBR = (
+    "AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|"
+    "NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC"
+)
+US_CITIES = (
+    "San Francisco|San Jose|Seattle|New York City|NYC|Austin|Boston|Chicago|Los Angeles|Atlanta|"
+    "Denver|Palo Alto|Mountain View|Sunnyvale|Menlo Park|Redmond|Bellevue|Santa Clara|Bay Area|"
+    "Silicon Valley|Pittsburgh|Philadelphia|Dallas|Houston|Miami|Phoenix|Salt Lake City|Portland|"
+    "San Diego|Raleigh|Durham|Nashville|Detroit|Minneapolis|Columbus|Charlotte|Washington DC"
+)
+RE_US = re.compile(rf"(?i)united states|\busa\b|\bu\.s\.a?\b|\bus\b|\b(?:north )?americas?\b|\b(?:{US_STATES})\b|\b(?:{US_CITIES})\b")
+# "Latin America", "South America" are not the US
+RE_NOT_US_AMERICA = re.compile(r"(?i)\b(?:latin|south|central)\s+america")
+RE_US_ABBR = re.compile(rf"(?:,|\s-)\s*(?:{US_ABBR})\b")
+RE_INDIA = re.compile(
+    r"(?i)\bindia\b|bangalore|bengaluru|hyderabad|pune|chennai|mumbai|delhi|gurgaon|gurugram|"
+    r"noida|kolkata|ahmedabad|kochi|coimbatore|jaipur|thiruvananthapuram|trivandrum|mysore|mysuru|"
+    r"karnataka|telangana|maharashtra|tamil nadu|andhra pradesh|kerala|gujarat|haryana|"
+    r"uttar pradesh|west bengal"
+)
+# "City, KA, IN": a region code then IN means India, "Indianapolis, IN" stays Indiana
+RE_INDIA_CODE = re.compile(r",\s*[A-Za-z]{2,}\s*,\s*IN\s*$")
+RE_NON_US = re.compile(
+    r"(?i)\b(afghanistan|albania|algeria|andorra|angola|antigua|argentina|armenia|australia|austria|azerbaijan|bahamas|bahrain|bangladesh|barbados|belarus|belgium|belize|benin|bhutan|bolivia|bosnia|botswana|brazil|brunei|bulgaria|burkina faso|burundi|cambodia|cameroon|canada|cape verde|chad|chile|china|colombia|comoros|congo|costa rica|croatia|cuba|cyprus|czech|czechia|denmark|djibouti|dominican republic|ecuador|egypt|el salvador|estonia|eswatini|ethiopia|fiji|finland|france|gabon|gambia|germany|ghana|greece|grenada|guatemala|guinea|guyana|haiti|honduras|hong kong|hungary|iceland|indonesia|iran|iraq|ireland|israel|italy|ivory coast|cote d'ivoire|jamaica|japan|jordan|kazakhstan|kenya|kosovo|kuwait|kyrgyzstan|laos|latvia|lebanon|lesotho|liberia|libya|liechtenstein|lithuania|luxembourg|macau|madagascar|malawi|malaysia|maldives|mali|malta|mauritania|mauritius|mexico|moldova|monaco|mongolia|montenegro|morocco|mozambique|myanmar|namibia|nepal|netherlands|new zealand|nicaragua|niger|nigeria|north macedonia|norway|oman|pakistan|palestine|panama|papua new guinea|paraguay|peru|philippines|poland|portugal|qatar|romania|russia|rwanda|saudi arabia|ksa|senegal|serbia|seychelles|sierra leone|singapore|slovakia|slovenia|somalia|south africa|south korea|korea|spain|sri lanka|sudan|suriname|sweden|switzerland|syria|taiwan|tajikistan|tanzania|thailand|togo|trinidad|tunisia|turkey|türkiye|turkmenistan|uganda|ukraine|uae|united arab emirates|uk|united kingdom|england|scotland|wales|northern ireland|uruguay|uzbekistan|venezuela|vietnam|viet nam|yemen|zambia|zimbabwe|emea|apac|latam|europe|asia|middle east|africa|oceania|"
+    r"toronto|vancouver|montreal|ottawa|calgary|waterloo|london|dublin|berlin|munich|hamburg|frankfurt|paris|amsterdam|madrid|barcelona|lisbon|warsaw|krakow|wroclaw|bucharest|cluj|sofia|belgrade|kyiv|kiev|prague|budapest|vienna|zurich|geneva|stockholm|copenhagen|oslo|helsinki|tallinn|riga|vilnius|milan|rome|brussels|athens|istanbul|tel aviv|haifa|riyadh|jeddah|dammam|neom|dubai|abu dhabi|doha|cairo|lagos|nairobi|johannesburg|cape town|singapore|tokyo|osaka|shanghai|beijing|shenzhen|guangzhou|hangzhou|taipei|seoul|sydney|melbourne|brisbane|auckland|manila|jakarta|bangkok|kuala lumpur|ho chi minh|hồ chí minh|hanoi|são paulo|sao paulo|rio de janeiro|mexico city|guadalajara|monterrey|bogota|bogotá|medellin|medellín|lima|santiago|buenos aires|montevideo|karachi|lahore|islamabad|dhaka|colombo|kathmandu)\b"
+)
+# "Engineer I", "Analyst 1", "Level 1" (not II, AI, UI, I/O)
+RE_LEVEL_NUM = re.compile(r"(?<![\w./&])(?:I|1)(?![\w./+&])")
+
+
+# SmartRecruiters jobs carry their country as "(country VN)", written by our own fetcher
+RE_COUNTRY_CODE = re.compile(r"\(country ([A-Za-z]{2})\)")
+
+
+def region_of(location):
+    """Return 'US', 'IN' or None for a location string."""
+    loc = (location or "").strip()
+    if not loc:
+        return "US"  # unknown location: keep it, better a false alarm than a miss
+    # SmartRecruiters adds the country as "(VN)", trust that code over the city text
+    code = RE_COUNTRY_CODE.search(loc)
+    if code:
+        return {"US": "US", "IN": "IN"}.get(code.group(1).upper())
+    # India first: "Bengaluru, KA, IN" and "Chennai, TN" look like US state codes
+    # but a posting listing a US city too ("San Francisco, CA; Bangalore") stays US
+    if RE_INDIA.search(loc) or RE_INDIA_CODE.search(loc):
+        return "US" if RE_US.search(loc) else "IN"
+    us_text = RE_NOT_US_AMERICA.sub(" ", loc)
+    # a US state, city or "United States" wins, even next to a foreign city
+    if RE_US.search(us_text):
+        return "US"
+    # a foreign country or city beats a bare two-letter code ("Berlin, DE" is not Delaware)
+    if RE_NON_US.search(loc) or RE_NOT_US_AMERICA.search(loc):
+        return None
+    if RE_US_ABBR.search(loc):
+        return "US"
+    # a city we don't recognise ("Cupertino", "Hybrid") or plain "Remote": keep it,
+    # a few false alarms are better than missing a US job
+    return "US"
+
+
+class Filters:
+    def __init__(self, cfg):
+        self.level = re.compile(rf"(?i)\b(?:{cfg['level_words']})\b")
+        self.tech = re.compile(rf"(?i)\b(?:{cfg['tech_words']})\b")
+        self.exclude = re.compile(rf"(?i)\b(?:{cfg['exclude_words']})\b")
+        self.plain_ok = cfg.get("include_plain_titles", False)
+        self.max_years = cfg.get("max_years_experience", 3)
+        self.regions = set(cfg.get("regions", ["US"]))
+        self.blocked = [b.lower() for b in cfg.get("blocked_companies", [])]
+
+    def title_ok(self, title):
+        t = title or ""
+        # "Associate Product Manager" / APM are entry-level even though they say manager
+        t_check = re.sub(r"(?i)associate (?:technical )?(?:product|program) manager|\bapm\b|\batpm\b",
+                         "associate product", t)
+        if self.exclude.search(t_check) or re.search(r"(?i)data entry", t):
+            return False
+        if not self.tech.search(t):
+            return False
+        if self.level.search(t) or RE_LEVEL_NUM.search(t):
+            return True
+        return self.plain_ok
+
+    def is_plain(self, title):
+        """True when the title has no entry-level word, so the description must prove it is junior."""
+        t = title or ""
+        return not (self.level.search(t) or RE_LEVEL_NUM.search(t))
+
+    def company_ok(self, name):
+        n = (name or "").lower()
+        return not any(b in n for b in self.blocked)
+
+
+# ---------------------------------------------------------------- helpers
+
+def parse_iso(s):
+    if not s:
+        return None
+    try:
+        return datetime.fromisoformat(str(s).replace("Z", "+00:00")).astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def parse_ms(ms):
+    try:
+        return datetime.fromtimestamp(int(ms) / 1000, tz=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_workday_posted(text):
+    """'Posted Today' / 'Posted Yesterday' / 'Posted 3 Days Ago' / 'Posted 30+ Days Ago'."""
+    t = (text or "").lower()
+    if "today" in t:
+        return NOW
+    if "yesterday" in t:
+        return NOW - timedelta(days=1)
+    m = re.search(r"(\d+)\+?\s*day", t)
+    if m:
+        return NOW - timedelta(days=int(m.group(1)))
+    return None
+
+
+def job(company, ats, jid, title, location, url, posted, date_only=False, desc=None):
+    return {
+        "_c": company,
+        "_jid": jid,
+        "_desc": desc,
+        "date_only": date_only,
+        "key": f"{company['id']}#{jid}",
+        "company": company["name"],
+        "ats": ats,
+        "title": (title or "").strip(),
+        "location": (location or "").strip(),
+        "url": url,
+        "posted": posted.isoformat() if posted else None,
+    }
+
+
+def _strings(x):
+    """Every string inside a nested list (used for Google's page data)."""
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, list):
+        for y in x:
+            yield from _strings(y)
+
+
+def html_to_text(h):
+    if not h:
+        return ""
+    t = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</div>|</h\d>", "\n", h)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"[ \t\r\f\v]+", " ", html.unescape(t))
+
+
+SPONSOR_WORDS = r"(?:visa|immigration|employment|work|h-?1-?b|h1b)?\s*(?:visa\s+)?sponsor(?:ship|ed|ing|s)?"
+RE_SPONSOR_NO = [re.compile(p, re.I) for p in [
+    r"(?:not|unable to|cannot|can't|won't|will not|does not|doesn't|do not|don't|is not able to|"
+    r"are not able to|not able to|no longer|unable to provide)\s+(?:currently\s+)?(?:able to\s+)?"
+    r"(?:provide|offer|support|consider|accept)?\s*(?:any\s+)?(?:candidates?\s+(?:who|that)\s+(?:will\s+)?(?:now or in the future\s+)?require\s+)?"
+    + SPONSOR_WORDS,
+    r"without\s+(?:the\s+)?(?:need\s+for\s+|requiring\s+)?(?:current\s+or\s+future\s+|now\s+or\s+in\s+the\s+future\s+)?" + SPONSOR_WORDS,
+    r"sponsorship\s+(?:is\s+|will\s+)?(?:not|unavailable)",
+    r"\bno\s+(?:visa\s+|h-?1-?b\s+|immigration\s+)?sponsorship",
+    r"not\s+eligible\s+for\s+(?:visa\s+|immigration\s+)?sponsorship",
+    r"(?:must|required to|need to)\s+be\s+(?:a\s+)?u\.?s\.?\s+citizen",
+    r"u\.?s\.?\s+citizenship\s+(?:is\s+)?required",
+    r"(?:requires?|must\s+(?:have|hold|possess|be\s+able\s+to\s+obtain)|eligib\w+\s+(?:for|to\s+obtain))\s+(?:an?\s+)?(?:active\s+)?(?:u\.?s\.?\s+)?(?:government\s+|dod\s+)?(?:security\s+)?clearance",
+    r"\b(?:active|current)\s+(?:secret|top secret|ts/sci|security)\s+clearance",
+    r"\bitar\b|u\.?s\.?\s+persons?\s+(?:as\s+defined|status|only)",
+    r"(?:green\s+card|permanent\s+resident)\s+(?:holders?\s+)?(?:only|required)",
+    r"(?:only|must\s+be)\s+(?:a\s+)?(?:u\.?s\.?\s+citizens?\s+(?:or|and)\s+)?(?:green\s+card\s+holders?|permanent\s+residents?)",
+    r"authoriz\w+\s+to\s+work\s+in\s+the\s+(?:u\.?s\.?|united states)\s+without\s+(?:the\s+need\s+for\s+)?(?:current\s+or\s+future\s+)?(?:visa\s+|employer\s+)?sponsorship",
+    r"(?:opt|cpt|f-?1|stem\s+opt)\b[^.\n]{0,60}\bnot\s+(?:eligible|accepted|considered)",
+    r"requir\w*\s+(?:u\.?s\.?|united\s+states)\s+citizenship",
+    r"(?:must|required to|need to)\s+be\s+(?:a\s+)?united\s+states\s+citizens?",
+    r"(?:only|open\s+to)\s+(?:u\.?s\.?|united\s+states)\s+citizens",
+    r"citizenship\s+(?:is\s+)?(?:required|mandatory)",
+    r"(?:security\s+)?clearance\s+(?:is\s+)?required",
+    r"ability\s+to\s+(?:obtain|maintain|hold|acquire)[^.\n]{0,40}clearance",
+    r"(?:secret|top\s+secret|ts/sci|public\s+trust)\s+clearance",
+    r"export\s+control[^.\n]{0,100}\b(?:u\.?s\.?\s+persons?|citizens?)",
+]]
+RE_SPONSOR_YES = [re.compile(p, re.I) for p in [
+    r"(?:will|can|may|able to|happy to|we)\s+(?:also\s+)?(?:provide|offer|support|consider)\s+(?:visa|immigration|h-?1-?b|work\s+visa|employment\s+visa)\s+sponsorship",
+    r"(?:visa|immigration|h-?1-?b)\s+sponsorship\s+(?:is\s+|may\s+be\s+|will\s+be\s+)?(?:available|provided|offered|supported|possible)",
+    r"sponsorship\s+(?:is\s+)?available",
+    r"\bwe\s+(?:do\s+)?sponsor\s+(?:visas|h-?1-?b|work\s+visas|immigration)",
+    r"(?:open\s+to|willing\s+to|eligible\s+for)\s+(?:visa\s+|h-?1-?b\s+|immigration\s+)?sponsor(?:ing|ship)",
+    r"(?:support|sponsor)s?\s+(?:new\s+)?h-?1-?b",
+    r"(?:visa|immigration)\s+support\s+(?:is\s+)?(?:available|provided|offered)",
+]]
+
+
+def quote_around(t, m):
+    """The sentence around a match, cut at sentence edges where possible."""
+    start = max(t.rfind(". ", 0, m.start()) + 2, m.start() - 120, 0)
+    end = t.find(".", m.end())
+    end = min(end + 1 if end != -1 else len(t), m.end() + 120)
+    return t[start:end].strip()
+
+
+NUM_WORDS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+             "seven": 7, "eight": 8, "nine": 9, "ten": 10, "twelve": 12, "fifteen": 15}
+_N = r"(\d{1,2}|" + "|".join(NUM_WORDS) + r")"
+# "3+ years of experience", "5 or more years ... experience", "2-4 years of professional experience",
+# "minimum of 6 years experience", "at least three (3) years of relevant experience"
+RE_YEARS = re.compile(
+    rf"(?i)\b{_N}\s*(?:\(\s*\d{{1,2}}\s*\))?\s*(?:\+|plus)?\s*(?:(?:-|–|to)\s*{_N}\s*\+?\s*)?"
+    r"(?:or more\s+)?(?:years?|yrs?)\b(?:'|’)?[^.;\n]{0,60}?\b(?:experience|exp\b)"
+)
+
+# "7+ years in security engineering", "at least 5 years building distributed systems",
+# "5 years working with Kubernetes": years without the word "experience"
+RE_YEARS_ALT = re.compile(
+    rf"(?i)(?:\b(?:at least|minimum(?: of)?|min\.?|over|more than)\s+{_N}\s*\+?\s*(?:years?|yrs?)\b"
+    rf"|\b{_N}\s*\+\s*(?:years?|yrs?)\b"
+    rf"|\b{_N}\s*(?:years?|yrs?)\s+(?:of\s+)?(?:in|with|as an?|working|building|developing|designing|leading|"
+    r"doing|shipping|writing|hands-on|professional|industry|relevant|related|practical|production|"
+    r"software|engineering|security|backend|frontend|full[- ]stack|data|ml|machine learning)\b)"
+)
+# phrases where a number of years is about the company, not the candidate
+RE_YEARS_NOT_YOU = re.compile(r"(?i)(?:for (?:the )?(?:past|over|nearly|almost)|we(?:'ve| have)|founded|since|"
+                              r"company|history|track record of|in business)[^.]{0,40}$")
+
+
+RE_DEGREE = re.compile(r"(?i)\b(bachelor'?s?|b\.?s\.?|b\.?a\.?|undergraduate|master'?s?|m\.?s\.?|mba|"
+                       r"graduate degree|advanced degree|ph\.?d\.?|doctorate|doctoral)\b")
+
+
+def _degree_kind(word):
+    w = word.lower().replace(".", "")
+    if w.startswith(("ph", "doctor")):
+        return "phd"
+    if w.startswith(("master", "ms", "mba", "graduate", "advanced")):
+        return "master"
+    return "bachelor"
+
+
+def years_required(text):
+    """Minimum years of experience the description asks of someone with a Master's, or None.
+
+    "Bachelor's and 5 years, or Master's and 3 years" gives 3 (the Master's path).
+    PhD-only paths are ignored. Otherwise the highest stated minimum wins."""
+    t = re.sub(r"\s+", " ", text or "")
+    by_kind = {"bachelor": [], "master": [], "phd": [], "none": []}
+    matches = list(RE_YEARS.finditer(t))
+    for m in RE_YEARS_ALT.finditer(t):
+        if any(m.start() < x.end() and x.start() < m.end() for x in matches):
+            continue  # already counted by the main pattern
+        if RE_YEARS_NOT_YOU.search(t[max(0, m.start() - 60):m.start()]):
+            continue
+        matches.append(m)
+    for m in matches:
+        # skip "Preferred: 5+ years" style lines: the nearest heading before the number decides
+        before = t[max(0, m.start() - 400):m.start()].lower()
+        pref = max((before.rfind(w) for w in ("preferred", "nice to have", "nice-to-have", "bonus", "plus if",
+                                                "ideally", "desired")), default=-1)
+        req = max((before.rfind(w) for w in ("required", "requirements", "minimum", "basic qualifications",
+                                               "must have", "you have", "what you bring", "required qualifications")),
+                  default=-1)
+        if pref > req:
+            continue
+        raw = next(g for g in m.groups() if g).lower()
+        n = int(raw) if raw.isdigit() else NUM_WORDS[raw]
+        if n >= 20:  # skip "our 25 years of experience in the industry"
+            continue
+        # which degree this number belongs to: the closest degree word just before it
+        # (same sentence only, so "PhD and 1 year. Otherwise 5+ years" keeps the 5 general)
+        start = max(0, m.start() - 90, t.rfind(". ", 0, m.start()) + 1)
+        degs = list(RE_DEGREE.finditer(t, start, m.start()))
+        kind = _degree_kind(degs[-1].group(1)) if degs else "none"
+        by_kind[kind].append(n)
+    if by_kind["master"]:
+        return max(by_kind["master"])
+    rest = by_kind["bachelor"] + by_kind["none"]
+    return max(rest) if rest else None
+
+
+# a plain title with no years stated is kept unless the description reads senior
+RE_SENIOR_DESC = re.compile(
+    r"(?i)\b(senior[- ]level|staff[- ]level|"
+    r"extensive experience|significant experience|substantial experience|proven track record|"
+    r"seasoned|deep expertise|expert[- ]level|several years|many years|multiple years|"
+    r"mentor(?:ing)? (?:junior|other) engineers|people manager|manage a team)\b"
+)
+
+
+# a plain title ("Software Engineer") is only sent when the description itself says it is junior
+RE_ENTRY_DESC = re.compile(
+    r"(?i)\b(new\s+grad(?:uate)?s?|recent\s+grad(?:uate)?s?|recently\s+graduated|entry[- ]level|"
+    r"early[- ]career|early\s+in\s+your\s+career|university\s+grad(?:uate)?s?|college\s+grad(?:uate)?s?|"
+    r"class\s+of\s+20(?:25|26|27)|graduating\s+(?:in\s+)?20(?:25|26|27)|0\s*(?:-|–|to)\s*[1-3]\s+years?|"
+    r"no\s+(?:prior\s+)?(?:professional\s+)?experience\s+(?:is\s+)?required)\b"
+)
+
+
+def decide(j, filters, mode):
+    """Final yes/no for a job whose description was checked. Returns (send?, reason)."""
+    yrs = j.get("years")
+    if yrs is not None and yrs > filters.max_years:
+        return False, f"asks {yrs}+ years"
+    if filters.is_plain(j["title"]):
+        # no level word in the title: the description must show it is entry level
+        if not (j.get("entry_desc") or (yrs is not None and yrs <= filters.max_years)):
+            return False, "plain title, description does not show entry level"
+        if j.get("senior_desc") and yrs is None:
+            return False, "plain title, description reads senior"
+    st = j.get("sponsorship")
+    if st == "yes" or (mode == "allow_unmentioned" and st == "unknown"):
+        return True, "ok"
+    return False, {"no": "no sponsorship / citizenship / clearance", "unreadable": "description unreadable",
+                   "unknown": "sponsorship not mentioned"}.get(st, st)
+
+
+def sponsorship(text):
+    """('yes'|'no'|'unknown', short quote from the description)."""
+    t = re.sub(r"\s+", " ", text or "")
+    if len(t) < 200:
+        return "unreadable", ""
+    for rx in RE_SPONSOR_NO:
+        m = rx.search(t)
+        if m:
+            return "no", quote_around(t, m)
+    for rx in RE_SPONSOR_YES:
+        m = rx.search(t)
+        if m:
+            return "yes", quote_around(t, m)
+    return "unknown", ""
+
+
+class Lane:
+    """A request lane for one host: caps parallel requests, spaces them out, and
+    pauses the whole lane when the host says 429, so one block doesn't fail every board."""
+
+    def __init__(self, parallel, gap_sec):
+        self.sem = asyncio.Semaphore(parallel)
+        self.gap = gap_sec
+        self.next_at = 0.0
+        self.paused_until = 0.0
+        self.lock = asyncio.Lock()
+
+    async def wait_turn(self):
+        async with self.lock:
+            now = time.monotonic()
+            start = max(now, self.next_at, self.paused_until)
+            self.next_at = start + self.gap
+        if start > now:
+            await asyncio.sleep(start - now)
+
+    def pause(self, sec):
+        self.paused_until = max(self.paused_until, time.monotonic() + sec)
+
+
+def retry_after(r, default):
+    try:
+        return min(max(float(r.headers.get("Retry-After", default)), 1.0), 60.0)
+    except ValueError:
+        return default
+
+
+class Fetcher:
+    def __init__(self, session, sem, timeout, workday_sem=None, cfg=None):
+        cfg = cfg or {}
+        self.s = session
+        self.sem = sem
+        self.timeout = aiohttp.ClientTimeout(total=timeout)
+        self.failed = {}  # company id -> reason
+        self.workday_429 = 0
+        self.greenhouse_429 = 0
+        # Greenhouse and Workday rate-limit by IP, so each gets its own slow lane
+        self.lanes = {
+            "greenhouse.io": Lane(cfg.get("greenhouse_concurrency", 8), cfg.get("greenhouse_gap_sec", 0.1)),
+            "myworkdayjobs.com": Lane(cfg.get("workday_concurrency", 2), cfg.get("workday_gap_sec", 1.2)),
+        }
+        self.wants = lambda title: True  # set by run(): only keep descriptions for likely matches
+
+    async def request(self, method, url, text=False, **kw):
+        lane = next((l for host, l in self.lanes.items() if host in url), None)
+        sem = lane.sem if lane else self.sem
+        tries = 4 if lane else 3
+        for attempt in range(tries):
+            retry, wait = None, 4 + attempt * 6
+            if lane:
+                await lane.wait_turn()
+            async with sem:
+                try:
+                    async with self.s.request(method, url, timeout=self.timeout, **kw) as r:
+                        if r.status == 200:
+                            return await (r.text() if text else r.json(content_type=None))
+                        if r.status == 429 or r.status >= 500:
+                            retry = f"HTTP {r.status}"
+                            if r.status == 429:
+                                wait = retry_after(r, 10 + attempt * 10)
+                                if lane:
+                                    lane.pause(wait)  # back off the whole host, not just this board
+                                if "myworkdayjobs.com" in url:
+                                    self.workday_429 += 1
+                                elif "greenhouse.io" in url:
+                                    self.greenhouse_429 += 1
+                        else:
+                            raise LookupError(f"HTTP {r.status}")
+                except (aiohttp.ClientError, asyncio.TimeoutError, json.JSONDecodeError) as e:
+                    retry = type(e).__name__
+            if attempt < tries - 1:
+                await asyncio.sleep(wait)  # wait without holding a connection slot
+        raise LookupError(retry or "gave up")
+
+    # --- one function per job board type -------------------------------
+
+    async def greenhouse(self, c):
+        d = await self.request("GET", f"https://boards-api.greenhouse.io/v1/boards/{c['slug']}/jobs")
+        return [job(c, "greenhouse", j["id"], j.get("title"), (j.get("location") or {}).get("name"),
+                    j.get("absolute_url"), parse_iso(j.get("first_published") or j.get("updated_at")))
+                for j in d.get("jobs", [])]
+
+    async def lever(self, c):
+        d = await self.request("GET", f"https://api.lever.co/v0/postings/{c['slug']}?mode=json")
+        out = []
+        for j in d if isinstance(d, list) else []:
+            cat = j.get("categories") or {}
+            locs = cat.get("allLocations") or [cat.get("location") or ""]
+            desc = None
+            if self.wants(j.get("text")):
+                parts = [j.get("descriptionPlain") or "", j.get("additionalPlain") or ""]
+                for l in j.get("lists") or []:
+                    parts += [l.get("text") or "", re.sub(r"<[^>]+>", " ", l.get("content") or "")]
+                desc = "\n".join(parts)
+            out.append(job(c, "lever", j["id"], j.get("text"), "; ".join(l for l in locs if l),
+                           j.get("hostedUrl"), parse_ms(j.get("createdAt")), desc=desc))
+        return out
+
+    async def ashby(self, c):
+        d = await self.request("GET", f"https://api.ashbyhq.com/posting-api/job-board/{quote(unquote(c['slug']))}")
+        out = []
+        for j in d.get("jobs", []):
+            if j.get("isListed") is False:
+                continue
+            locs = [j.get("location") or ""] + [s.get("location", "") for s in j.get("secondaryLocations") or []]
+            country = (((j.get("address") or {}).get("postalAddress") or {}).get("addressCountry")) or ""
+            loc = "; ".join(l for l in locs if l)
+            if country and country not in loc:
+                loc = f"{loc} ({country})" if loc else country
+            desc = None
+            if self.wants(j.get("title")):
+                desc = j.get("descriptionPlain") or html_to_text(j.get("descriptionHtml"))
+            out.append(job(c, "ashby", j["id"], j.get("title"), loc, j.get("jobUrl"),
+                           parse_iso(j.get("publishedAt")), desc=desc))
+        return out
+
+    async def smartrecruiters(self, c):
+        d = await self.request("GET", f"https://api.smartrecruiters.com/v1/companies/{c['slug']}/postings?limit=100")
+        out = []
+        for j in d.get("content", []):
+            l = j.get("location") or {}
+            country = (l.get("country") or "").upper()
+            loc = ", ".join(x for x in [l.get("city"), l.get("region")] if x)
+            loc = f"{loc} ({'United States' if country == 'US' else 'country ' + country})" if country else loc
+            if l.get("remote"):
+                loc += " Remote"
+            out.append(job(c, "smartrecruiters", j["id"], j.get("name"), loc,
+                           f"https://jobs.smartrecruiters.com/{c['slug']}/{j['id']}",
+                           parse_iso(j.get("releasedDate"))))
+        return out
+
+    async def workday(self, c, queries):
+        if self.workday_429 > 60:
+            raise LookupError("skipped, Workday rate limit hit this run")
+        base = f"https://{c['tenant']}.{c['dc']}.myworkdayjobs.com"
+        api = f"{base}/wday/cxs/{c['tenant']}/{c['site']}/jobs"
+        found = {}
+        for q in queries:
+            body = {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": q}
+            d = await self.request("POST", api, json=body, headers={"Accept": "application/json"})
+            for j in d.get("jobPostings", []):
+                path = j.get("externalPath")
+                if not path or path in found:
+                    continue
+                found[path] = job(c, "workday", path, j.get("title"), j.get("locationsText"),
+                                  f"{base}/en-US/{c['site']}{path}", parse_workday_posted(j.get("postedOn")),
+                                  date_only=True)
+        return list(found.values())
+
+    async def amazon(self, c):
+        out = []
+        for country in ("USA", "IND"):
+            url = ("https://www.amazon.jobs/en/search.json?offset=0&result_limit=100&sort=recent"
+                   f"&country%5B%5D={country}&base_query=")
+            d = await self.request("GET", url)
+            for j in d.get("jobs", []):
+                posted = None
+                try:
+                    posted = datetime.strptime(j.get("posted_date", ""), "%B %d, %Y").replace(tzinfo=timezone.utc)
+                except ValueError:
+                    pass
+                desc = "\n".join(html_to_text(j.get(k)) for k in
+                                 ("description", "basic_qualifications", "preferred_qualifications"))
+                out.append(job(c, "amazon", j.get("id_icims") or j.get("id"), j.get("title"),
+                               j.get("normalized_location") or j.get("location"),
+                               "https://www.amazon.jobs" + (j.get("job_path") or ""), posted,
+                               date_only=True, desc=desc))
+        return out
+
+    async def apple(self, c):
+        out = []
+        for page in (1, 2, 3):
+            body = {"query": "", "filters": {"locations": ["postLocation-USA"]}, "page": page,
+                    "locale": "en-us", "sort": "newest",
+                    "format": {"longDate": "MMMM D, YYYY", "mediumDate": "MMM D, YYYY"}}
+            d = await self.request("POST", "https://jobs.apple.com/api/v1/search", json=body,
+                                   headers={"Accept": "application/json"})
+            for j in (d.get("res") or {}).get("searchResults") or []:
+                pid = j.get("positionId") or j.get("id")
+                locs = ["; ".join(x for x in [l.get("city"), l.get("stateProvince"), l.get("countryName")] if x)
+                        or l.get("name", "") for l in j.get("locations") or []]
+                out.append(job(c, "apple", pid, j.get("postingTitle"), " | ".join(locs),
+                               f"https://jobs.apple.com/en-us/details/{pid}/{j.get('transformedPostingTitle', '')}",
+                               parse_iso(j.get("postDateInGMT"))))
+        return out
+
+    async def microsoft(self, c):
+        out = []
+        for start in (0, 10, 20, 30, 40):
+            d = await self.request("GET", "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com"
+                                          f"&query=&location=United%20States&start={start}&sort_by=timestamp")
+            for j in (d.get("data") or {}).get("positions") or []:
+                out.append(job(c, "microsoft", j["id"], j.get("name"),
+                               "; ".join(j.get("standardizedLocations") or j.get("locations") or []),
+                               f"https://apply.careers.microsoft.com/careers/job/{j['id']}",
+                               datetime.fromtimestamp(j["postedTs"], tz=timezone.utc) if j.get("postedTs") else None))
+        return out
+
+    async def google(self, c):
+        out = []
+        for page in (1, 2, 3):
+            html_page = await self.request(
+                "GET", "https://www.google.com/about/careers/applications/jobs/results/"
+                       f"?location=United%20States&target_level=EARLY&sort_by=date&page={page}", text=True)
+            m = re.search(r"AF_initDataCallback\(\{key: 'ds:1', hash: '\d+', data:(.*?), sideChannel: \{\}\}\);",
+                          html_page, re.S)
+            if not m:
+                raise LookupError("Google page format changed")
+            rows = (json.loads(m.group(1)) or [[]])[0] or []
+            for row in rows:
+                if not isinstance(row, list) or len(row) < 2:
+                    continue
+                strings = list(_strings(row))
+                locs = sorted({x for x in strings if re.search(r", USA$|United States$", x) and len(x) < 80})
+                slug = re.sub(r"[^a-z0-9]+", "-", str(row[1]).lower()).strip("-")
+                desc = html_to_text(" ".join(x for x in strings if len(x) > 40))
+                out.append(job(c, "google", row[0], row[1], "; ".join(locs) or "United States",
+                               f"https://www.google.com/about/careers/applications/jobs/results/{row[0]}-{slug}",
+                               None, desc=desc if self.wants(row[1]) else None))
+        return out
+
+    async def describe(self, j):
+        """Full description text for one job (fetched only for new matches)."""
+        if j.get("_desc"):
+            return j["_desc"]
+        c, jid = j["_c"], j["_jid"]
+        if c["ats"] == "greenhouse":
+            d = await self.request("GET", f"https://boards-api.greenhouse.io/v1/boards/{c['slug']}/jobs/{jid}")
+            return html_to_text(html.unescape(d.get("content") or ""))
+        if c["ats"] == "smartrecruiters":
+            d = await self.request("GET", f"https://api.smartrecruiters.com/v1/companies/{c['slug']}/postings/{jid}")
+            secs = ((d.get("jobAd") or {}).get("sections") or {}).values()
+            return html_to_text(" ".join((x or {}).get("text") or "" for x in secs))
+        if c["ats"] == "google":
+            page = await self.request("GET", j["url"], text=True)
+            return html_to_text(re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", page))
+        if c["ats"] == "apple":
+            d = await self.request("GET", f"https://jobs.apple.com/api/v1/jobDetails/{jid}",
+                                   headers={"Accept": "application/json"})
+            r = d.get("res") or {}
+            return html_to_text(" \n".join(str(v) for v in r.values() if isinstance(v, str)))
+        if c["ats"] == "microsoft":
+            d = await self.request("GET", "https://apply.careers.microsoft.com/api/pcsx/position_details"
+                                          f"?position_id={jid}&domain=microsoft.com&hl=en")
+            return html_to_text((d.get("data") or {}).get("jobDescription"))
+        if c["ats"] == "workday":
+            base = f"https://{c['tenant']}.{c['dc']}.myworkdayjobs.com"
+            d = await self.request("GET", f"{base}/wday/cxs/{c['tenant']}/{c['site']}{jid}",
+                                   headers={"Accept": "application/json"})
+            return html_to_text((d.get("jobPostingInfo") or {}).get("jobDescription"))
+        return None
+
+    async def fetch(self, c, cfg):
+        try:
+            ats = c["ats"]
+            if ats == "workday":
+                return await self.workday(c, cfg.get("workday_queries", [""]))
+            return await getattr(self, ats)(c)
+        except LookupError as e:
+            self.failed[c["id"]] = str(e)
+        except Exception as e:  # never let one bad board kill the run
+            self.failed[c["id"]] = f"{type(e).__name__}: {e}"[:120]
+        return None
+
+
+# ---------------------------------------------------------------- alerts
+
+def ago(posted_iso, date_only=False):
+    p = parse_iso(posted_iso)
+    if not p:
+        return "time not shown"
+    if date_only:
+        days = (NOW.date() - p.date()).days
+        return "posted today" if days <= 0 else "posted yesterday" if days == 1 else f"posted {days}d ago"
+    mins = int((NOW - p).total_seconds() // 60)
+    if mins < 60:
+        return f"posted {max(mins, 0)}m ago"
+    if mins < 48 * 60:
+        return f"posted {mins // 60}h ago"
+    return f"posted {mins // 1440}d ago"
+
+
+def pt_now():
+    return NOW.astimezone(ZoneInfo("America/Los_Angeles")).strftime("%b %d, %I:%M %p PT").replace(" 0", " ")
+
+
+def format_messages(jobs, limit=3800):
+    head = f"🆕 <b>{len(jobs)} new job{'s' if len(jobs) != 1 else ''}</b> · {pt_now()}\n\n"
+    blocks = []
+    for j in jobs:
+        flag = "🇮🇳 " if j["region"] == "IN" else ""
+        blocks.append(
+            f"{flag}<b>{html.escape(j['company'])}</b> · {html.escape(j['title'])}\n"
+            f"📍 {html.escape(j['location'] or 'Location not listed')} · {ago(j['posted'], j.get('date_only'))}\n"
+            + (f"✅ Sponsors: <i>\u201c{html.escape(j['sponsor_quote'][:160])}\u201d</i>\n" if j.get("sponsorship") == "yes"
+               else "🟡 Sponsorship not mentioned in the description\n")
+            + 
+            f"<a href=\"{html.escape(j['url'] or '', quote=True)}\">Apply</a>\n"
+        )
+    msgs, cur = [], head
+    for b in blocks:
+        if len(cur) + len(b) + 1 > limit:
+            msgs.append(cur)
+            cur = ""
+        cur += b + "\n"
+    if cur.strip():
+        msgs.append(cur)
+    return msgs
+
+
+async def send_text(session, text):
+    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    if not (token and chat):
+        print("Telegram secrets are missing, test message not sent")
+        return
+    async with session.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                            json={"chat_id": chat, "text": text}) as r:
+        body = await r.text()
+        print(f"Telegram test message: HTTP {r.status}" + ("" if r.status == 200 else f" {body[:200]}"))
+
+
+async def send_alerts(session, jobs):
+    if not jobs:
+        return
+    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    topic = os.getenv("NTFY_TOPIC")
+    msgs = format_messages(jobs)
+    if token and chat:
+        for m in msgs:
+            async with session.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                                    json={"chat_id": chat, "text": m, "parse_mode": "HTML",
+                                          "disable_web_page_preview": True}) as r:
+                if r.status != 200:
+                    print(f"Telegram error {r.status}: {(await r.text())[:200]}", file=sys.stderr)
+            await asyncio.sleep(1)
+    if topic:
+        for m in msgs:
+            plain = re.sub(r"<a href=\"([^\"]*)\">Apply</a>", r"\1", m)
+            plain = html.unescape(re.sub(r"<[^>]+>", "", plain))
+            async with session.post(f"https://ntfy.sh/{topic}", data=plain.encode(),
+                                    headers={"Title": "New jobs"}) as r:
+                if r.status != 200:
+                    print(f"ntfy error {r.status}", file=sys.stderr)
+    if not (token and chat) and not topic:
+        print("\n".join(msgs))
+
+
+# ---------------------------------------------------------------- main
+
+def load_json(path, default):
+    try:
+        return json.loads(path.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+async def run():
+    t0 = time.time()
+    cfg = load_json(CONFIG_FILE, {})
+    filters = Filters(cfg)
+    companies = load_json(COMPANIES_FILE, [])
+    if not companies:
+        sys.exit("companies.json is empty. Run: python build_companies.py")
+    only = [a for a in os.getenv("JOBWATCH_ONLY", "").split(",") if a]
+    if only:
+        companies = [c for c in companies if c["ats"] in only]
+    dry = os.getenv("JOBWATCH_DRYRUN") == "true"
+    limit = int(os.getenv("JOBWATCH_LIMIT", "0") or 0)
+    if limit:
+        companies = companies[:limit]
+
+    state = load_json(SEEN_FILE, {"jobs": {}, "companies": []})
+    seen, known = state.get("jobs", {}), set(state.get("companies", []))
+    # never alert twice, even if the saved state was lost: skip anything already sent recently
+    for r in load_json(RECENT_FILE, []):
+        seen.setdefault(r.get("key"), int(time.time()))
+    now_ts = int(NOW.timestamp())
+    # boards that answered 404/410 are skipped for a week, then tried again
+    dead = {k: v for k, v in state.get("dead", {}).items() if now_ts - v < 7 * 86400}
+    # Workday blocks fast scanning, so check a rotating batch of Workday boards each run
+    wd = [c for c in companies if c["ats"] == "workday"]
+    others = [c for c in companies if c["ats"] != "workday"]
+    per_run = cfg.get("workday_per_run", 100)
+    cursor = state.get("workday_cursor", 0) % max(len(wd), 1)
+    # boards that were rate-limited last round go first, so none get skipped for a full rotation
+    by_id = {c["id"]: c for c in wd}
+    retry_wd = [by_id[i] for i in state.get("workday_retry", []) if i in by_id][:per_run * 3 // 4]  # keep room so the rotation still moves
+    fresh = (wd + wd)[cursor:cursor + min(per_run - len(retry_wd), len(wd))]
+    next_cursor = (cursor + len(fresh)) % max(len(wd), 1)
+    retry_ids = {c["id"] for c in retry_wd}
+    wd_batch = retry_wd + [c for c in fresh if c["id"] not in retry_ids]
+    companies = others + wd_batch
+    n_dead = len(companies)
+    companies = [c for c in companies if c["id"] not in dead]
+    n_dead -= len(companies)
+    max_age = timedelta(days=cfg.get("max_age_days", 3))
+
+    sem = asyncio.Semaphore(cfg.get("concurrency", 40))
+    conn = aiohttp.TCPConnector(limit=cfg.get("concurrency", 40), ttl_dns_cache=600)
+    async with aiohttp.ClientSession(connector=conn, headers={"User-Agent": UA}) as session:
+        f = Fetcher(session, sem, cfg.get("request_timeout_sec", 10), cfg=cfg)
+        f.wants = filters.title_ok
+        if os.getenv("JOBWATCH_TEST") == "true":
+            await send_text(session, "✅ Connected. New entry-level jobs will show up here every 15 minutes.")
+        random.shuffle(companies)  # if time runs out, different boards get cut each run
+        # boards missed last round (not reached, blocked, timed out) go first so nothing is skipped
+        missed = set(state.get("retry_boards", []))
+        companies.sort(key=lambda c: c["id"] not in missed)
+        tasks = [asyncio.create_task(f.fetch(c, cfg)) for c in companies]
+        budget = cfg.get("time_budget_sec", 480)
+        done, pending = await asyncio.wait(tasks, timeout=budget)
+        for t in pending:
+            t.cancel()
+        if pending:
+            await asyncio.gather(*pending, return_exceptions=True)
+        results = [t.result() if t in done and not t.cancelled() else None for t in tasks]
+        n_unfinished = len(pending)
+
+        new, total = [], 0
+        run_dups = set()
+        for c, jobs in zip(companies, results):
+            if jobs is None:
+                continue
+            total += len(jobs)
+            first_time = c["id"] not in known  # new board: remember its jobs quietly, no flood
+            known.add(c["id"])
+            if dry:
+                print(f"[dry run] {c['name']}: {len(jobs)} jobs, e.g. " +
+                      " | ".join(f"{j['title']} ({j['location'][:40]})" for j in jobs[:3]))
+            for j in jobs:
+                if j["key"] in seen and not dry:
+                    continue
+                seen[j["key"]] = now_ts
+                if first_time and not dry:
+                    # first successful read of a board: stay quiet about its old jobs, but a job
+                    # posted in the last few days is still new to you, so it goes through
+                    fp = parse_iso(j["posted"])
+                    if not fp or NOW - fp > max_age:
+                        continue
+                region = region_of(j["location"])
+                if region not in filters.regions:
+                    continue
+                any_title = dry and os.getenv("JOBWATCH_DRY_ANY") == "true"
+                if not any_title and (not filters.title_ok(j["title"]) or not filters.company_ok(j["company"])):
+                    continue
+                p = parse_iso(j["posted"])
+                if p and NOW - p > max_age:
+                    continue  # old job that just became visible: skip
+                j["region"] = region
+                j["found"] = NOW.isoformat()
+                dup = (j["company"].lower(), j["title"].lower(), j["location"].lower())
+                if dup in run_dups:
+                    continue  # the same opening posted twice (e.g. two requisitions)
+                run_dups.add(dup)
+                new.append(j)
+
+        # read each new match's description and check sponsorship
+        mode = cfg.get("sponsorship_mode", "explicit_only")
+        dropped = {"no": 0, "unknown": 0, "unreadable": 0, "years": 0}
+
+        async def check(j):
+            try:
+                text = await asyncio.wait_for(f.describe(j), timeout=120)
+            except Exception:
+                text = None
+            j["sponsorship"], j["sponsor_quote"] = sponsorship(text)
+            j["years"] = years_required(text)
+            # unreadable description counts as senior-sounding, so a plain title is not sent blind
+            j["senior_desc"] = not text or bool(RE_SENIOR_DESC.search(text))
+            j["entry_desc"] = bool(text and RE_ENTRY_DESC.search(text))
+
+        if dry:
+            picked = {}
+            for j in new:
+                picked.setdefault(j["company"], [])
+                if len(picked[j["company"]]) < 3:
+                    picked[j["company"]].append(j)
+            new = [j for js in picked.values() for j in js]
+        if new:
+            await asyncio.gather(*(check(j) for j in new))
+        if dry:
+            for j in new:
+                print(f"[dry run] match: {j['company']} | {j['title']} | {j['location'][:50]} | "
+                      f"years={j.get('years')} sponsorship={j['sponsorship']} {j['sponsor_quote'][:120]} | {j['url']}")
+            print(f"[dry run] failures: {f.failed}")
+            return
+        keep = []
+        for j in new:
+            ok, why = decide(j, filters, mode)
+            if ok:
+                keep.append(j)
+            elif why.startswith(("asks", "plain")):
+                dropped["years"] += 1
+            else:
+                dropped[j["sponsorship"]] = dropped.get(j["sponsorship"], 0) + 1
+        new = keep
+        for j in new:
+            for k in ("_c", "_jid", "_desc", "senior_desc", "entry_desc"):
+                j.pop(k, None)
+        new.sort(key=lambda j: j["posted"] or "", reverse=True)
+        new.sort(key=lambda j: j["sponsorship"] != "yes")
+        await send_alerts(session, new)
+
+    # keep state small: forget jobs not seen for a long time
+    cutoff = now_ts - cfg.get("seen_retention_days", 120) * 86400
+    seen = {k: v for k, v in seen.items() if v >= cutoff}
+    for cid, reason in f.failed.items():
+        if "HTTP 404" in reason or "HTTP 410" in reason:
+            dead[cid] = now_ts
+    # every board missed this round (not reached in time, blocked, timed out, server error)
+    # is checked first next round. Only boards that are gone (404/410) are left out
+    missed_now = [c["id"] for c, jobs in zip(companies, results) if jobs is None and c["id"] not in dead]
+    # plus Workday boards still waiting from earlier rounds that didn't fit in this batch
+    waiting = [i for i in state.get("workday_retry", []) if i not in {c["id"] for c in wd_batch}]
+    workday_retry = list(dict.fromkeys([i for i in missed_now if i.startswith("workday:")] + waiting))
+    retry_boards = [i for i in missed_now if not i.startswith("workday:")]
+    SEEN_FILE.write_text(json.dumps({"jobs": seen, "companies": sorted(known), "dead": dead,
+                                     "workday_cursor": next_cursor, "workday_retry": workday_retry,
+                                     "retry_boards": retry_boards},
+                                    separators=(",", ":")))
+
+    # rolling list of recent alerts (handy for other tools to read)
+    recent_cut = NOW - timedelta(hours=cfg.get("recent_jobs_hours", 72))
+    recent = [j for j in load_json(RECENT_FILE, []) if (parse_iso(j.get("found")) or NOW) >= recent_cut]
+    recent = new + recent
+    RECENT_FILE.write_text(json.dumps(recent, indent=1, ensure_ascii=False))
+
+    ok = len(companies) - len(f.failed) - n_unfinished
+    print(f"Workday batch {cursor}-{next_cursor} of {len(wd)} (+{len(retry_wd)} retried), {f.workday_429} Workday 429s, "
+          f"{f.greenhouse_429} Greenhouse 429s. "
+          f"skipped {n_dead} dead boards, checked {ok}/{len(companies)} boards, {total} open jobs, {len(new)} new matches, "
+          f"{len(f.failed)} boards failed, {n_unfinished} not reached (time limit), {time.time() - t0:.0f}s. "
+          f"Sponsorship check dropped: {dropped['no']} say no sponsorship/citizenship/clearance, "
+          f"{dropped['unknown']} don't mention it, {dropped['unreadable']} description unreadable "
+          f"(mode: {mode}), {dropped['years']} need too much or unstated experience")
+    if f.failed:
+        reasons = {}
+        for cid, why in f.failed.items():
+            k = f"{cid.split(':')[0]} {why}"
+            reasons[k] = reasons.get(k, 0) + 1
+        print("failures by type: " + ", ".join(f"{k}: {v}" for k, v in sorted(reasons.items(), key=lambda x: -x[1])[:12]))
+        sample = list(f.failed.items())[:15]
+        print("failed (sample): " + ", ".join(f"{k} [{v}]" for k, v in sample))
+
+
+if __name__ == "__main__":
+    asyncio.run(run())

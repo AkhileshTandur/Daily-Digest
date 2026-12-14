@@ -11,7 +11,7 @@ from datetime import timedelta
 
 import aiohttp
 
-import jobwatch as jw
+import jobwatch_next as jw
 
 
 async def main():
