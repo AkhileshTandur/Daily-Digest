@@ -701,7 +701,7 @@ async def run():
     cursor = state.get("workday_cursor", 0) % max(len(wd), 1)
     # boards that were rate-limited last round go first, so none get skipped for a full rotation
     by_id = {c["id"]: c for c in wd}
-    retry_wd = [by_id[i] for i in state.get("workday_retry", []) if i in by_id][:per_run // 2]
+    retry_wd = [by_id[i] for i in state.get("workday_retry", []) if i in by_id][:per_run * 3 // 4]  # keep room so the rotation still moves
     fresh = (wd + wd)[cursor:cursor + min(per_run - len(retry_wd), len(wd))]
     next_cursor = (cursor + len(fresh)) % max(len(wd), 1)
     retry_ids = {c["id"] for c in retry_wd}
@@ -720,6 +720,9 @@ async def run():
         if os.getenv("JOBWATCH_TEST") == "true":
             await send_text(session, "✅ Connected. New entry-level jobs will show up here every 15 minutes.")
         random.shuffle(companies)  # if time runs out, different boards get cut each run
+        # boards missed last round (not reached, blocked, timed out) go first so nothing is skipped
+        missed = set(state.get("retry_boards", []))
+        companies.sort(key=lambda c: c["id"] not in missed)
         tasks = [asyncio.create_task(f.fetch(c, cfg)) for c in companies]
         budget = cfg.get("time_budget_sec", 480)
         done, pending = await asyncio.wait(tasks, timeout=budget)
@@ -745,7 +748,11 @@ async def run():
                     continue
                 seen[j["key"]] = now_ts
                 if first_time and not dry:
-                    continue
+                    # first successful read of a board: stay quiet about its old jobs, but a job
+                    # posted in the last few days is still new to you, so it goes through
+                    fp = parse_iso(j["posted"])
+                    if not fp or NOW - fp > max_age:
+                        continue
                 region = region_of(j["location"])
                 if region not in filters.regions:
                     continue
@@ -822,12 +829,16 @@ async def run():
     for cid, reason in f.failed.items():
         if "HTTP 404" in reason or "HTTP 410" in reason:
             dead[cid] = now_ts
-    # Workday boards that got blocked or ran out of time this round are retried next round
-    workday_retry = [c["id"] for c, jobs in zip(companies, results)
-                     if c["ats"] == "workday" and jobs is None and c["id"] not in dead
-                     and any(k in f.failed.get(c["id"], "429") for k in ("429", "rate limit"))]
+    # every board missed this round (not reached in time, blocked, timed out, server error)
+    # is checked first next round. Only boards that are gone (404/410) are left out
+    missed_now = [c["id"] for c, jobs in zip(companies, results) if jobs is None and c["id"] not in dead]
+    # plus Workday boards still waiting from earlier rounds that didn't fit in this batch
+    waiting = [i for i in state.get("workday_retry", []) if i not in {c["id"] for c in wd_batch}]
+    workday_retry = list(dict.fromkeys([i for i in missed_now if i.startswith("workday:")] + waiting))
+    retry_boards = [i for i in missed_now if not i.startswith("workday:")]
     SEEN_FILE.write_text(json.dumps({"jobs": seen, "companies": sorted(known), "dead": dead,
-                                     "workday_cursor": next_cursor, "workday_retry": workday_retry},
+                                     "workday_cursor": next_cursor, "workday_retry": workday_retry,
+                                     "retry_boards": retry_boards},
                                     separators=(",", ":")))
 
     # rolling list of recent alerts (handy for other tools to read)
