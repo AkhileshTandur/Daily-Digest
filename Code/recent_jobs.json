@@ -1,5 +1,35 @@
 [
  {
+  "date_only": true,
+  "key": "workday:bannerhealth/wd108/Careers#/job/Remote-Arizona/Cybersecurity-Technical-Analyst-II_R4463641-1",
+  "company": "Banner Health",
+  "ats": "workday",
+  "title": "Cybersecurity Technical Analyst II",
+  "location": "Remote Arizona",
+  "url": "https://bannerhealth.wd108.myworkdayjobs.com/en-US/Careers/job/Remote-Arizona/Cybersecurity-Technical-Analyst-II_R4463641-1",
+  "posted": "2026-12-14T18:30:01.221559+00:00",
+  "region": "US",
+  "found": "2026-12-14T18:30:01.221559+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "microsoft:microsoft#1970393557130935",
+  "company": "Microsoft",
+  "ats": "microsoft",
+  "title": "Security Engineer II",
+  "location": "Redmond, WA, US",
+  "url": "https://apply.careers.microsoft.com/careers/job/1970393557130935",
+  "posted": "2026-12-14T18:10:32+00:00",
+  "region": "US",
+  "found": "2026-12-14T18:30:01.221559+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
   "date_only": false,
   "key": "lever:gridware#60d4ea34-08c4-43ef-8101-40137f2dc6e2",
   "company": "Gridware",
