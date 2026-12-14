@@ -66,7 +66,7 @@ RE_NON_US = re.compile(
     r"germany|berlin|munich|france|paris|netherlands|amsterdam|spain|madrid|barcelona|portugal|"
     r"lisbon|poland|warsaw|krakow|romania|israel|tel aviv|singapore|japan|tokyo|china|shanghai|"
     r"beijing|hong kong|taiwan|korea|seoul|australia|sydney|melbourne|new zealand|brazil|"
-    r"mexico|argentina|colombia|chile|philippines|vietnam|indonesia|malaysia|uae|dubai|"
+    r"mexico|argentina|colombia|chile|philippines|vietnam|hanoi|ho chi minh|hồ chí minh|indonesia|malaysia|uae|dubai|"
     r"switzerland|zurich|sweden|stockholm|denmark|norway|finland|italy|belgium|austria|"
     r"czech|hungary|ukraine|serbia|greece|turkey|egypt|nigeria|kenya|south africa|emea|apac|"
     r"latam|europe)\b"
@@ -75,11 +75,18 @@ RE_NON_US = re.compile(
 RE_LEVEL_NUM = re.compile(r"(?<![\w./&])(?:I|1)(?![\w./+&])")
 
 
+RE_COUNTRY_CODE = re.compile(r"\(([A-Za-z]{2})\)\s*(?:Remote)?\s*$")
+
+
 def region_of(location):
     """Return 'US', 'IN' or None for a location string."""
     loc = (location or "").strip()
     if not loc:
         return "US"  # unknown location: keep it, better a false alarm than a miss
+    # SmartRecruiters adds the country as "(VN)", trust that code over the city text
+    code = RE_COUNTRY_CODE.search(loc)
+    if code:
+        return {"US": "US", "IN": "IN"}.get(code.group(1).upper())
     if RE_US.search(loc) or RE_US_ABBR.search(loc):
         return "US"
     if RE_INDIA.search(loc):
