@@ -110,6 +110,7 @@ class Filters:
         self.tech = re.compile(rf"(?i)\b(?:{cfg['tech_words']})\b")
         self.exclude = re.compile(rf"(?i)\b(?:{cfg['exclude_words']})\b")
         self.plain_ok = cfg.get("include_plain_titles", False)
+        self.max_years = cfg.get("max_years_experience", 3)
         self.regions = set(cfg.get("regions", ["US"]))
         self.blocked = [b.lower() for b in cfg.get("blocked_companies", [])]
 
@@ -124,6 +125,11 @@ class Filters:
         if self.level.search(t) or RE_LEVEL_NUM.search(t):
             return True
         return self.plain_ok
+
+    def is_plain(self, title):
+        """True when the title has no entry-level word, so the description must prove it is junior."""
+        t = title or ""
+        return not (self.level.search(t) or RE_LEVEL_NUM.search(t))
 
     def company_ok(self, name):
         n = (name or "").lower()
@@ -231,6 +237,29 @@ def quote_around(t, m):
     end = t.find(".", m.end())
     end = min(end + 1 if end != -1 else len(t), m.end() + 120)
     return t[start:end].strip()
+
+
+NUM_WORDS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+             "seven": 7, "eight": 8, "nine": 9, "ten": 10, "twelve": 12, "fifteen": 15}
+_N = r"(\d{1,2}|" + "|".join(NUM_WORDS) + r")"
+# "3+ years of experience", "5 or more years ... experience", "2-4 years of professional experience",
+# "minimum of 6 years experience", "at least three (3) years of relevant experience"
+RE_YEARS = re.compile(
+    rf"(?i)\b{_N}\s*(?:\(\s*\d{{1,2}}\s*\))?\s*(?:\+|plus)?\s*(?:(?:-|–|to)\s*{_N}\s*\+?\s*)?"
+    r"(?:or more\s+)?(?:years?|yrs?)\b(?:'|’)?[^.;\n]{0,60}?\b(?:experience|exp\b)"
+)
+
+
+def years_required(text):
+    """Highest minimum years of experience the description asks for, or None if it never says."""
+    t = re.sub(r"\s+", " ", text or "")
+    found = []
+    for m in RE_YEARS.finditer(t):
+        raw = m.group(1).lower()
+        n = int(raw) if raw.isdigit() else NUM_WORDS[raw]
+        if n < 20:  # skip "our 25 years of experience in the industry"
+            found.append(n)
+    return max(found) if found else None
 
 
 def sponsorship(text):
@@ -698,14 +727,15 @@ async def run():
 
         # read each new match's description and check sponsorship
         mode = cfg.get("sponsorship_mode", "explicit_only")
-        dropped = {"no": 0, "unknown": 0, "unreadable": 0}
+        dropped = {"no": 0, "unknown": 0, "unreadable": 0, "years": 0}
 
         async def check(j):
             try:
-                text = await asyncio.wait_for(f.describe(j), timeout=40)
+                text = await asyncio.wait_for(f.describe(j), timeout=120)
             except Exception:
                 text = None
             j["sponsorship"], j["sponsor_quote"] = sponsorship(text)
+            j["years"] = years_required(text)
 
         if dry:
             picked = {}
@@ -719,9 +749,22 @@ async def run():
         if dry:
             for j in new:
                 print(f"[dry run] match: {j['company']} | {j['title']} | {j['location'][:50]} | "
-                      f"sponsorship={j['sponsorship']} {j['sponsor_quote'][:120]} | {j['url']}")
+                      f"years={j.get('years')} sponsorship={j['sponsorship']} {j['sponsor_quote'][:120]} | {j['url']}")
             print(f"[dry run] failures: {f.failed}")
             return
+        # experience check: drop jobs asking for more years than you have. A plain title like
+        # "Software Engineer" must also say a number of years, since the title proves nothing
+        keep = []
+        for j in new:
+            yrs = j.get("years")
+            if yrs is not None and yrs > filters.max_years:
+                dropped["years"] += 1
+                continue
+            if yrs is None and filters.is_plain(j["title"]):
+                dropped["years"] += 1
+                continue
+            keep.append(j)
+        new = keep
         keep = []
         for j in new:
             st = j["sponsorship"]
@@ -764,7 +807,7 @@ async def run():
           f"{len(f.failed)} boards failed, {n_unfinished} not reached (time limit), {time.time() - t0:.0f}s. "
           f"Sponsorship check dropped: {dropped['no']} say no sponsorship/citizenship/clearance, "
           f"{dropped['unknown']} don't mention it, {dropped['unreadable']} description unreadable "
-          f"(mode: {mode})")
+          f"(mode: {mode}), {dropped['years']} need too much or unstated experience")
     if f.failed:
         reasons = {}
         for cid, why in f.failed.items():

@@ -13,7 +13,8 @@
  "seen_retention_days": 120,
  "recent_jobs_hours": 72,
  "workday_queries": [""],
- "include_plain_titles": false,
+ "include_plain_titles": true,
+ "max_years_experience": 3,
 
  "level_words": "new grad|new graduate|graduate|university|college|campus|entry[- ]level|early[- ]career|early talent|junior|jr\\.?|associate|class of 20(26|27)|20(26|27) start|rotational|apprentice",
  "tech_words": "software|engineer|engineering|developer|programmer|swe|sde|sdet|data|machine learning|ml|ai|artificial intelligence|llm|genai|nlp|computer vision|scientist|analyst|analytics|bi|devops|sre|reliability|platform|backend|back-end|back end|frontend|front-end|front end|full[- ]?stack|mobile|ios|android|cloud|infrastructure|security|cyber|appsec|qa|quality|test|automation|solutions|forward deployed|technical|product manager|apm|tpm|quant|firmware|embedded|systems|database|etl",
