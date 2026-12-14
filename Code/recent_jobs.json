@@ -1,5 +1,35 @@
 [
  {
+  "date_only": false,
+  "key": "greenhouse:icapitalnetwork#8983728002",
+  "company": "iCapital Network",
+  "ats": "greenhouse",
+  "title": "Analytics Engineer - Associate",
+  "location": "Salt Lake City, Utah, United States",
+  "url": "https://job-boards.greenhouse.io/icapitalnetwork/jobs/8983728002",
+  "posted": "2026-12-14T17:03:24+00:00",
+  "region": "US",
+  "found": "2026-12-14T17:00:01.442128+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "ashby:bobyard#f2b5dc3a-0b8c-454b-acf9-13510e5bc980",
+  "company": "Bobyard",
+  "ats": "ashby",
+  "title": "Product Analyst",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/bobyard/f2b5dc3a-0b8c-454b-acf9-13510e5bc980",
+  "posted": "2026-12-14T16:59:23.418000+00:00",
+  "region": "US",
+  "found": "2026-12-14T17:00:01.442128+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": true,
   "key": "workday:quickenloans/wd5/rocket_careers#/job/Detroit-MI/Software-Engineer-I_R-083858",
   "company": "Rocket Companies",
