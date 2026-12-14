@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10627439",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Security Incident Response Engineer",
+  "location": "San Francisco, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10627439/security-incident-response-engineer",
+  "posted": "2026-12-14T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-14T23:30:00.697534+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "apple:apple#200699405",
   "company": "Apple",
