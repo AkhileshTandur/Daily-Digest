@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:rotheramarketsllc#4551918009",
+  "company": "Rothera",
+  "ats": "greenhouse",
+  "title": "Site Reliability Engineer",
+  "location": "Chicago, IL, New York City, NY",
+  "url": "https://job-boards.greenhouse.io/rotheramarketsllc/jobs/4551918009",
+  "posted": "2026-12-14T21:10:09+00:00",
+  "region": "US",
+  "found": "2026-12-14T21:15:01.194373+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": true,
+  "key": "amazon:amazon#10628810",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Development Engineer, Quick",
+  "location": "Santa Clara, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10628810/software-development-engineer-quick",
+  "posted": "2026-12-14T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-14T21:15:01.194373+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:bridgeway#8985797002",
   "company": "Bridgeway Benefit Technologies",
   "ats": "greenhouse",
