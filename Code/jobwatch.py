@@ -59,14 +59,18 @@ RE_US = re.compile(rf"(?i)united states|\busa\b|\bu\.s\.a?\b|\bus\b|\bamericas?\
 RE_US_ABBR = re.compile(rf"(?:,|\s-)\s*(?:{US_ABBR})\b")
 RE_INDIA = re.compile(
     r"(?i)\bindia\b|bangalore|bengaluru|hyderabad|pune|chennai|mumbai|delhi|gurgaon|gurugram|"
-    r"noida|kolkata|ahmedabad|kochi|coimbatore|jaipur|thiruvananthapuram|trivandrum|mysore|mysuru"
+    r"noida|kolkata|ahmedabad|kochi|coimbatore|jaipur|thiruvananthapuram|trivandrum|mysore|mysuru|"
+    r"karnataka|telangana|maharashtra|tamil nadu|andhra pradesh|kerala|gujarat|haryana|"
+    r"uttar pradesh|west bengal"
 )
+# "City, KA, IN": a region code then IN means India, "Indianapolis, IN" stays Indiana
+RE_INDIA_CODE = re.compile(r",\s*[A-Za-z]{2,}\s*,\s*IN\s*$")
 RE_NON_US = re.compile(
     r"(?i)\b(canada|toronto|vancouver|montreal|uk|united kingdom|england|london|ireland|dublin|"
     r"germany|berlin|munich|france|paris|netherlands|amsterdam|spain|madrid|barcelona|portugal|"
     r"lisbon|poland|warsaw|krakow|romania|israel|tel aviv|singapore|japan|tokyo|china|shanghai|"
     r"beijing|hong kong|taiwan|korea|seoul|australia|sydney|melbourne|new zealand|brazil|"
-    r"mexico|argentina|colombia|chile|philippines|vietnam|indonesia|malaysia|uae|dubai|"
+    r"mexico|argentina|colombia|chile|philippines|vietnam|hanoi|ho chi minh|hồ chí minh|indonesia|malaysia|uae|dubai|"
     r"switzerland|zurich|sweden|stockholm|denmark|norway|finland|italy|belgium|austria|"
     r"czech|hungary|ukraine|serbia|greece|turkey|egypt|nigeria|kenya|south africa|emea|apac|"
     r"latam|europe)\b"
@@ -75,15 +79,24 @@ RE_NON_US = re.compile(
 RE_LEVEL_NUM = re.compile(r"(?<![\w./&])(?:I|1)(?![\w./+&])")
 
 
+RE_COUNTRY_CODE = re.compile(r"\(([A-Za-z]{2})\)\s*(?:Remote)?\s*$")
+
+
 def region_of(location):
     """Return 'US', 'IN' or None for a location string."""
     loc = (location or "").strip()
     if not loc:
         return "US"  # unknown location: keep it, better a false alarm than a miss
+    # SmartRecruiters adds the country as "(VN)", trust that code over the city text
+    code = RE_COUNTRY_CODE.search(loc)
+    if code:
+        return {"US": "US", "IN": "IN"}.get(code.group(1).upper())
+    # India first: "Bengaluru, KA, IN" and "Chennai, TN" look like US state codes
+    # but a posting listing a US city too ("San Francisco, CA; Bangalore") stays US
+    if RE_INDIA.search(loc) or RE_INDIA_CODE.search(loc):
+        return "US" if RE_US.search(loc) else "IN"
     if RE_US.search(loc) or RE_US_ABBR.search(loc):
         return "US"
-    if RE_INDIA.search(loc):
-        return "IN"
     if RE_NON_US.search(loc):
         return None
     # a city we don't recognise ("Cupertino", "Hybrid") or plain "Remote": keep it,
@@ -97,6 +110,7 @@ class Filters:
         self.tech = re.compile(rf"(?i)\b(?:{cfg['tech_words']})\b")
         self.exclude = re.compile(rf"(?i)\b(?:{cfg['exclude_words']})\b")
         self.plain_ok = cfg.get("include_plain_titles", False)
+        self.max_years = cfg.get("max_years_experience", 3)
         self.regions = set(cfg.get("regions", ["US"]))
         self.blocked = [b.lower() for b in cfg.get("blocked_companies", [])]
 
@@ -111,6 +125,11 @@ class Filters:
         if self.level.search(t) or RE_LEVEL_NUM.search(t):
             return True
         return self.plain_ok
+
+    def is_plain(self, title):
+        """True when the title has no entry-level word, so the description must prove it is junior."""
+        t = title or ""
+        return not (self.level.search(t) or RE_LEVEL_NUM.search(t))
 
     def company_ok(self, name):
         n = (name or "").lower()
@@ -220,6 +239,29 @@ def quote_around(t, m):
     return t[start:end].strip()
 
 
+NUM_WORDS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+             "seven": 7, "eight": 8, "nine": 9, "ten": 10, "twelve": 12, "fifteen": 15}
+_N = r"(\d{1,2}|" + "|".join(NUM_WORDS) + r")"
+# "3+ years of experience", "5 or more years ... experience", "2-4 years of professional experience",
+# "minimum of 6 years experience", "at least three (3) years of relevant experience"
+RE_YEARS = re.compile(
+    rf"(?i)\b{_N}\s*(?:\(\s*\d{{1,2}}\s*\))?\s*(?:\+|plus)?\s*(?:(?:-|–|to)\s*{_N}\s*\+?\s*)?"
+    r"(?:or more\s+)?(?:years?|yrs?)\b(?:'|’)?[^.;\n]{0,60}?\b(?:experience|exp\b)"
+)
+
+
+def years_required(text):
+    """Highest minimum years of experience the description asks for, or None if it never says."""
+    t = re.sub(r"\s+", " ", text or "")
+    found = []
+    for m in RE_YEARS.finditer(t):
+        raw = m.group(1).lower()
+        n = int(raw) if raw.isdigit() else NUM_WORDS[raw]
+        if n < 20:  # skip "our 25 years of experience in the industry"
+            found.append(n)
+    return max(found) if found else None
+
+
 def sponsorship(text):
     """('yes'|'no'|'unknown', short quote from the description)."""
     t = re.sub(r"\s+", " ", text or "")
@@ -236,20 +278,60 @@ def sponsorship(text):
     return "unknown", ""
 
 
+class Lane:
+    """A request lane for one host: caps parallel requests, spaces them out, and
+    pauses the whole lane when the host says 429, so one block doesn't fail every board."""
+
+    def __init__(self, parallel, gap_sec):
+        self.sem = asyncio.Semaphore(parallel)
+        self.gap = gap_sec
+        self.next_at = 0.0
+        self.paused_until = 0.0
+        self.lock = asyncio.Lock()
+
+    async def wait_turn(self):
+        async with self.lock:
+            now = time.monotonic()
+            start = max(now, self.next_at, self.paused_until)
+            self.next_at = start + self.gap
+        if start > now:
+            await asyncio.sleep(start - now)
+
+    def pause(self, sec):
+        self.paused_until = max(self.paused_until, time.monotonic() + sec)
+
+
+def retry_after(r, default):
+    try:
+        return min(max(float(r.headers.get("Retry-After", default)), 1.0), 60.0)
+    except ValueError:
+        return default
+
+
 class Fetcher:
-    def __init__(self, session, sem, timeout, workday_sem=None):
+    def __init__(self, session, sem, timeout, workday_sem=None, cfg=None):
+        cfg = cfg or {}
         self.s = session
         self.sem = sem
-        self.workday_sem = workday_sem or sem
         self.timeout = aiohttp.ClientTimeout(total=timeout)
         self.failed = {}  # company id -> reason
         self.workday_429 = 0
+        self.greenhouse_429 = 0
+        # Greenhouse and Workday rate-limit by IP, so each gets its own slow lane
+        self.lanes = {
+            "greenhouse.io": Lane(cfg.get("greenhouse_concurrency", 8), cfg.get("greenhouse_gap_sec", 0.1)),
+            "myworkdayjobs.com": Lane(cfg.get("workday_concurrency", 2), cfg.get("workday_gap_sec", 1.2)),
+        }
         self.wants = lambda title: True  # set by run(): only keep descriptions for likely matches
 
     async def request(self, method, url, text=False, **kw):
-        sem = self.workday_sem if "myworkdayjobs.com" in url else self.sem
-        for attempt in range(3):
-            retry = None
+        lane = next((l for host, l in self.lanes.items() if host in url), None)
+        sem = lane.sem if lane else self.sem
+        tries = 4 if lane else 3
+        for attempt in range(tries):
+            retry, wait = None, 4 + attempt * 6
+            if lane:
+                await lane.wait_turn()
             async with sem:
                 try:
                     async with self.s.request(method, url, timeout=self.timeout, **kw) as r:
@@ -257,14 +339,20 @@ class Fetcher:
                             return await (r.text() if text else r.json(content_type=None))
                         if r.status == 429 or r.status >= 500:
                             retry = f"HTTP {r.status}"
-                            if r.status == 429 and sem is self.workday_sem:
-                                self.workday_429 += 1
+                            if r.status == 429:
+                                wait = retry_after(r, 10 + attempt * 10)
+                                if lane:
+                                    lane.pause(wait)  # back off the whole host, not just this board
+                                if "myworkdayjobs.com" in url:
+                                    self.workday_429 += 1
+                                elif "greenhouse.io" in url:
+                                    self.greenhouse_429 += 1
                         else:
                             raise LookupError(f"HTTP {r.status}")
                 except (aiohttp.ClientError, asyncio.TimeoutError, json.JSONDecodeError) as e:
                     retry = type(e).__name__
-            if attempt < 2:
-                await asyncio.sleep(4 + attempt * 6)  # wait without holding a connection slot
+            if attempt < tries - 1:
+                await asyncio.sleep(wait)  # wait without holding a connection slot
         raise LookupError(retry or "gave up")
 
     # --- one function per job board type -------------------------------
@@ -325,7 +413,7 @@ class Fetcher:
         return out
 
     async def workday(self, c, queries):
-        if self.workday_429 > 25:
+        if self.workday_429 > 60:
             raise LookupError("skipped, Workday rate limit hit this run")
         base = f"https://{c['tenant']}.{c['dc']}.myworkdayjobs.com"
         api = f"{base}/wday/cxs/{c['tenant']}/{c['site']}/jobs"
@@ -577,8 +665,13 @@ async def run():
     others = [c for c in companies if c["ats"] != "workday"]
     per_run = cfg.get("workday_per_run", 100)
     cursor = state.get("workday_cursor", 0) % max(len(wd), 1)
-    wd_batch = (wd + wd)[cursor:cursor + min(per_run, len(wd))]
-    next_cursor = (cursor + len(wd_batch)) % max(len(wd), 1)
+    # boards that were rate-limited last round go first, so none get skipped for a full rotation
+    by_id = {c["id"]: c for c in wd}
+    retry_wd = [by_id[i] for i in state.get("workday_retry", []) if i in by_id][:per_run // 2]
+    fresh = (wd + wd)[cursor:cursor + min(per_run - len(retry_wd), len(wd))]
+    next_cursor = (cursor + len(fresh)) % max(len(wd), 1)
+    retry_ids = {c["id"] for c in retry_wd}
+    wd_batch = retry_wd + [c for c in fresh if c["id"] not in retry_ids]
     companies = others + wd_batch
     n_dead = len(companies)
     companies = [c for c in companies if c["id"] not in dead]
@@ -588,8 +681,7 @@ async def run():
     sem = asyncio.Semaphore(cfg.get("concurrency", 40))
     conn = aiohttp.TCPConnector(limit=cfg.get("concurrency", 40), ttl_dns_cache=600)
     async with aiohttp.ClientSession(connector=conn, headers={"User-Agent": UA}) as session:
-        wsem = asyncio.Semaphore(cfg.get("workday_concurrency", 8))
-        f = Fetcher(session, sem, cfg.get("request_timeout_sec", 10), wsem)
+        f = Fetcher(session, sem, cfg.get("request_timeout_sec", 10), cfg=cfg)
         f.wants = filters.title_ok
         if os.getenv("JOBWATCH_TEST") == "true":
             await send_text(session, "✅ Connected. New entry-level jobs will show up here every 15 minutes.")
@@ -635,14 +727,15 @@ async def run():
 
         # read each new match's description and check sponsorship
         mode = cfg.get("sponsorship_mode", "explicit_only")
-        dropped = {"no": 0, "unknown": 0, "unreadable": 0}
+        dropped = {"no": 0, "unknown": 0, "unreadable": 0, "years": 0}
 
         async def check(j):
             try:
-                text = await asyncio.wait_for(f.describe(j), timeout=40)
+                text = await asyncio.wait_for(f.describe(j), timeout=120)
             except Exception:
                 text = None
             j["sponsorship"], j["sponsor_quote"] = sponsorship(text)
+            j["years"] = years_required(text)
 
         if dry:
             picked = {}
@@ -656,9 +749,22 @@ async def run():
         if dry:
             for j in new:
                 print(f"[dry run] match: {j['company']} | {j['title']} | {j['location'][:50]} | "
-                      f"sponsorship={j['sponsorship']} {j['sponsor_quote'][:120]} | {j['url']}")
+                      f"years={j.get('years')} sponsorship={j['sponsorship']} {j['sponsor_quote'][:120]} | {j['url']}")
             print(f"[dry run] failures: {f.failed}")
             return
+        # experience check: drop jobs asking for more years than you have. A plain title like
+        # "Software Engineer" must also say a number of years, since the title proves nothing
+        keep = []
+        for j in new:
+            yrs = j.get("years")
+            if yrs is not None and yrs > filters.max_years:
+                dropped["years"] += 1
+                continue
+            if yrs is None and filters.is_plain(j["title"]):
+                dropped["years"] += 1
+                continue
+            keep.append(j)
+        new = keep
         keep = []
         for j in new:
             st = j["sponsorship"]
@@ -680,8 +786,12 @@ async def run():
     for cid, reason in f.failed.items():
         if "HTTP 404" in reason or "HTTP 410" in reason:
             dead[cid] = now_ts
+    # Workday boards that got blocked or ran out of time this round are retried next round
+    workday_retry = [c["id"] for c, jobs in zip(companies, results)
+                     if c["ats"] == "workday" and jobs is None and c["id"] not in dead
+                     and any(k in f.failed.get(c["id"], "429") for k in ("429", "rate limit"))]
     SEEN_FILE.write_text(json.dumps({"jobs": seen, "companies": sorted(known), "dead": dead,
-                                     "workday_cursor": next_cursor},
+                                     "workday_cursor": next_cursor, "workday_retry": workday_retry},
                                     separators=(",", ":")))
 
     # rolling list of recent alerts (handy for other tools to read)
@@ -691,12 +801,13 @@ async def run():
     RECENT_FILE.write_text(json.dumps(recent, indent=1, ensure_ascii=False))
 
     ok = len(companies) - len(f.failed) - n_unfinished
-    print(f"Workday batch {cursor}-{cursor + len(wd_batch)} of {len(wd)}, {f.workday_429} Workday 429s. "
+    print(f"Workday batch {cursor}-{next_cursor} of {len(wd)} (+{len(retry_wd)} retried), {f.workday_429} Workday 429s, "
+          f"{f.greenhouse_429} Greenhouse 429s. "
           f"skipped {n_dead} dead boards, checked {ok}/{len(companies)} boards, {total} open jobs, {len(new)} new matches, "
           f"{len(f.failed)} boards failed, {n_unfinished} not reached (time limit), {time.time() - t0:.0f}s. "
           f"Sponsorship check dropped: {dropped['no']} say no sponsorship/citizenship/clearance, "
           f"{dropped['unknown']} don't mention it, {dropped['unreadable']} description unreadable "
-          f"(mode: {mode})")
+          f"(mode: {mode}), {dropped['years']} need too much or unstated experience")
     if f.failed:
         reasons = {}
         for cid, why in f.failed.items():
