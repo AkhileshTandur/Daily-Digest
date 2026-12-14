@@ -19,7 +19,10 @@ import jobwatch as jw
 
 OUT_JSON = jw.ROOT / "backlog_newgrad.json"
 OUT_CSV = jw.ROOT / "backlog_newgrad.csv"
-WORKDAY_QUERIES = ["graduate", "entry level", "university"]
+WORKDAY_QUERIES = ["graduate"]
+FETCH_BUDGET = 25 * 60      # non-Workday boards and big tech
+WORKDAY_BUDGET = 45 * 60    # Workday is slow (rate limits): stop after this
+DESCRIBE_BUDGET = 40 * 60   # reading job descriptions
 
 
 async def microsoft_grad(f, c):
@@ -107,8 +110,20 @@ async def main():
                 f.failed[c["id"]] = f"{type(e).__name__}: {e}"[:100]
                 return None
 
-        results = await asyncio.gather(*(fetch(c) for c in companies))
-        print(f"fetched {sum(1 for r in results if r is not None)}/{len(companies)} boards in {time.time() - t0:.0f}s")
+        async def run_with_budget(group, budget, label):
+            tasks = [asyncio.create_task(fetch(c)) for c in group]
+            done, pending = await asyncio.wait(tasks, timeout=budget) if tasks else (set(), set())
+            for t in pending:
+                t.cancel()
+            out = [t.result() if t in done and not t.cancelled() else None for t in tasks]
+            print(f"{label}: read {sum(1 for r in out if r is not None)}/{len(group)} boards, "
+                  f"{len(pending)} not reached in time, {time.time() - t0:.0f}s", flush=True)
+            return out
+
+        fast = [c for c in companies if c["ats"] != "workday"]
+        slow = [c for c in companies if c["ats"] == "workday"]
+        results = await run_with_budget(fast, FETCH_BUDGET, "non-Workday")
+        results += await run_with_budget(slow, WORKDAY_BUDGET, "Workday")
         fails = Counter(f"{k.split(':')[0]} {v}" for k, v in f.failed.items())
         print("failures:", fails.most_common(8))
 
@@ -142,10 +157,20 @@ async def main():
             j["entry_desc"] = bool(text and jw.RE_ENTRY_DESC.search(text))
             j["grad_ok"] = jw.grad_year_ok(text, j["title"])
 
-        await asyncio.gather(*(check(j) for j in cands))
+        tasks = [asyncio.create_task(check(j)) for j in cands]
+        done, pending = await asyncio.wait(tasks, timeout=DESCRIBE_BUDGET) if tasks else (set(), set())
+        for t in pending:
+            t.cancel()
+        print(f"read {len(done)}/{len(cands)} descriptions, {time.time() - t0:.0f}s", flush=True)
 
     keep, why = [], Counter()
     for j in cands:
+        if "sponsorship" not in j:
+            why["description not read in time"] += 1
+            continue
+        if jw.region_of(j["location"]) != "US":  # the job page can reveal non-US locations
+            why["not US after reading the job page"] += 1
+            continue
         ok, reason = jw.decide(j, filters, mode)
         why["kept" if ok else reason] += 1
         if ok:
