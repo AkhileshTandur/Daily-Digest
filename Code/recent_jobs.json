@@ -1,5 +1,35 @@
 [
  {
+  "date_only": true,
+  "key": "workday:americanfidelity/wd5/External#/job/Oklahoma-City-Oklahoma/Product-Strategy-Analyst-I_JR1178",
+  "company": "American Fidelity",
+  "ats": "workday",
+  "title": "Product Strategy Analyst I",
+  "location": "Oklahoma City, Oklahoma",
+  "url": "https://americanfidelity.wd5.myworkdayjobs.com/en-US/External/job/Oklahoma-City-Oklahoma/Product-Strategy-Analyst-I_JR1178",
+  "posted": "2026-12-14T11:15:00.659842+00:00",
+  "region": "US",
+  "found": "2026-12-14T11:15:00.659842+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": true,
+  "key": "workday:biotechne/wd5/Biotechne#/job/San-Jose-CA/Software-Engineer--AI---ML-Platforms_JR102356",
+  "company": "Bio-Techne",
+  "ats": "workday",
+  "title": "Software Engineer, AI & ML Platforms",
+  "location": "San Jose, CA",
+  "url": "https://biotechne.wd5.myworkdayjobs.com/en-US/Biotechne/job/San-Jose-CA/Software-Engineer--AI---ML-Platforms_JR102356",
+  "posted": "2026-12-11T11:15:00.659842+00:00",
+  "region": "US",
+  "found": "2026-12-14T11:15:00.659842+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "lever:jobgether#8e6ef52d-7fc8-4c1c-9e42-23555b61f701",
   "company": "Jobgether",
