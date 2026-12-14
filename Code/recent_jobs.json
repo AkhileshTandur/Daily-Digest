@@ -1,5 +1,35 @@
 [
  {
+  "date_only": false,
+  "key": "ashby:meow#c9d17bd6-3a9e-4d99-8e35-5b14acd444f1",
+  "company": "Meow",
+  "ats": "ashby",
+  "title": "Operations Analyst",
+  "location": "New York City (United States)",
+  "url": "https://jobs.ashbyhq.com/meow/c9d17bd6-3a9e-4d99-8e35-5b14acd444f1",
+  "posted": "2026-12-14T15:07:59.468000+00:00",
+  "region": "US",
+  "found": "2026-12-14T15:15:00.742558+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": true,
+  "key": "amazon:amazon#10628151",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Delivery Consultant- AI/ML, Data & Machine Learning (DML)",
+  "location": "Arlington, Virginia, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10628151/delivery-consultant-ai-ml-data-machine-learning-dml",
+  "posted": "2026-12-14T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-14T15:15:00.742558+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": true,
   "key": "workday:wiley/wd1/wiley_careers#/job/Hoboken-HQ-NJ-USA/AI-Solutions-Engineer_R2601331",
   "company": "John Wiley & Sons",
