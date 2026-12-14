@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:appian#8485159",
+  "company": "Appian",
+  "ats": "greenhouse",
+  "title": "Machine Learning Engineer, Security Assurance, McLean, VA",
+  "location": "McLean, Virginia",
+  "url": "https://job-boards.greenhouse.io/appian/jobs/8485159",
+  "posted": "2026-12-14T20:39:38+00:00",
+  "region": "US",
+  "found": "2026-12-14T20:45:01.218549+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "greenhouse:coreweave#4736270006",
+  "company": "CoreWeave",
+  "ats": "greenhouse",
+  "title": "Associate Technical Program Manager, Data Center Security",
+  "location": "Livingston, NJ / New York, NY",
+  "url": "https://coreweave.com/careers/job?4736270006&board=coreweave&gh_jid=4736270006",
+  "posted": "2026-12-14T20:30:54+00:00",
+  "region": "US",
+  "found": "2026-12-14T20:45:01.218549+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "smartrecruiters:abbvie#3743990017436904",
   "company": "AbbVie",
   "ats": "smartrecruiters",
