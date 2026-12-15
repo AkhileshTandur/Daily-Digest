@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10629324",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Dev Engineer II – AMZ005918",
+  "location": "Austin, Texas, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10629324/software-dev-engineer-ii-amz005918",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-15T14:45:00.783854+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
   "date_only": false,
   "key": "greenhouse:rushdownstudios#4552820009",
   "company": "Rushdown Studios",
