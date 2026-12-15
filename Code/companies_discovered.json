@@ -271,6 +271,12 @@
  },
  {
   "ats": "ashby",
+  "slug": "atumworks",
+  "id": "ashby:atumworks",
+  "name": "Atum Works"
+ },
+ {
+  "ats": "ashby",
   "slug": "auctor",
   "id": "ashby:auctor",
   "name": "Auctor"
@@ -454,6 +460,12 @@
   "slug": "brettonai",
   "id": "ashby:brettonai",
   "name": "Bretton AI"
+ },
+ {
+  "ats": "ashby",
+  "slug": "brighterway",
+  "id": "ashby:brighterway",
+  "name": "Brighterway"
  },
  {
   "ats": "ashby",
@@ -796,6 +808,12 @@
   "slug": "dex",
   "id": "ashby:dex",
   "name": "Dex"
+ },
+ {
+  "ats": "ashby",
+  "slug": "dili",
+  "id": "ashby:dili",
+  "name": "dili"
  },
  {
   "ats": "ashby",
@@ -3052,6 +3070,12 @@
   "slug": "thndr",
   "id": "ashby:thndr",
   "name": "Thndr"
+ },
+ {
+  "ats": "ashby",
+  "slug": "thundercompute",
+  "id": "ashby:thundercompute",
+  "name": "Thunder Compute"
  },
  {
   "ats": "lever",
