@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10629546",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Jr. Software Development Engineer - Seattle/Bellevue, WA, Jr. Developer Program",
+  "location": "Seattle, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10629546/jr-software-development-engineer-seattle-bellevue-wa-jr-developer-program",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-15T16:30:00.574188+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
   "date_only": false,
   "key": "greenhouse:aircallioinc#4553783009",
   "company": "Aircall.io, Inc.",
