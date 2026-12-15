@@ -107,5 +107,16 @@
   "Two Six",
   "Custom Computer Specialists",
   "Jobgether"
- ]
+ ],
+ "workday_separate_process": true,
+ "workday_mode": {
+  "workday_per_run": 200,
+  "workday_concurrency": 1,
+  "workday_gap_sec": 2.0,
+  "time_budget_sec": 780,
+  "workday_queries": [
+   "",
+   "graduate"
+  ]
+ }
 }

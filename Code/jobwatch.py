@@ -29,8 +29,12 @@ import aiohttp
 ROOT = Path(__file__).resolve().parent
 COMPANIES_FILE = ROOT / "companies.json"
 CONFIG_FILE = ROOT / "config.json"
-SEEN_FILE = ROOT / "seen.json"
-RECENT_FILE = ROOT / "recent_jobs.json"
+# JOBWATCH_MODE=workday runs only the Workday boards, slowly and nonstop, in a process of its
+# own (Workday refuses fast checking). It keeps its own state and alert log.
+MODE = os.getenv("JOBWATCH_MODE", "")
+SEEN_FILE = ROOT / ("seen_workday.json" if MODE == "workday" else "seen.json")
+RECENT_FILE = ROOT / ("recent_jobs_workday.json" if MODE == "workday" else "recent_jobs.json")
+ALL_RECENT_FILES = [ROOT / "recent_jobs.json", ROOT / "recent_jobs_workday.json"]
 
 UA = "Mozilla/5.0 (compatible; jobwatch/1.0; personal job alerts)"
 NOW = datetime.now(timezone.utc)
@@ -868,14 +872,20 @@ async def run():
     state = load_json(SEEN_FILE, {"jobs": {}, "companies": []})
     seen, known = state.get("jobs", {}), set(state.get("companies", []))
     # never alert twice, even if the saved state was lost: skip anything already sent recently
-    for r in load_json(RECENT_FILE, []):
-        seen.setdefault(r.get("key"), int(time.time()))
+    for rf in ALL_RECENT_FILES:
+        for r in load_json(rf, []):
+            seen.setdefault(r.get("key"), int(time.time()))
     now_ts = int(NOW.timestamp())
     # boards that answered 404/410 are skipped for a week, then tried again
     dead = {k: v for k, v in state.get("dead", {}).items() if now_ts - v < 7 * 86400}
     # Workday blocks fast scanning, so check a rotating batch of Workday boards each run
     wd = [c for c in companies if c["ats"] == "workday"]
     others = [c for c in companies if c["ats"] != "workday"]
+    if MODE == "workday":
+        cfg = {**cfg, **cfg.get("workday_mode", {})}  # slower lane, bigger batch, longer budget
+        others = []
+    elif cfg.get("workday_separate_process"):
+        wd = []  # the Workday process checks those
     per_run = cfg.get("workday_per_run", 100)
     cursor = state.get("workday_cursor", 0) % max(len(wd), 1)
     # boards that were rate-limited last round go first, so none get skipped for a full rotation
@@ -915,7 +925,7 @@ async def run():
         new, total = [], 0
         run_dups = {}
         recent_titles = {(r.get("company", "").lower(), r.get("title", "").lower())
-                         for r in load_json(RECENT_FILE, [])}
+                         for rf in ALL_RECENT_FILES for r in load_json(rf, [])}
         for c, jobs in zip(companies, results):
             if jobs is None:
                 continue
