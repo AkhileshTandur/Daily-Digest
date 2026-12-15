@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:lilt-corporate#6641ce07-3f79-4179-885f-f17446203281",
+  "company": "Lilt Corporate",
+  "ats": "ashby",
+  "title": "Research Scientist",
+  "location": "Remote",
+  "url": "https://jobs.ashbyhq.com/lilt-corporate/6641ce07-3f79-4179-885f-f17446203281",
+  "posted": "2026-12-15T01:48:53.240000+00:00",
+  "region": "US",
+  "found": "2026-12-15T02:00:00.815785+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:sharkninjaoperatingllc#4736146006",
   "company": "SharkNinja",
   "ats": "greenhouse",
