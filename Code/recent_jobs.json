@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:mongodb#8383896",
+  "company": "MongoDB",
+  "ats": "greenhouse",
+  "title": "Software Engineer 2, Atlas Growth Partner Integrations",
+  "location": "New York City",
+  "url": "https://www.mongodb.com/careers/job/?gh_jid=8383896",
+  "posted": "2026-12-15T20:38:55+00:00",
+  "region": "US",
+  "found": "2026-12-15T20:45:01.133765+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
+  "key": "ashby:webai#0ef0e622-d125-430f-8f19-3fb6c95ef8c7",
+  "company": "WebAI",
+  "ats": "ashby",
+  "title": "Business Analyst",
+  "location": "Remote Office (United States)",
+  "url": "https://jobs.ashbyhq.com/webAI/0ef0e622-d125-430f-8f19-3fb6c95ef8c7",
+  "posted": "2026-12-15T20:32:05.507000+00:00",
+  "region": "US",
+  "found": "2026-12-15T20:45:01.133765+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "smartrecruiters:bostonengineeringcorporation#744000167300583",
   "company": "Boston Engineering",
   "ats": "smartrecruiters",
