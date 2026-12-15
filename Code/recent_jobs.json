@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "microsoft:microsoft#1970393557136407",
+  "company": "Microsoft",
+  "ats": "microsoft",
+  "title": "​​Software Engineer II​",
+  "location": "Redmond, WA, US",
+  "url": "https://apply.careers.microsoft.com/careers/job/1970393557136407",
+  "posted": "2026-12-15T00:37:03+00:00",
+  "region": "US",
+  "found": "2026-12-15T00:45:00.774224+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "smartrecruiters:abbvie#3743990017442986",
   "company": "AbbVie",
   "ats": "smartrecruiters",
