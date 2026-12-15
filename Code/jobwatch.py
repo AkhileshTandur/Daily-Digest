@@ -142,7 +142,7 @@ RE_TECH_AREA = re.compile(
     r"forward deployed|support|implementation|integration|analytics|business intelligence|bi|"
     r"research|applied|perception|autonomy|robotics|distributed|compute|kernel|compiler|graphics|game|"
     r"api|systems|database|sql|etl|it|product|tools|build|release|growth|payments|java|python|golang|"
-    r"c\+\+|\.net|salesforce|unity|quant|quantitative|business|operations|marketing|insights|technical|"
+    r"c\+\+|\.net|salesforce|unity|quant|quantitative|business|marketing|technical|"
     r"computer|computing|information|digital|swe|sde|sdet|drivers?|linux|unix|storage)\b")
 # words that turn a tech-looking title into a different field
 RE_NOT_TECH = re.compile(
@@ -158,7 +158,10 @@ RE_NOT_TECH = re.compile(
     r"coordinator|representative|mechanic|operator|assistant engineer|component|field|satellites?|spacecraft|"
     r"avionics|nand|metrology|hardware engineer|vibration|condition monitoring|people operations|people ops|"
     r"internal(?=\s*[-–:])|internal candidates?|internal only|soc (?:integration|design|architect\w*|verification)|"
-    r"afsim|fedramp|govcloud|il[456]|controls|actuation|actuators?|gas|custodian|hardware)\b")
+    r"afsim|fedramp|govcloud|il[456]|controls|actuation|actuators?|gas|custodian|hardware|"
+    r"deals?|deal desk|revenue operations|revops|sales operations|sales ops|gtm|go-to-market|"
+    r"order management|billing operations|drug|pharma\w*|biologics|bioassay|formulation|structures|"
+    r"ai expert|ai trainer|ai tutor|annotator|annotation|data labeling|rater)\b")
 # "Software Engineer 3", "Engineer IV", "SDE III": past entry level
 RE_SENIOR_NUM = re.compile(r"(?i)\b(?:engineer|developer|scientist|analyst|sde|swe|architect)\s*[,-]?\s*(?:3|4|5|6|iii|iv|v|vi)\b"
                            r"|\b(?:l[4-9]|level\s*[3-9]|e[4-9]|ic[3-9])\b")
@@ -910,7 +913,9 @@ async def run():
         n_unfinished = len(pending)
 
         new, total = [], 0
-        run_dups = set()
+        run_dups = {}
+        recent_titles = {(r.get("company", "").lower(), r.get("title", "").lower())
+                         for r in load_json(RECENT_FILE, [])}
         for c, jobs in zip(companies, results):
             if jobs is None:
                 continue
@@ -941,10 +946,16 @@ async def run():
                     continue  # old job that just became visible: skip
                 j["region"] = region
                 j["found"] = NOW.isoformat()
-                dup = (j["company"].lower(), j["title"].lower(), j["location"].lower())
+                dup = (j["company"].lower(), j["title"].lower())
                 if dup in run_dups:
-                    continue  # the same opening posted twice (e.g. two requisitions)
-                run_dups.add(dup)
+                    # the same role posted in several cities: one alert, all the places
+                    first = run_dups[dup]
+                    if j["location"] and j["location"] not in first["location"]:
+                        first["location"] = f"{first['location']}; {j['location']}"
+                    continue
+                if dup in recent_titles:
+                    continue  # already sent this role in the last few days (another city's posting)
+                run_dups[dup] = j
                 new.append(j)
 
         # read each new match's description and check sponsorship
