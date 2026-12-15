@@ -1,0 +1,11 @@
+{
+ "at": "2026-12-15T23:22:34.244086+00:00",
+ "batch": "0-200 of 1811",
+ "retried": 0,
+ "boards_read": 13,
+ "boards_tried": 200,
+ "not_reached": 186,
+ "workday_429s": 333,
+ "new_matches": 0,
+ "seconds": 900
+}
