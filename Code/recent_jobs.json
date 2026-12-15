@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10629146",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "System Development Engineer, Infrastructure Reliability Engineering",
+  "location": "Arlington, Virginia, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10629146/system-development-engineer-infrastructure-reliability-engineering",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-15T05:30:01.300784+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "greenhouse:robinhood#8477890",
   "company": "Robinhood",
