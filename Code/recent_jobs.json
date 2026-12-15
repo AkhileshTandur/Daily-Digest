@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:linear#a8041e0e-350e-47d0-9190-454089216fb8",
+  "company": "Linear",
+  "ats": "ashby",
+  "title": "Solutions Engineer",
+  "location": "North America (United States)",
+  "url": "https://jobs.ashbyhq.com/linear/a8041e0e-350e-47d0-9190-454089216fb8",
+  "posted": "2026-12-15T22:12:25.737000+00:00",
+  "region": "US",
+  "found": "2026-12-15T22:15:00.494430+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:cooksys#5512006008",
   "company": "Cook Systems",
   "ats": "greenhouse",
