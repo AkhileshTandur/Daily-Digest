@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "apple:apple#200699081",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Software Data Engineer, Sensing & Connectivity",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200699081/software-data-engineer-sensing-connectivity",
+  "posted": "2026-12-15T19:01:15.110000+00:00",
+  "region": "US",
+  "found": "2026-12-15T19:15:01.096681+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": true,
+  "key": "amazon:amazon#10629482",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Solutions Architect II - AMZ10618410",
+  "location": "Boston, Massachusetts, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10629482/solutions-architect-ii-amz10618410",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-15T19:15:01.096681+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "ashby:column#e774e60a-35ff-4324-bf61-7fbe887f44ab",
   "company": "Column",
   "ats": "ashby",
