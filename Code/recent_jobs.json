@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:cooksys#5512006008",
+  "company": "Cook Systems",
+  "ats": "greenhouse",
+  "title": "Business Analyst (Non-IT)",
+  "location": "San Antonio, Texas",
+  "url": "https://job-boards.greenhouse.io/cooksys/jobs/5512006008",
+  "posted": "2026-12-15T22:00:52+00:00",
+  "region": "US",
+  "found": "2026-12-15T22:00:01.260563+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
+  "key": "greenhouse:sonymusicentertainment#8985518002",
+  "company": "Sony Music Global Job Board",
+  "ats": "greenhouse",
+  "title": "Analyst, Financial Planning & Analysis – Data and Reporting",
+  "location": "United States, New York, New York",
+  "url": "https://job-boards.greenhouse.io/sonymusicentertainment/jobs/8985518002",
+  "posted": "2026-12-15T21:58:33+00:00",
+  "region": "US",
+  "found": "2026-12-15T22:00:01.260563+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:impiricus#5511994008",
   "company": "Impiricus",
   "ats": "greenhouse",
