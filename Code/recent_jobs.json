@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10630346",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Forward Deployed Engineer, Forward Deployment Engineering",
+  "location": "Boston, Massachusetts, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10630346/forward-deployed-engineer-forward-deployment-engineering",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-15T22:30:00.783607+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "ashby:linear#a8041e0e-350e-47d0-9190-454089216fb8",
   "company": "Linear",
