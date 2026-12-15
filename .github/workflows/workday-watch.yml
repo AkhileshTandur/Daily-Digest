@@ -51,7 +51,7 @@ jobs:
           while [ "$(date +%s)" -lt "$(( end - 14*60 ))" ]; do
             git pull -q --rebase || true
             python jobwatch.py || echo "check failed, will retry next round"
-            git add recent_jobs_workday.json 2>/dev/null || true
+            git add recent_jobs_workday.json status_workday.json 2>/dev/null || true
             if ! git diff --cached --quiet; then
               git commit -qm "new Workday job alerts sent"
               git pull -q --rebase && git push -q || echo "push failed, will retry next round"

@@ -1051,6 +1051,12 @@ async def run():
     RECENT_FILE.write_text(json.dumps(recent, indent=1, ensure_ascii=False))
 
     ok = len(companies) - len(f.failed) - n_unfinished
+    if MODE == "workday":
+        # a small progress note, so the Workday process can be watched while it runs
+        (ROOT / "status_workday.json").write_text(json.dumps({
+            "at": NOW.isoformat(), "batch": f"{cursor}-{next_cursor} of {len(wd)}", "retried": len(retry_wd),
+            "boards_read": ok, "boards_tried": len(companies), "not_reached": n_unfinished,
+            "workday_429s": f.workday_429, "new_matches": len(new), "seconds": round(time.time() - t0)}, indent=1))
     print(f"Workday batch {cursor}-{next_cursor} of {len(wd)} (+{len(retry_wd)} retried), {f.workday_429} Workday 429s, "
           f"{f.greenhouse_429} Greenhouse 429s. "
           f"skipped {n_dead} dead boards, checked {ok}/{len(companies)} boards, {total} open jobs, {len(new)} new matches, "
