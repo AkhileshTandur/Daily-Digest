@@ -444,6 +444,12 @@ def grad_year_ok(text, title=""):
     return max(years) >= YOUR_GRAD_YEAR
 
 
+def same_role_key(company, title):
+    """Company + title with punctuation, spacing and case ignored, for spotting the same role twice."""
+    norm = lambda x: re.sub(r"[^a-z0-9]+", "", (x or "").lower())
+    return (norm(company), norm(title))
+
+
 def decide(j, filters, mode):
     """Final yes/no for a job whose description was checked. Returns (send?, reason)."""
     yrs = j.get("years")
@@ -970,7 +976,7 @@ async def run():
 
         new, total = [], 0
         run_dups = {}
-        recent_titles = {(r.get("company", "").lower(), r.get("title", "").lower())
+        recent_titles = {same_role_key(r.get("company", ""), r.get("title", ""))
                          for rf in ALL_RECENT_FILES for r in load_json(rf, [])}
         for c, jobs in zip(companies, results):
             if jobs is None:
@@ -1002,7 +1008,7 @@ async def run():
                     continue  # old job that just became visible: skip
                 j["region"] = region
                 j["found"] = NOW.isoformat()
-                dup = (j["company"].lower(), j["title"].lower())
+                dup = same_role_key(j["company"], j["title"])
                 if dup in run_dups:
                     # the same role posted in several cities: one alert, all the places
                     first = run_dups[dup]
