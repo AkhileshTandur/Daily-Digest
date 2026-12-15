@@ -59392,5 +59392,10 @@
   "site": "Elkay_External",
   "id": "workday:elkay/wd1/Elkay_External",
   "name": "Zurn Elkay Water Solutions"
+ },
+ {
+  "ats": "newgrad_lists",
+  "id": "lists:newgrad",
+  "name": "New grad lists"
  }
 ]

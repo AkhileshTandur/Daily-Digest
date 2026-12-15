@@ -13,4 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -u diag_newgrad.py
+      - run: python -u jobwatch.py 2>&1 | grep -E "dry run\] match|failures|Traceback|Error" | head -150
+        env:
+          JOBWATCH_DRYRUN: "true"
+          JOBWATCH_ONLY: newgrad_lists

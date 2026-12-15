@@ -18,5 +18,10 @@
   "ats": "apple",
   "id": "apple:apple",
   "name": "Apple"
+ },
+ {
+  "ats": "newgrad_lists",
+  "id": "lists:newgrad",
+  "name": "New grad lists"
  }
 ]

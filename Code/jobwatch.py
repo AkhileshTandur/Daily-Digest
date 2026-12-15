@@ -641,6 +641,36 @@ class Fetcher:
                                   date_only=True)
         return list(found.values())
 
+    NEWGRAD_LISTS = [
+        "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json",
+        "https://raw.githubusercontent.com/vanshb03/New-Grad-2027/dev/.github/scripts/listings.json",
+    ]
+
+    async def newgrad_lists(self, c):
+        """Public new grad lists (Simplify, vanshb03). They cover Workday and other sites that
+        block fast checking, and they are updated many times a day."""
+        out, got = [], 0
+        for url in self.NEWGRAD_LISTS:
+            try:
+                d = await self.request("GET", url)
+            except LookupError:
+                continue
+            got += 1
+            for it in d if isinstance(d, list) else []:
+                if not it.get("active") or it.get("is_visible") is False:
+                    continue
+                co = {**c, "name": (it.get("company_name") or "").strip() or c["name"]}
+                posted = datetime.fromtimestamp(it["date_posted"], tz=timezone.utc) if it.get("date_posted") else None
+                j = job(co, "newgrad_list", it.get("id") or it.get("url"), it.get("title"),
+                        "; ".join(it.get("locations") or []), it.get("url"), posted)
+                j["_list_spons"] = it.get("sponsorship") or ""
+                j["_list_src"] = "simplify" if "SimplifyJobs" in url else "list"
+                j["_list_id"] = it.get("id")
+                out.append(j)
+        if not got:
+            raise LookupError("no new grad list could be read")
+        return out
+
     async def amazon(self, c):
         out = []
         for country in ("USA", "IND"):
@@ -718,6 +748,21 @@ class Fetcher:
         if j.get("_desc"):
             return j["_desc"]
         c, jid = j["_c"], j["_jid"]
+        if c["ats"] == "newgrad_lists":
+            urls = []
+            if j.get("_list_src") == "simplify" and j.get("_list_id"):
+                urls.append(f"https://simplify.jobs/p/{j['_list_id']}")
+            if j.get("url") and "myworkdayjobs.com" not in j["url"]:
+                urls.append(j["url"])
+            for u in urls:
+                try:
+                    page = await self.request("GET", u, text=True)
+                except LookupError:
+                    continue
+                t = html_to_text(re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", page))
+                if len(t) > 600:
+                    return t
+            return None
         if c["ats"] == "greenhouse":
             d = await self.request("GET", f"https://boards-api.greenhouse.io/v1/boards/{c['slug']}/jobs/{jid}")
             return html_to_text(html.unescape(d.get("content") or ""))
@@ -793,6 +838,7 @@ def format_messages(jobs, limit=3800):
             f"{flag}<b>{html.escape(j['company'])}</b> · {html.escape(j['title'])}\n"
             f"📍 {html.escape(j['location'] or 'Location not listed')} · {ago(j['posted'], j.get('date_only'))}\n"
             + (f"✅ Sponsors: <i>\u201c{html.escape(j['sponsor_quote'][:160])}\u201d</i>\n" if j.get("sponsorship") == "yes"
+               else "🟡 Couldn't read the description: check sponsorship before applying\n" if j.get("desc_unread")
                else "🟡 Sponsorship not mentioned in the description\n")
             + 
             f"<a href=\"{html.escape(j['url'] or '', quote=True)}\">Apply</a>\n"
@@ -983,6 +1029,18 @@ async def run():
             j["senior_desc"] = not text or bool(RE_SENIOR_DESC.search(text))
             j["entry_desc"] = bool(text and RE_ENTRY_DESC.search(text))
             j["grad_ok"] = grad_year_ok(text, j["title"])
+            if "_list_spons" in j:
+                ls = j["_list_spons"]
+                if ls in ("Does Not Offer Sponsorship", "U.S. Citizenship is Required"):
+                    j["sponsorship"], j["sponsor_quote"] = "no", f"(new grad list says: {ls})"
+                elif j["sponsorship"] == "unreadable":
+                    # the page could not be read: go by the list, and say so in the alert
+                    j["sponsorship"] = "yes" if ls == "Offers Sponsorship" else "unknown"
+                    j["sponsor_quote"] = "(new grad list says it sponsors)" if ls == "Offers Sponsorship" else ""
+                    j["desc_unread"] = True
+                elif ls == "Offers Sponsorship" and j["sponsorship"] == "unknown":
+                    j["sponsorship"], j["sponsor_quote"] = "yes", "(new grad list says it sponsors)"
+                j["entry_desc"] = True  # these lists only carry new grad / entry roles
 
         if dry:
             picked = {}
@@ -1020,7 +1078,7 @@ async def run():
                 dropped[j["sponsorship"]] = dropped.get(j["sponsorship"], 0) + 1
         new = keep
         for j in new:
-            for k in ("_c", "_jid", "_desc", "senior_desc", "entry_desc", "grad_ok"):
+            for k in ("_c", "_jid", "_desc", "senior_desc", "entry_desc", "grad_ok", "_list_spons", "_list_src", "_list_id"):
                 j.pop(k, None)
         new.sort(key=lambda j: j["posted"] or "", reverse=True)
         new.sort(key=lambda j: j["sponsorship"] != "yes")

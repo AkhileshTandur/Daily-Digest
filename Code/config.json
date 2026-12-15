@@ -108,7 +108,7 @@
   "Custom Computer Specialists",
   "Jobgether"
  ],
- "workday_separate_process": true,
+ "workday_separate_process": false,
  "workday_mode": {
   "workday_per_run": 200,
   "workday_concurrency": 1,
