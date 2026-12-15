@@ -1,6 +1,21 @@
 [
  {
   "date_only": true,
+  "key": "amazon:amazon#10629606",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Jr. Software Development Engineer - Arlington/Herndon, VA, Jr. Developer Program",
+  "location": "Arlington, Virginia, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10629606/jr-software-development-engineer-arlington-herndon-va-jr-developer-program",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-15T17:00:00.655439+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": true,
   "key": "amazon:amazon#10629594",
   "company": "Amazon",
   "ats": "amazon",
