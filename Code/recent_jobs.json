@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:sharkninjaoperatingllc#4736146006",
+  "company": "SharkNinja",
+  "ats": "greenhouse",
+  "title": "Consumer Insights Analyst - Corded/ Cordless",
+  "location": "Needham, MA, United States",
+  "url": "https://job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4736146006",
+  "posted": "2026-12-15T01:12:01+00:00",
+  "region": "US",
+  "found": "2026-12-15T01:15:00.505767+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "lever:espace#60c12ad7-1a96-49da-9bd8-d9ed16d7d564",
+  "company": "E-Space",
+  "ats": "lever",
+  "title": "Robotics Engineer",
+  "location": "Arlington, TX",
+  "url": "https://jobs.lever.co/espace/60c12ad7-1a96-49da-9bd8-d9ed16d7d564",
+  "posted": "2026-12-15T00:59:52.964000+00:00",
+  "region": "US",
+  "found": "2026-12-15T01:15:00.505767+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "microsoft:microsoft#1970393557136407",
   "company": "Microsoft",
   "ats": "microsoft",
