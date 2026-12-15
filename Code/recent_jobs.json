@@ -1,6 +1,21 @@
 [
  {
   "date_only": true,
+  "key": "amazon:amazon#10629594",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Jr. Software Development Engineer - Sunnyvale, CA, Jr. Developer Program",
+  "location": "Sunnyvale, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10629594/jr-software-development-engineer-sunnyvale-ca-jr-developer-program",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-15T16:45:01.046975+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": true,
   "key": "amazon:amazon#10629546",
   "company": "Amazon",
   "ats": "amazon",
