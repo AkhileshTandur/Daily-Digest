@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10629902",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Security Engineer II - AMZ10563810",
+  "location": "Seattle, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10629902/security-engineer-ii-amz10563810",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-15T19:42:25.993413+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
   "date_only": false,
   "key": "apple:apple#200699081",
   "company": "Apple",
