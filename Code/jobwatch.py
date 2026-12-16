@@ -957,10 +957,18 @@ async def run():
     # boards that were rate-limited last round go first, so none get skipped for a full rotation
     by_id = {c["id"]: c for c in wd}
     retry_wd = [by_id[i] for i in state.get("workday_retry", []) if i in by_id][:per_run * 3 // 4]  # keep room so the rotation still moves
+    # on the laptop, the big tech companies on Workday are checked every round; the rest rotate
+    prio_ids = set(cfg.get("workday_priority", [])) if MODE == "workday" else set()
+    prio = [c for c in wd if c["id"] in prio_ids]
+    if prio:
+        wd = [c for c in wd if c["id"] not in prio_ids]
+        cursor = state.get("workday_cursor", 0) % max(len(wd), 1)
+        retry_wd = [c for c in retry_wd if c["id"] not in prio_ids]
+        per_run = max(per_run - len(prio), 0)
     fresh = (wd + wd)[cursor:cursor + min(per_run - len(retry_wd), len(wd))]
     next_cursor = (cursor + len(fresh)) % max(len(wd), 1)
     retry_ids = {c["id"] for c in retry_wd}
-    wd_batch = retry_wd + [c for c in fresh if c["id"] not in retry_ids]
+    wd_batch = prio + retry_wd + [c for c in fresh if c["id"] not in retry_ids]
     companies = others + wd_batch
     n_dead = len(companies)
     companies = [c for c in companies if c["id"] not in dead]
