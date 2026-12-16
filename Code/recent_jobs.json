@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:coinbase#8401028",
+  "company": "Coinbase",
+  "ats": "greenhouse",
+  "title": "Software Engineer (Prime Spot)",
+  "location": "Remote - USA",
+  "url": "https://www.coinbase.com/careers/positions/8401028?gh_jid=8401028",
+  "posted": "2026-12-16T01:00:40+00:00",
+  "region": "US",
+  "found": "2026-12-16T01:00:00.935380+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "apple:apple#200699836",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Product Design Engineer - iPhone",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200699836/product-design-engineer-iphone",
+  "posted": "2026-12-16T00:56:41.649000+00:00",
+  "region": "US",
+  "found": "2026-12-16T01:00:00.935380+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:fashionnova#8490153",
   "company": "Fashion Nova",
   "ats": "greenhouse",
