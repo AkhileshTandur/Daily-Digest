@@ -1,5 +1,35 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10630858",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Data Engineer, Central InfraOps Analytics Team",
+  "location": "Seattle, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10630858/data-engineer-central-infraops-analytics-team",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-16T15:30:01.347723+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "lever:distro#89885eb2-d41c-4e22-9c21-8b00cfc1267a",
+  "company": "Distro",
+  "ats": "lever",
+  "title": "PEO/HCM Solutions Sales Consultant",
+  "location": "Deerfield, Illinois",
+  "url": "https://jobs.lever.co/distro/89885eb2-d41c-4e22-9c21-8b00cfc1267a",
+  "posted": "2026-12-15T15:20:45.690000+00:00",
+  "region": "US",
+  "found": "2026-12-16T15:30:01.347723+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
   "date_only": false,
   "key": "greenhouse:avepoint#8488404",
   "company": "AvePoint",
