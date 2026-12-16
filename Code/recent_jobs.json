@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "smartrecruiters:renesaselectronics#744000167481985",
+  "company": "Renesas Electronics",
+  "ats": "smartrecruiters",
+  "title": "Digital Design Engineer",
+  "location": "Austin, TEXAS (United States)",
+  "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000167481985",
+  "posted": "2026-12-16T17:11:39.130000+00:00",
+  "region": "US",
+  "found": "2026-12-16T17:15:01.194515+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "ashby:clera#748dda47-d22e-4e2e-957e-b26a5741f962",
+  "company": "Clera",
+  "ats": "ashby",
+  "title": "QA Engineer",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/Clera/748dda47-d22e-4e2e-957e-b26a5741f962",
+  "posted": "2026-12-16T17:10:39.048000+00:00",
+  "region": "US",
+  "found": "2026-12-16T17:15:01.194515+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "ashby:codat#68160f0e-b0f7-4e98-9996-fa740ad133dd",
   "company": "Codat",
   "ats": "ashby",
