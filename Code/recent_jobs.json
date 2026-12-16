@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "lever:multiplylabs#09a94738-a6cc-443a-82c3-b878d0e1d198",
+  "company": "Multiply Labs",
+  "ats": "lever",
+  "title": "Software Engineer, Planning",
+  "location": "San Francisco",
+  "url": "https://jobs.lever.co/multiplylabs/09a94738-a6cc-443a-82c3-b878d0e1d198",
+  "posted": "2026-12-16T23:12:38.419000+00:00",
+  "region": "US",
+  "found": "2026-12-16T23:30:01.384777+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "H-1B and Green Card sponsorship available for exceptional talent.",
+  "years": null
+ },
+ {
+  "date_only": false,
+  "key": "greenhouse:robinhood#8477149",
+  "company": "Robinhood",
+  "ats": "greenhouse",
+  "title": "Data Scientist Product, Corporate Strategy",
+  "location": "Menlo Park, CA",
+  "url": "https://boards.greenhouse.io/robinhood/jobs/8477149?t=gh_src=&gh_jid=8477149",
+  "posted": "2026-12-14T20:33:05+00:00",
+  "region": "US",
+  "found": "2026-12-16T23:30:01.384777+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:corvusrobotics#4557370009",
   "company": "Corvus Robotics",
   "ats": "greenhouse",
