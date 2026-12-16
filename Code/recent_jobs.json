@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10630479",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Development Engineer",
+  "location": "Sunnyvale, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10630479/software-development-engineer",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-16T01:30:01.032968+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "greenhouse:coinbase#8401028",
   "company": "Coinbase",
