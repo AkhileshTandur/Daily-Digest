@@ -952,6 +952,7 @@ async def run():
     companies = [c for c in companies if c["id"] not in dead]
     n_dead -= len(companies)
     max_age = timedelta(days=cfg.get("max_age_days", 3))
+    first_seen_age = timedelta(hours=cfg.get("first_seen_max_age_hours", 2))
 
     sem = asyncio.Semaphore(cfg.get("concurrency", 40))
     conn = aiohttp.TCPConnector(limit=cfg.get("concurrency", 40), ttl_dns_cache=600)
@@ -992,10 +993,11 @@ async def run():
                     continue
                 seen[j["key"]] = now_ts
                 if first_time and not dry:
-                    # first successful read of a board: stay quiet about its old jobs, but a job
-                    # posted in the last few days is still new to you, so it goes through
+                    # first successful read of a board (a newly added company or source): stay quiet
+                    # about its existing jobs. Only a job posted in the last couple of hours goes
+                    # through, so adding companies never floods you with day-old postings.
                     fp = parse_iso(j["posted"])
-                    if not fp or NOW - fp > max_age:
+                    if not fp or j.get("date_only") or NOW - fp > first_seen_age:
                         continue
                 region = region_of(j["location"])
                 if region not in filters.regions:

@@ -22,7 +22,7 @@
  "max_years_experience": 3,
  "level_words": "new grad|new graduate|graduate|university|college|campus|entry[- ]level|early[- ]career|early talent|junior|jr\\.?|associate|class of 20(26|27)|20(26|27) start|rotational|apprentice",
  "tech_words": "software|engineer|engineering|developer|programmer|swe|sde|sdet|data|machine learning|ml|ai|artificial intelligence|llm|genai|nlp|computer vision|scientist|analyst|analytics|bi|devops|sre|reliability|platform|backend|back-end|back end|frontend|front-end|front end|full[- ]?stack|mobile|ios|android|cloud|infrastructure|security|cyber|appsec|qa|quality|test|automation|solutions|forward deployed|technical|product manager|apm|tpm|quant|firmware|embedded|systems|database|etl",
- "exclude_words": "senior|founding|sr\\.?|staff|principal|lead|director|head|vp|vice president|manager|intern|internship|co-?op|fellow|fellowship|postdoc|phd|iii|iv|mechanical|civil|chemical|structural|manufacturing|process engineer|nurse|clinical|accountant|accounting|technician|recruiter|recruiting|sourcer|talent acquisition|human resources|hr|people partner|payroll|legal|counsel|paralegal|attorney|executive assistant|administrative|receptionist|financial analyst|underwriting|underwriter|tax|audit|auditor|treasury|fp&a|investment banking|equity research|procurement|merchandising|real estate|biology|biologist|chemistry|chemist|laboratory|pharmacy|pharmacist|physician|therapist|account executive|sales representative|sales development|business development|copywriter|teacher|tutor|instructor|maintenance|facilities|facility|hvac|plant|field service|construction|millwright|electrician|automotive|warehouse|clearance|secret|ts/sci|federal|government|public sector|defense|dod",
+ "exclude_words": "senior|financial planning|non-it|founding|sr\\.?|staff|principal|lead|director|head|vp|vice president|manager|intern|internship|co-?op|fellow|fellowship|postdoc|phd|iii|iv|mechanical|civil|chemical|structural|manufacturing|process engineer|nurse|clinical|accountant|accounting|technician|recruiter|recruiting|sourcer|talent acquisition|human resources|hr|people partner|payroll|legal|counsel|paralegal|attorney|executive assistant|administrative|receptionist|financial analyst|underwriting|underwriter|tax|audit|auditor|treasury|fp&a|investment banking|equity research|procurement|merchandising|real estate|biology|biologist|chemistry|chemist|laboratory|pharmacy|pharmacist|physician|therapist|account executive|sales representative|sales development|business development|copywriter|teacher|tutor|instructor|maintenance|facilities|facility|hvac|plant|field service|construction|millwright|electrician|automotive|warehouse|clearance|secret|ts/sci|federal|government|public sector|defense|dod",
  "blocked_companies": [
   "Lockheed Martin",
   "BAE Systems",
@@ -118,5 +118,6 @@
    "",
    "graduate"
   ]
- }
+ },
+ "first_seen_max_age_hours": 2
 }
