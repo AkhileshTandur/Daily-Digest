@@ -1,5 +1,35 @@
 [
  {
+  "date_only": false,
+  "key": "smartrecruiters:m3usa#744000167458896",
+  "company": "M3USA",
+  "ats": "smartrecruiters",
+  "title": "Software Engineer (Remote)",
+  "location": "Creve Coeur, MO (United States) Remote",
+  "url": "https://jobs.smartrecruiters.com/M3USA/744000167458896",
+  "posted": "2026-12-16T15:32:55.858000+00:00",
+  "region": "US",
+  "found": "2026-12-16T15:45:01.176260+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "smartrecruiters:wabtec#3743990017483876",
+  "company": "Wabtec",
+  "ats": "smartrecruiters",
+  "title": "Software Test Engineer II",
+  "location": "Germantown, MD (United States)",
+  "url": "https://jobs.smartrecruiters.com/Wabtec/3743990017483876",
+  "posted": "2026-12-16T15:32:46.084000+00:00",
+  "region": "US",
+  "found": "2026-12-16T15:45:01.176260+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
   "date_only": true,
   "key": "amazon:amazon#10630858",
   "company": "Amazon",
