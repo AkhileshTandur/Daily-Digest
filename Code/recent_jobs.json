@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:tpgcareers#8237413003",
+  "company": "TPG",
+  "ats": "greenhouse",
+  "title": "Wealth Product, TPOP, Analyst/Associate",
+  "location": "New York - 245 Park Avenue",
+  "url": "https://job-boards.greenhouse.io/tpgcareers/jobs/8237413003",
+  "posted": "2026-12-16T22:17:33+00:00",
+  "region": "US",
+  "found": "2026-12-16T22:15:00.915002+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "apple:apple#200700503",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Software Development Engineer in Test, Full Stack, Creativity Apps",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200700503/software-development-engineer-in-test-full-stack-creativity-apps",
+  "posted": "2026-12-16T22:11:53.433000+00:00",
+  "region": "US",
+  "found": "2026-12-16T22:15:00.915002+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "smartrecruiters:nationalsoftwaremanagement1#744000167527529",
   "company": "National Software Management",
   "ats": "smartrecruiters",
