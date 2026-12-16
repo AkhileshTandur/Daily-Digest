@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#d54a3b2b-e5bf-4629-9c8b-f7f16881d539",
+  "company": "Boise Cascade",
+  "ats": "newgrad_list",
+  "title": "Infrastructure Engineer I",
+  "location": "Boise, ID",
+  "url": "https://go.vansh.nyc/22r",
+  "posted": "2026-12-15T15:32:39+00:00",
+  "region": "US",
+  "found": "2026-12-16T06:15:00.518416+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:mediaalpha#8987183002",
   "company": "MediaAlpha",
   "ats": "greenhouse",
