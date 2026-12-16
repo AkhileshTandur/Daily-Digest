@@ -915,7 +915,7 @@ async def send_alerts(session, jobs):
 
 def load_json(path, default):
     try:
-        return json.loads(path.read_text())
+        return json.loads(path.read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         return default
 
@@ -1127,7 +1127,7 @@ async def run():
     waiting = [i for i in state.get("workday_retry", []) if i not in {c["id"] for c in wd_batch}]
     workday_retry = list(dict.fromkeys([i for i in missed_now if i.startswith("workday:")] + waiting))
     retry_boards = [i for i in missed_now if not i.startswith("workday:")]
-    SEEN_FILE.write_text(json.dumps({"jobs": seen, "companies": sorted(known), "dead": dead,
+    SEEN_FILE.write_text(encoding="utf-8", data=json.dumps({"jobs": seen, "companies": sorted(known), "dead": dead,
                                      "workday_cursor": next_cursor, "workday_retry": workday_retry,
                                      "retry_boards": retry_boards},
                                     separators=(",", ":")))
@@ -1136,12 +1136,12 @@ async def run():
     recent_cut = NOW - timedelta(hours=cfg.get("recent_jobs_hours", 72))
     recent = [j for j in load_json(RECENT_FILE, []) if (parse_iso(j.get("found")) or NOW) >= recent_cut]
     recent = new + recent
-    RECENT_FILE.write_text(json.dumps(recent, indent=1, ensure_ascii=False))
+    RECENT_FILE.write_text(json.dumps(recent, indent=1, ensure_ascii=False), encoding="utf-8")
 
     ok = len(companies) - len(f.failed) - n_unfinished
     if MODE == "workday":
         # a small progress note, so the Workday process can be watched while it runs
-        (ROOT / "status_workday.json").write_text(json.dumps({
+        (ROOT / "status_workday.json").write_text(encoding="utf-8", data=json.dumps({
             "at": NOW.isoformat(), "batch": f"{cursor}-{next_cursor} of {len(wd)}", "retried": len(retry_wd),
             "boards_read": ok, "boards_tried": len(companies), "not_reached": n_unfinished,
             "workday_429s": f.workday_429, "new_matches": len(new), "seconds": round(time.time() - t0)}, indent=1))
