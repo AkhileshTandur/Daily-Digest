@@ -1999,6 +1999,12 @@
  },
  {
   "ats": "ashby",
+  "slug": "narrative",
+  "id": "ashby:narrative",
+  "name": "Narrative"
+ },
+ {
+  "ats": "ashby",
   "slug": "nectar",
   "id": "ashby:nectar",
   "name": "Nectar"
