@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#dcf2b5e7-2e15-4480-bba2-7ceb8bf1d018",
+  "company": "neurohire.ai",
+  "ats": "newgrad_list",
+  "title": "AI & ML Engineer",
+  "location": "Remote in USA",
+  "url": "https://apply.workable.com/neurohire-dot-a-i/j/05C3F4EF3F/apply",
+  "posted": "2026-12-16T19:14:11+00:00",
+  "region": "US",
+  "found": "2026-12-16T19:45:00.899588+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
+  "key": "lists:newgrad#afeb94cf-496d-4745-9e0c-1de13cc40b03",
+  "company": "Trimble",
+  "ats": "newgrad_list",
+  "title": "AI Agentic Software Engineer",
+  "location": "Westminster, CO",
+  "url": "https://trimble.wd1.myworkdayjobs.com/en-US/TrimbleCareers/job/US---CO-Westminster/AI-Agentic-Software-Engineer_R57806",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-16T19:45:00.899588+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:flexport#8490141",
   "company": "Flexport",
   "ats": "greenhouse",
