@@ -836,9 +836,23 @@ def pt_now():
 
 
 def format_messages(jobs, limit=3800):
+    def is_fresh(j):
+        p = parse_iso(j["posted"])
+        if not p:
+            return True
+        if j.get("date_only"):
+            return (NOW.date() - p.date()).days <= 0
+        return NOW - p <= timedelta(hours=2)
+
+    fresh = [j for j in jobs if is_fresh(j)]
+    late = [j for j in jobs if not is_fresh(j)]
     head = f"🆕 <b>{len(jobs)} new job{'s' if len(jobs) != 1 else ''}</b> · {pt_now()}\n\n"
     blocks = []
-    for j in jobs:
+    for j in fresh + late:
+        if late and j is (late[0]):
+            blocks.append("🕒 <b>Older posts, found just now</b> (posted a while ago, still open)\n")
+        elif late and fresh and j is fresh[0]:
+            blocks.append("⚡ <b>Just posted</b>\n")
         flag = "🇮🇳 " if j["region"] == "IN" else ""
         blocks.append(
             f"{flag}<b>{html.escape(j['company'])}</b> · {html.escape(j['title'])}\n"
