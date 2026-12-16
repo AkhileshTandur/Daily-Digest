@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "ashby:codat#68160f0e-b0f7-4e98-9996-fa740ad133dd",
+  "company": "Codat",
+  "ats": "ashby",
+  "title": "Customer Support Engineer",
+  "location": "New York (United States)",
+  "url": "https://jobs.ashbyhq.com/codat/68160f0e-b0f7-4e98-9996-fa740ad133dd",
+  "posted": "2026-12-16T16:44:04.554000+00:00",
+  "region": "US",
+  "found": "2026-12-16T16:45:01.218750+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": true,
+  "key": "amazon:amazon#10630957",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Development Engineer,  Information Grounding Services",
+  "location": "Santa Barbara, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10630957/software-development-engineer-information-grounding-services",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-16T16:45:01.218750+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "smartrecruiters:m3usa#744000167458896",
   "company": "M3USA",
   "ats": "smartrecruiters",
