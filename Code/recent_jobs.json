@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:altentechnologyusa#5328211007",
+  "company": "ALTEN Technology",
+  "ats": "greenhouse",
+  "title": "Fleet Operations Data Analyst",
+  "location": "Foster City, California, United States",
+  "url": "https://job-boards.greenhouse.io/altentechnologyusa/jobs/5328211007",
+  "posted": "2026-12-16T04:12:43+00:00",
+  "region": "US",
+  "found": "2026-12-16T04:15:00.953376+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "ashby:leantechniques#0cd3a861-10d8-47cf-895c-201d42c9cc95",
+  "company": "Lean TECHniques",
+  "ats": "ashby",
+  "title": "Software Engineer I  - React",
+  "location": "Remote (United States)",
+  "url": "https://jobs.ashbyhq.com/leantechniques/0cd3a861-10d8-47cf-895c-201d42c9cc95",
+  "posted": "2026-12-16T04:01:35.066000+00:00",
+  "region": "US",
+  "found": "2026-12-16T04:15:00.953376+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#8012c10a-1227-4e97-844d-55e3a3f7629d",
   "company": "Cheiron",
   "ats": "newgrad_list",
