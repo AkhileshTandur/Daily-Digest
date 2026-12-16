@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "microsoft:microsoft#1970393557054056",
+  "company": "Microsoft",
+  "ats": "microsoft",
+  "title": "Software Engineer 2 - CoreAI",
+  "location": "Redmond, WA, US",
+  "url": "https://apply.careers.microsoft.com/careers/job/1970393557054056",
+  "posted": "2026-12-16T12:28:30+00:00",
+  "region": "US",
+  "found": "2026-12-16T12:45:00.396392+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "lists:newgrad#45f7fac8-2763-40a2-a763-2939a29b527e",
+  "company": "NVIDIA",
+  "ats": "newgrad_list",
+  "title": "Research Scientist New Grad - Autonomous Systems and Physical AI Research",
+  "location": "Canada; Santa Clara, CA; United States",
+  "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Research-Scientist--Autonomous-Systems-and-Physical-AI-Research---PhD-New-College-Grad-2027_JR2031336-1",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-16T12:45:00.396392+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:ebury#5078359101",
   "company": "Ebury",
   "ats": "greenhouse",
