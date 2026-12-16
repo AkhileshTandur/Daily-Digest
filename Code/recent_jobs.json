@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10631074",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Development Engineer II, On Road Execution",
+  "location": "Bellevue, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10631074/software-development-engineer-ii-on-road-execution",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-16T18:15:01.321996+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "ashby:openart#09bc1c33-a8e4-48ac-a831-de4c16a77636",
   "company": "OpenArt AI",
