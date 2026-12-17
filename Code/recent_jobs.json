@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lever:gauntlet#2e8b0930-3890-444d-8bce-ff30228f9565",
+  "company": "Gauntlet Networks",
+  "ats": "lever",
+  "title": "Software Engineer (Early Career)",
+  "location": "New York City / San Francisco / Los Angeles / Remote",
+  "url": "https://jobs.lever.co/gauntlet/2e8b0930-3890-444d-8bce-ff30228f9565",
+  "posted": "2026-12-17T13:03:16.630000+00:00",
+  "region": "US",
+  "found": "2026-12-17T14:00:01.057568+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#db4b8fb7-217a-4f0e-99f9-bbad029d2ecf",
   "company": "Cyngyn",
   "ats": "newgrad_list",
