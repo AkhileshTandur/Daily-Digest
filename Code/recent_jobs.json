@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lever:zanskar#c43efb79-f5c3-4715-a6f4-8c225b18acba",
+  "company": "Zanskar",
+  "ats": "lever",
+  "title": "Robotics Engineer",
+  "location": "Salt Lake City, Utah",
+  "url": "https://jobs.lever.co/Zanskar/c43efb79-f5c3-4715-a6f4-8c225b18acba",
+  "posted": "2026-12-17T01:43:30.709000+00:00",
+  "region": "US",
+  "found": "2026-12-17T01:45:00.716663+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "apple:apple#200682520",
   "company": "Apple",
   "ats": "apple",
