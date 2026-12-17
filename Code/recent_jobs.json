@@ -3930,20 +3930,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 1
- },
- {
-  "date_only": false,
-  "key": "greenhouse:databricks#8410762002",
-  "company": "Databricks",
-  "ats": "greenhouse",
-  "title": "AI Engineer – Forward Deployed Engineering (AI FDE)",
-  "location": "United States",
-  "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8410762002",
-  "posted": "2026-12-14T21:42:19+00:00",
-  "region": "US",
-  "found": "2026-12-14T21:42:22.430082+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
