@@ -4304,35 +4304,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "ashby:deaa6ad2-d184-436b-b69e-17f761da1d94#85e54fec-15b3-4985-80c6-946c31101c8a",
-  "company": "Deaa6Ad2 D184 436B B69E 17F761Da1D94",
-  "ats": "ashby",
-  "title": "Data Analyst II, Provider Operations",
-  "location": "Remote (United States)",
-  "url": "https://jobs.ashbyhq.com/deaa6ad2-d184-436b-b69e-17f761da1d94/85e54fec-15b3-4985-80c6-946c31101c8a",
-  "posted": "2026-12-14T15:20:42.832000+00:00",
-  "region": "US",
-  "found": "2026-12-14T15:30:00.732769+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10627507",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Quality Assurance Engineer II - AMZ27359.1, Amazon Customer Service",
-  "location": "Austin, Texas, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10627507/quality-assurance-engineer-ii-amz27359-1-amazon-customer-service",
-  "posted": "2026-12-12T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-14T15:30:00.732769+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
