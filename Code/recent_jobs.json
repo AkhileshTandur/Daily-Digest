@@ -4274,35 +4274,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:mirage#ae1d4c72-7e9a-491b-bc8b-babffe19f48a",
-  "company": "Mirage",
-  "ats": "ashby",
-  "title": "Software Engineer, iOS",
-  "location": "Union Square, New York City (USA)",
-  "url": "https://jobs.ashbyhq.com/mirage/ae1d4c72-7e9a-491b-bc8b-babffe19f48a",
-  "posted": "2026-12-14T15:46:26.823000+00:00",
-  "region": "US",
-  "found": "2026-12-14T16:00:00.750439+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10628227",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Jr. Software Development Engineer - Atlanta, GA, Jr. Developer Program",
-  "location": "Atlanta, Georgia, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10628227/jr-software-development-engineer-atlanta-ga-jr-developer-program",
-  "posted": "2026-12-14T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-14T16:00:00.750439+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
