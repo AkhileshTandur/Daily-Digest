@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:embedding-vc#7e070354-747c-44f1-9490-aa231cdb7530",
+  "company": "Embedding VC",
+  "ats": "ashby",
+  "title": "Data Scientist (B2B)",
+  "location": "San Carlos, CA",
+  "url": "https://jobs.ashbyhq.com/embedding-vc/7e070354-747c-44f1-9490-aa231cdb7530",
+  "posted": "2026-12-17T14:08:16.228000+00:00",
+  "region": "US",
+  "found": "2026-12-17T14:15:00.530302+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "Medical, dental, vision insurance; 4% 401(k) match - Unlimited PTO 🌍 WORK SETUP - Bay Area preferred (hybrid allowed) - Visa sponsorship available - We’ll consider remote for exceptional candidates",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lever:gauntlet#2e8b0930-3890-444d-8bce-ff30228f9565",
   "company": "Gauntlet Networks",
   "ats": "lever",
