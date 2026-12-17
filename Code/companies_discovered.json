@@ -1963,6 +1963,12 @@
  },
  {
   "ats": "ashby",
+  "slug": "moss",
+  "id": "ashby:moss",
+  "name": "Moss"
+ },
+ {
+  "ats": "ashby",
   "slug": "mundo-ai",
   "id": "ashby:mundo-ai",
   "name": "Mundo AI"
@@ -3195,6 +3201,12 @@
   "ats": "ashby",
   "slug": "upcodes",
   "id": "ashby:upcodes",
+  "name": "UpCodes"
+ },
+ {
+  "ats": "ashby",
+  "slug": "up",
+  "id": "ashby:up",
   "name": "UpCodes"
  },
  {
