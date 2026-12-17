@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10632577",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Development Engineer, Amazon Customer Service",
+  "location": "Seattle, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10632577/software-development-engineer-amazon-customer-service",
+  "posted": "2026-12-17T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-17T21:10:23.350086+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "greenhouse:verifone#8233790003",
   "company": "Verifone",
