@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "apple:apple#200700596",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Software Engineer, Accessibility",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200700596/software-engineer-accessibility",
+  "posted": "2026-12-17T03:29:52.136000+00:00",
+  "region": "US",
+  "found": "2026-12-17T03:45:00.710310+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#f581cd60-2d68-40a0-b174-c6090e5ea7cb",
   "company": "CoorsTek",
   "ats": "newgrad_list",
