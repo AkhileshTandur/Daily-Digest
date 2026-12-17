@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10632127",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Development Engineer, ADC2S",
+  "location": "Denver, Colorado, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10632127/software-development-engineer-adc2s",
+  "posted": "2026-12-17T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-17T18:45:00.549781+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "apple:apple#200700587",
   "company": "Apple",
@@ -4032,36 +4047,6 @@
   "posted": "2026-12-14T18:31:16.687000+00:00",
   "region": "US",
   "found": "2026-12-14T18:45:01.160765+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": true,
-  "key": "workday:bannerhealth/wd108/Careers#/job/Remote-Arizona/Cybersecurity-Technical-Analyst-II_R4463641-1",
-  "company": "Banner Health",
-  "ats": "workday",
-  "title": "Cybersecurity Technical Analyst II",
-  "location": "Remote Arizona",
-  "url": "https://bannerhealth.wd108.myworkdayjobs.com/en-US/Careers/job/Remote-Arizona/Cybersecurity-Technical-Analyst-II_R4463641-1",
-  "posted": "2026-12-14T18:30:01.221559+00:00",
-  "region": "US",
-  "found": "2026-12-14T18:30:01.221559+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "microsoft:microsoft#1970393557130935",
-  "company": "Microsoft",
-  "ats": "microsoft",
-  "title": "Security Engineer II",
-  "location": "Redmond, WA, US",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393557130935",
-  "posted": "2026-12-14T18:10:32+00:00",
-  "region": "US",
-  "found": "2026-12-14T18:30:01.221559+00:00",
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 1
