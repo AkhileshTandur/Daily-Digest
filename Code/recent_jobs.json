@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:xometry#5330408007",
+  "company": "Xometry",
+  "ats": "greenhouse",
+  "title": "Data Science Analyst II, Product Analytics",
+  "location": "Lexington, KY; North Bethesda, MD; Waltham, MA; Denver, CO",
+  "url": "https://job-boards.greenhouse.io/xometry/jobs/5330408007",
+  "posted": "2026-12-17T20:35:18+00:00",
+  "region": "US",
+  "found": "2026-12-17T20:30:00.628671+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:ekarobotics#285e2126-4d34-4f4e-9ae0-38e5ae001fb9",
   "company": "Ekarobotics",
   "ats": "ashby",
@@ -3915,50 +3930,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 2
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:abbvie#3743990017436904",
-  "company": "AbbVie",
-  "ats": "smartrecruiters",
-  "title": "Scientist I - Bioassay Automation, Biologics Analytical R&D",
-  "location": "Irvine, CA (United States)",
-  "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017436904",
-  "posted": "2026-12-14T20:14:35.557000+00:00",
-  "region": "US",
-  "found": "2026-12-14T20:15:01.374056+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "ashby:radiant-industries#cc804573-a085-4ed1-b162-34364bb5308b",
-  "company": "Radiant",
-  "ats": "ashby",
-  "title": "Master Data Analyst, Business Systems",
-  "location": "El Segundo, CA (United States)",
-  "url": "https://jobs.ashbyhq.com/radiant-industries/cc804573-a085-4ed1-b162-34364bb5308b",
-  "posted": "2026-12-14T20:12:34.852000+00:00",
-  "region": "US",
-  "found": "2026-12-14T20:15:01.374056+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10628748",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Software Development Engineer, Fauna",
-  "location": "New York, New York, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10628748/software-development-engineer-fauna",
-  "posted": "2026-12-14T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-14T20:15:01.374056+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
