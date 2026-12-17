@@ -4423,50 +4423,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:general-medicine#a860a66f-54f8-451e-97c2-3c3643e4f8fa",
-  "company": "General Medicine",
-  "ats": "ashby",
-  "title": "Security Engineer",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/general-medicine/a860a66f-54f8-451e-97c2-3c3643e4f8fa",
-  "posted": "2026-12-14T12:07:14.374000+00:00",
-  "region": "US",
-  "found": "2026-12-14T12:15:01.058410+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:salmon-group#3ecfda38-c308-44a1-b348-50976d6f746e",
-  "company": "Salmon Group",
-  "ats": "ashby",
-  "title": "AI Mobile Developer",
-  "location": "Georgia",
-  "url": "https://jobs.ashbyhq.com/salmon-group/3ecfda38-c308-44a1-b348-50976d6f746e",
-  "posted": "2026-12-14T12:06:48.871000+00:00",
-  "region": "US",
-  "found": "2026-12-14T12:15:01.058410+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": true,
-  "key": "workday:collectorsuniverse/wd1/collectors#/job/Santa-Ana-CA/Imaging-Systems-Engineer-II_JR107029",
-  "company": "Collectors",
-  "ats": "workday",
-  "title": "Machine Vision / Imaging Engineer II",
-  "location": "Santa Ana, CA",
-  "url": "https://collectorsuniverse.wd1.myworkdayjobs.com/en-US/collectors/job/Santa-Ana-CA/Imaging-Systems-Engineer-II_JR107029",
-  "posted": "2026-12-11T12:15:01.058410+00:00",
-  "region": "US",
-  "found": "2026-12-14T12:15:01.058410+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
