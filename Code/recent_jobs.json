@@ -4333,50 +4333,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "greenhouse:appian#8476867",
-  "company": "Appian",
-  "ats": "greenhouse",
-  "title": "Software Engineer II - Cloud Operations",
-  "location": "McLean, Virginia",
-  "url": "https://job-boards.greenhouse.io/appian/jobs/8476867",
-  "posted": "2026-12-14T14:18:09+00:00",
-  "region": "US",
-  "found": "2026-12-14T14:30:00.848060+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": false,
-  "key": "greenhouse:accenturefederalservices#4736150006",
-  "company": "Accenture",
-  "ats": "greenhouse",
-  "title": "Content Operations Developer",
-  "location": "Washington, DC",
-  "url": "https://boards.greenhouse.io/accenturefederalservices/jobs/4736150006?gh_jid=4736150006",
-  "posted": "2026-12-14T14:15:30+00:00",
-  "region": "US",
-  "found": "2026-12-14T14:15:00.552917+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "greenhouse:everway#4732201006",
-  "company": "Everway",
-  "ats": "greenhouse",
-  "title": "Solutions Consultant",
-  "location": "Remote, USA",
-  "url": "https://job-boards.greenhouse.io/everway/jobs/4732201006",
-  "posted": "2026-12-14T14:09:07+00:00",
-  "region": "US",
-  "found": "2026-12-14T14:15:00.552917+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
