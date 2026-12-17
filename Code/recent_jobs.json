@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#bbfb600b-9090-4e22-9736-8fa1edb84df9",
+  "company": "iManage",
+  "ats": "newgrad_list",
+  "title": "New Grad 2027: Applied AI Engineer",
+  "location": "Chicago, IL",
+  "url": "https://go.vansh.nyc/23u",
+  "posted": "2026-12-15T21:24:16+00:00",
+  "region": "US",
+  "found": "2026-12-17T06:30:01.439934+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
   "key": "apple:apple#200700596",
   "company": "Apple",
   "ats": "apple",
