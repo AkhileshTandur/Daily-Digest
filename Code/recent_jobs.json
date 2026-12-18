@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:greenthumbindustries#8417700",
+  "company": "Green Thumb",
+  "ats": "greenhouse",
+  "title": "Product Development Scientist - Extraction",
+  "location": "Rock Island, Illinois, United States",
+  "url": "https://job-boards.greenhouse.io/greenthumbindustries/jobs/8417700",
+  "posted": "2026-12-18T14:42:30+00:00",
+  "region": "US",
+  "found": "2026-12-18T14:45:00.568642+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "greenhouse:deepintent#6296274004",
+  "company": "DeepIntent",
+  "ats": "greenhouse",
+  "title": "Client Support Analyst",
+  "location": "New York, New York",
+  "url": "https://job-boards.greenhouse.io/deepintent/jobs/6296274004",
+  "posted": "2026-12-18T14:38:38+00:00",
+  "region": "US",
+  "found": "2026-12-18T14:45:00.568642+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:qualtrics#8448295",
   "company": "Qualtrics",
   "ats": "greenhouse",
