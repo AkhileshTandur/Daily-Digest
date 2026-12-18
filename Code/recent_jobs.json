@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:benchling#d82e6d15-38c5-401c-b5fb-62eee2567005",
+  "company": "Benchling",
+  "ats": "ashby",
+  "title": "Software Engineer, Data Platform",
+  "location": "San Francisco, CA (United States)",
+  "url": "https://jobs.ashbyhq.com/benchling/d82e6d15-38c5-401c-b5fb-62eee2567005",
+  "posted": "2026-12-18T23:21:54.320000+00:00",
+  "region": "US",
+  "found": "2026-12-18T23:30:00.813927+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "ashby:lambda#9f67b0c1-e5ff-4478-943a-f9d640bd0e1a",
   "company": "Lambda",
   "ats": "ashby",
