@@ -4171,35 +4171,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:bostonengineeringcorporation#744000167300583",
-  "company": "Boston Engineering",
-  "ats": "smartrecruiters",
-  "title": "Embedded Software Engineer",
-  "location": "Waltham, MA (United States)",
-  "url": "https://jobs.smartrecruiters.com/BostonEngineeringCorporation/744000167300583",
-  "posted": "2026-12-15T20:11:13.623000+00:00",
-  "region": "US",
-  "found": "2026-12-15T20:15:01.372731+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "greenhouse:discord#8987422002",
-  "company": "Discord",
-  "ats": "greenhouse",
-  "title": "QA Automation Engineer, Oracle ERP",
-  "location": "San Francisco Bay Area or Remote (U.S.)",
-  "url": "https://job-boards.greenhouse.io/discord/jobs/8987422002",
-  "posted": "2026-12-15T20:10:42+00:00",
-  "region": "US",
-  "found": "2026-12-15T20:15:01.372731+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
