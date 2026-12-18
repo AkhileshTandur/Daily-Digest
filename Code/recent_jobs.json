@@ -1,6 +1,51 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#fd053a0d-297b-49de-80c4-08518adc8524",
+  "company": "Jack Henry",
+  "ats": "newgrad_list",
+  "title": "Software Engineer",
+  "location": "Allen, TX; Louisville, KY; Birmingham, AL; Cedar Falls, IA; Charlotte, NC; Monett, MO; Springfield, MO; Overland Park, KS",
+  "url": "https://go.vansh.nyc/25a",
+  "posted": "2026-12-18T19:51:05+00:00",
+  "region": "US",
+  "found": "2026-12-18T21:00:00.352015+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "This position is ineligible for immigration sponsorship and support.",
+  "years": 2
+ },
+ {
+  "date_only": true,
+  "key": "amazon:amazon#10633694",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Jr. Software Development Engineer - San Diego, CA, Jr. Developer Program",
+  "location": "San Diego, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10633694/jr-software-development-engineer-san-diego-ca-jr-developer-program",
+  "posted": "2026-12-18T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-18T21:00:00.352015+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": true,
+  "key": "amazon:amazon#10633686",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Jr. Software Development Engineer - Detroit, MI, Jr. Developer Program",
+  "location": "Detroit, Michigan, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10633686/jr-software-development-engineer-detroit-mi-jr-developer-program",
+  "posted": "2026-12-18T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-18T21:00:00.352015+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:andesite#5331449007",
   "company": "Andesite",
   "ats": "greenhouse",
@@ -4201,35 +4246,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "greenhouse:mongodb#8383896",
-  "company": "MongoDB",
-  "ats": "greenhouse",
-  "title": "Software Engineer 2, Atlas Growth Partner Integrations",
-  "location": "New York City",
-  "url": "https://www.mongodb.com/careers/job/?gh_jid=8383896",
-  "posted": "2026-12-15T20:38:55+00:00",
-  "region": "US",
-  "found": "2026-12-15T20:45:01.133765+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": false,
-  "key": "ashby:webai#0ef0e622-d125-430f-8f19-3fb6c95ef8c7",
-  "company": "WebAI",
-  "ats": "ashby",
-  "title": "Business Analyst",
-  "location": "Remote Office (United States)",
-  "url": "https://jobs.ashbyhq.com/webAI/0ef0e622-d125-430f-8f19-3fb6c95ef8c7",
-  "posted": "2026-12-15T20:32:05.507000+00:00",
-  "region": "US",
-  "found": "2026-12-15T20:45:01.133765+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
