@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "smartrecruiters:wjcompany#744000167944764",
+  "company": "Woongjin",
+  "ats": "smartrecruiters",
+  "title": "Jr. Infrastructure Engineer- Bilingual (Korean/ English)",
+  "location": "Auburn Hills, MI (United States)",
+  "url": "https://jobs.smartrecruiters.com/WJCompany/744000167944764",
+  "posted": "2026-12-18T18:17:09.672000+00:00",
+  "region": "US",
+  "found": "2026-12-18T18:30:00.946886+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "smartrecruiters:northwesternmedicine#744000167945184",
   "company": "Northwestern Medicine",
   "ats": "smartrecruiters",
@@ -4021,20 +4036,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 1
- },
- {
-  "date_only": false,
-  "key": "greenhouse:gofasti#6293491004",
-  "company": "GoFasti",
-  "ats": "greenhouse",
-  "title": "1218 - Data Analyst",
-  "location": "Remote",
-  "url": "https://careers.gofasti.com/job-application/6293491004?gh_jid=6293491004",
-  "posted": "2026-12-15T18:25:01+00:00",
-  "region": "US",
-  "found": "2026-12-15T18:30:00.756497+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
