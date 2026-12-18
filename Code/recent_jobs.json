@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10633456",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "ML Kernel Performance Engineer, AWS Neuron, Annapurna Labs",
+  "location": "Cupertino, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10633456/ml-kernel-performance-engineer-aws-neuron-annapurna-labs",
+  "posted": "2026-12-18T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-18T17:45:00.647492+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "greenhouse:esri#5316256007",
   "company": "Esri",
