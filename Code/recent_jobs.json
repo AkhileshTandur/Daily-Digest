@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "microsoft:microsoft#1970393557070476",
+  "company": "Microsoft",
+  "ats": "microsoft",
+  "title": "Security Solution Engineer",
+  "location": "US; Redmond, WA, US; Dallas, TX, US; Mountain View, CA, US; Washington, DC, US; Atlanta, GA, US; Fort Lauderdale, FL, US; New York, NY, US",
+  "url": "https://apply.careers.microsoft.com/careers/job/1970393557070476",
+  "posted": "2026-12-18T21:14:15+00:00",
+  "region": "US",
+  "found": "2026-12-18T21:30:00.730454+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#fd053a0d-297b-49de-80c4-08518adc8524",
   "company": "Jack Henry",
   "ats": "newgrad_list",
