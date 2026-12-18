@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:robinhood#8498950",
+  "company": "Robinhood",
+  "ats": "greenhouse",
+  "title": "Support Engineer",
+  "location": "Denver, CO",
+  "url": "https://boards.greenhouse.io/robinhood/jobs/8498950?t=gh_src=&gh_jid=8498950",
+  "posted": "2026-12-18T22:04:02+00:00",
+  "region": "US",
+  "found": "2026-12-18T22:00:00.969450+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "smartrecruiters:intuitive#744000167968349",
+  "company": "Intuitive Surgical",
+  "ats": "smartrecruiters",
+  "title": "Marketing Strategy Analyst",
+  "location": "Peachtree Corners, GA (United States)",
+  "url": "https://jobs.smartrecruiters.com/Intuitive/744000167968349",
+  "posted": "2026-12-18T21:50:55.765000+00:00",
+  "region": "US",
+  "found": "2026-12-18T22:00:00.969450+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:twitch#8993679002",
   "company": "Twitch",
   "ats": "greenhouse",
@@ -4171,35 +4201,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": false,
-  "key": "greenhouse:impiricus#5511994008",
-  "company": "Impiricus",
-  "ats": "greenhouse",
-  "title": "Software Engineer",
-  "location": "Atlanta, GA, New York, NY, or Remote, USA",
-  "url": "https://job-boards.greenhouse.io/impiricus/jobs/5511994008",
-  "posted": "2026-12-15T21:44:23+00:00",
-  "region": "US",
-  "found": "2026-12-15T21:45:01.179342+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10630303",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Solutions Architect II - AMZ27497.1",
-  "location": "Dallas, Texas, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10630303/solutions-architect-ii-amz27497-1",
-  "posted": "2026-12-15T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-15T21:45:01.179342+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
