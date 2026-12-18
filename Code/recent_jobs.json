@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:nowadays#59e6f83e-e0e2-4d03-a2f7-fbf5276cccef",
+  "company": "Nowadays",
+  "ats": "ashby",
+  "title": "Forward Deployed Engineer (Enterprise)",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/nowadays/59e6f83e-e0e2-4d03-a2f7-fbf5276cccef",
+  "posted": "2026-12-18T04:05:05.036000+00:00",
+  "region": "US",
+  "found": "2026-12-18T04:15:00.483327+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#9548272f-11ce-4e09-908a-bad97f0ca3ff",
   "company": "NVIDIA",
   "ats": "newgrad_list",
