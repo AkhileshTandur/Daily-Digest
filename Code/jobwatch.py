@@ -447,7 +447,10 @@ def grad_year_ok(text, title=""):
 def same_role_key(company, title):
     """Company + title with punctuation, spacing and case ignored, for spotting the same role twice."""
     norm = lambda x: re.sub(r"[^a-z0-9]+", "", (x or "").lower())
-    return (norm(company), norm(title))
+    t = (title or "").lower()
+    t = re.sub(r"\b(new grads?|new graduates?|early careers?|entry[- ]level|university grad(uate)?|20(26|27)|class of)\b", " ", t)
+    words = sorted(set(re.findall(r"[a-z0-9]+", t)))
+    return (norm(company), " ".join(words))
 
 
 def decide(j, filters, mode):
