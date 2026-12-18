@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "ashby:kin#f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc",
+  "company": "Kin Insurance",
+  "ats": "ashby",
+  "title": "AI Analyst",
+  "location": "Remote (United States)",
+  "url": "https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc",
+  "posted": "2026-12-18T00:41:16.967000+00:00",
+  "region": "US",
+  "found": "2026-12-18T00:45:01.299171+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "apple:apple#200701108",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Secure Systems Engineer - Platform Architecture",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200701108/secure-systems-engineer-platform-architecture",
+  "posted": "2026-12-18T00:39:42.073000+00:00",
+  "region": "US",
+  "found": "2026-12-18T00:45:01.299171+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#cc90a462-dd44-4ccc-81f7-f20196727225",
   "company": "Goaly",
   "ats": "newgrad_list",
@@ -3931,20 +3961,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 2
- },
- {
-  "date_only": false,
-  "key": "microsoft:microsoft#1970393557136407",
-  "company": "Microsoft",
-  "ats": "microsoft",
-  "title": "​​Software Engineer II​",
-  "location": "Redmond, WA, US",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393557136407",
-  "posted": "2026-12-15T00:37:03+00:00",
-  "region": "US",
-  "found": "2026-12-15T00:45:00.774224+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
