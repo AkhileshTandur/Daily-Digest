@@ -110,7 +110,7 @@
     "Smiths Detection",
     "Smiths Detection Group"
   ],
-  "workday_separate_process": false,
+  "workday_separate_process": true,
   "workday_mode": {
     "workday_per_run": 62,
     "workday_concurrency": 1,
