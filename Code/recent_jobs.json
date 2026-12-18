@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:upstart#8397860",
+  "company": "Upstart",
+  "ats": "greenhouse",
+  "title": "Infrastructure Security Engineer",
+  "location": "United States | Remote",
+  "url": "https://careers.upstart.com/jobs?gh_jid=8397860",
+  "posted": "2026-12-18T22:38:42+00:00",
+  "region": "US",
+  "found": "2026-12-18T22:45:00.557381+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:robinhood#8498950",
   "company": "Robinhood",
   "ats": "greenhouse",
@@ -4138,21 +4153,6 @@
   "posted": "2026-12-15T00:00:00+00:00",
   "region": "US",
   "found": "2026-12-15T23:00:00.917849+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10630346",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Forward Deployed Engineer, Forward Deployment Engineering",
-  "location": "Boston, Massachusetts, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10630346/forward-deployed-engineer-forward-deployment-engineering",
-  "posted": "2026-12-15T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-15T22:30:00.783607+00:00",
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
