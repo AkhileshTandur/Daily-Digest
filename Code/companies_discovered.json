@@ -163,6 +163,12 @@
  },
  {
   "ats": "ashby",
+  "slug": "arga-labs",
+  "id": "ashby:arga-labs",
+  "name": "Arga Labs"
+ },
+ {
+  "ats": "ashby",
   "slug": "argon-ai",
   "id": "ashby:argon-ai",
   "name": "Argon AI, Inc."
