@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:lambda#9f67b0c1-e5ff-4478-943a-f9d640bd0e1a",
+  "company": "Lambda",
+  "ats": "ashby",
+  "title": "Software Engineer – Identity & Access Management",
+  "location": "Bellevue Office; San Jose Office (First St); San Francisco Office (Fremont St) (United States)",
+  "url": "https://jobs.ashbyhq.com/Lambda/9f67b0c1-e5ff-4478-943a-f9d640bd0e1a",
+  "posted": "2026-12-18T23:04:11.780000+00:00",
+  "region": "US",
+  "found": "2026-12-18T23:15:00.821149+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:upstart#8397860",
   "company": "Upstart",
   "ats": "greenhouse",
@@ -4141,20 +4156,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10630402",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Software Development Engineer II, AWS Invoicing",
-  "location": "Seattle, Washington, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10630402/software-development-engineer-ii-aws-invoicing",
-  "posted": "2026-12-15T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-15T23:00:00.917849+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
