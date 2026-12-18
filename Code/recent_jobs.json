@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#347a00a2-c81c-409b-b4c9-38beaecfea93",
+  "company": "NVIDIA",
+  "ats": "newgrad_list",
+  "title": "Developer Technology Engineer, AI (Master's)",
+  "location": "Santa Clara, CA; Austin, TX; Durham, NC; Boulder, CO; Redmond, WA; Salt Lake City, UT",
+  "url": "https://go.vansh.nyc/24k",
+  "posted": "2026-12-18T08:20:17+00:00",
+  "region": "US",
+  "found": "2026-12-18T08:30:00.959252+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "google:google#72173392047809222",
   "company": "Google",
   "ats": "google",
