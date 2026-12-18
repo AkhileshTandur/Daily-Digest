@@ -19,6 +19,7 @@ import random
 import re
 import sys
 import time
+import unicodedata
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import quote, unquote
@@ -73,7 +74,7 @@ RE_INDIA = re.compile(
 RE_INDIA_CODE = re.compile(r",\s*[A-Za-z]{2,}\s*,\s*IN\s*$")
 RE_NON_US = re.compile(
     r"(?i)\b(afghanistan|albania|algeria|andorra|angola|antigua|argentina|armenia|australia|austria|azerbaijan|bahamas|bahrain|bangladesh|barbados|belarus|belgium|belize|benin|bhutan|bolivia|bosnia|botswana|brazil|brunei|bulgaria|burkina faso|burundi|cambodia|cameroon|canada|cape verde|chad|chile|china|colombia|comoros|congo|costa rica|croatia|cuba|cyprus|czech|czechia|denmark|djibouti|dominican republic|ecuador|egypt|el salvador|estonia|eswatini|ethiopia|fiji|finland|france|gabon|gambia|germany|ghana|greece|grenada|guatemala|guinea|guyana|haiti|honduras|hong kong|hungary|iceland|indonesia|iran|iraq|ireland|israel|italy|ivory coast|cote d'ivoire|jamaica|japan|jordan|kazakhstan|kenya|kosovo|kuwait|kyrgyzstan|laos|latvia|lebanon|lesotho|liberia|libya|liechtenstein|lithuania|luxembourg|macau|madagascar|malawi|malaysia|maldives|mali|malta|mauritania|mauritius|mexico|moldova|monaco|mongolia|montenegro|morocco|mozambique|myanmar|namibia|nepal|netherlands|new zealand|nicaragua|niger|nigeria|north macedonia|norway|oman|pakistan|palestine|panama|papua new guinea|paraguay|peru|philippines|poland|portugal|qatar|romania|russia|rwanda|saudi arabia|ksa|senegal|serbia|seychelles|sierra leone|singapore|slovakia|slovenia|somalia|south africa|south korea|korea|spain|sri lanka|sudan|suriname|sweden|switzerland|syria|taiwan|tajikistan|tanzania|thailand|togo|trinidad|tunisia|turkey|türkiye|turkmenistan|uganda|ukraine|uae|united arab emirates|uk|united kingdom|england|scotland|wales|northern ireland|uruguay|uzbekistan|venezuela|vietnam|viet nam|yemen|zambia|zimbabwe|emea|apac|latam|europe|asia|middle east|africa|oceania|"
-    r"toronto|vancouver|montreal|ottawa|calgary|waterloo|london|dublin|berlin|munich|hamburg|frankfurt|paris|amsterdam|madrid|barcelona|lisbon|warsaw|krakow|wroclaw|bucharest|cluj|sofia|belgrade|kyiv|kiev|prague|budapest|vienna|zurich|geneva|stockholm|copenhagen|oslo|helsinki|tallinn|riga|vilnius|milan|rome|brussels|athens|istanbul|tel aviv|haifa|riyadh|jeddah|dammam|neom|dubai|abu dhabi|doha|cairo|lagos|nairobi|johannesburg|cape town|singapore|tokyo|osaka|shanghai|beijing|shenzhen|guangzhou|hangzhou|taipei|seoul|sydney|melbourne|brisbane|auckland|manila|jakarta|bangkok|kuala lumpur|ho chi minh|hồ chí minh|hanoi|são paulo|sao paulo|rio de janeiro|mexico city|guadalajara|monterrey|bogota|bogotá|medellin|medellín|lima|santiago|buenos aires|montevideo|karachi|lahore|islamabad|dhaka|colombo|kathmandu)\b"
+    r"toronto|vancouver|montreal|ottawa|calgary|waterloo|london|dublin|berlin|munich|hamburg|frankfurt|paris|amsterdam|madrid|barcelona|lisbon|warsaw|krakow|wroclaw|bucharest|cluj|sofia|belgrade|kyiv|kiev|prague|budapest|vienna|zurich|geneva|zug|basel|lausanne|bern|lugano|yogyakarta|stockholm|copenhagen|oslo|helsinki|tallinn|riga|vilnius|milan|rome|brussels|athens|istanbul|tel aviv|haifa|riyadh|jeddah|dammam|neom|dubai|abu dhabi|doha|cairo|lagos|nairobi|johannesburg|cape town|singapore|tokyo|osaka|shanghai|beijing|shenzhen|guangzhou|hangzhou|taipei|seoul|sydney|melbourne|brisbane|auckland|manila|jakarta|bangkok|kuala lumpur|ho chi minh|hồ chí minh|hanoi|são paulo|sao paulo|rio de janeiro|mexico city|guadalajara|monterrey|bogota|bogotá|medellin|medellín|lima|santiago|buenos aires|montevideo|karachi|lahore|islamabad|dhaka|colombo|kathmandu)\b"
 )
 # "Engineer I", "Analyst 1", "Level 1" (not II, AI, UI, I/O)
 RE_LEVEL_NUM = re.compile(r"(?<![\w./&])(?:I|1)(?![\w./+&])")
@@ -107,6 +108,8 @@ RE_FOREIGN_CITY = re.compile(
 def region_of(location):
     """Return 'US', 'IN' or None for a location string."""
     loc = (location or "").strip()
+    # "Zürich", "São Paulo", "Malmö": compare without accents so the city lists match
+    loc = "".join(ch for ch in unicodedata.normalize("NFKD", loc) if not unicodedata.combining(ch))
     if not loc:
         return "US"  # unknown location: keep it, better a false alarm than a miss
     # SmartRecruiters adds the country as "(VN)", trust that code over the city text

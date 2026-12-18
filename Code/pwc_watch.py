@@ -96,10 +96,18 @@ def search(site, query):
     return out
 
 
+from jobwatch import region_of  # same US-only check as the main watcher
+
+
+def is_us(location):
+    # every listed place must be checkable; a posting is kept only if region_of says US
+    return region_of(location) == "US"
+
+
 def wanted(job):
     t = job["title"]
     return bool(TECH.search(t) and LEVEL.search(t) and not EXCLUDE.search(t)
-                and not NON_US.search(job["location"]))
+                and is_us(job["location"]))
 
 
 def add_details(job):
@@ -117,7 +125,7 @@ def add_details(job):
     if m:
         job["pay"] = m.group(1)
     job["no_h1b"] = "H-1B lottery" in text
-    if NON_US.search(job["location"]):
+    if not is_us(job["location"]):
         job["skip"] = True
     time.sleep(0.7)
     return job
