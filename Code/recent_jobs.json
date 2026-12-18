@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "smartrecruiters:northwesternmedicine#744000167945184",
+  "company": "Northwestern Medicine",
+  "ats": "smartrecruiters",
+  "title": "Technical Analyst Associate",
+  "location": "Chicago, IL (United States)",
+  "url": "https://jobs.smartrecruiters.com/NorthwesternMedicine/744000167945184",
+  "posted": "2026-12-18T18:11:42.836000+00:00",
+  "region": "US",
+  "found": "2026-12-18T18:15:01.113291+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
+  "key": "smartrecruiters:bosch-homecomfort#744000167944729",
+  "company": "Bosch Homecomfort",
+  "ats": "smartrecruiters",
+  "title": "ERP Administrator & Business Analyst",
+  "location": "Dallas, TX (United States)",
+  "url": "https://jobs.smartrecruiters.com/Bosch-HomeComfort/744000167944729",
+  "posted": "2026-12-18T18:05:18.369000+00:00",
+  "region": "US",
+  "found": "2026-12-18T18:15:01.113291+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#7145fbf9-6ba1-4643-a7a0-42bda22baee9",
   "company": "Canonical",
   "ats": "newgrad_list",
@@ -4003,21 +4033,6 @@
   "posted": "2026-12-15T18:25:01+00:00",
   "region": "US",
   "found": "2026-12-15T18:30:00.756497+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "greenhouse:ensono#4757095005",
-  "company": "Ensono",
-  "ats": "greenhouse",
-  "title": "Associate Mainframe Systems Programmer - z/OS",
-  "location": "Remote - United States",
-  "url": "https://ensono.com/company/careers/jobs-board/?gh_jid=4757095005",
-  "posted": "2026-12-15T18:13:05+00:00",
-  "region": "US",
-  "found": "2026-12-15T18:15:00.964885+00:00",
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
