@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#7fb641c7-7c13-4db8-87e8-0fce73ae9aea",
+  "company": "Trafigura",
+  "ats": "newgrad_list",
+  "title": "Associate Forward Deployed Engineer",
+  "location": "Houston, TX",
+  "url": "https://trafigura.wd3.myworkdayjobs.com/en-US/TrafiguraCareerSite/job/Houston---Traf-Office/Associate-Forward-Deployed-Engineer---Houston_R-019223",
+  "posted": "2026-12-18T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-18T16:15:00.496908+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#56a3af2c-ffd0-4267-844e-96bf59813191",
   "company": "Harwood International",
   "ats": "newgrad_list",
@@ -3961,35 +3976,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "greenhouse:cognite#5032814101",
-  "company": "Cognite - AI for Industry",
-  "ats": "greenhouse",
-  "title": "Software Engineer",
-  "location": "USA (Phoenix)",
-  "url": "https://job-boards.eu.greenhouse.io/cognite/jobs/5032814101",
-  "posted": "2026-12-15T15:59:22+00:00",
-  "region": "US",
-  "found": "2026-12-15T16:00:01.399180+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "ashby:socure#e3e43ef3-f08e-46c0-8a76-05c0987e8b7f",
-  "company": "Socure",
-  "ats": "ashby",
-  "title": "IT Support Engineer",
-  "location": "Hub - San Francisco (United States); New York - Remote (United States)",
-  "url": "https://jobs.ashbyhq.com/socure/e3e43ef3-f08e-46c0-8a76-05c0987e8b7f",
-  "posted": "2026-12-15T15:52:15.230000+00:00",
-  "region": "US",
-  "found": "2026-12-15T16:00:01.399180+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
