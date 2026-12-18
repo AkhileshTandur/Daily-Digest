@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "google:google#72173392047809222",
+  "company": "Google",
+  "ats": "google",
+  "title": "Network Implementation Engineer, Network Delivery Implementation",
+  "location": "1105 W Peachtree St NW #1800, Atlanta, GA 30309, USA; Atlanta, GA, USA; Lithia Springs, GA, USA",
+  "url": "https://www.google.com/about/careers/applications/jobs/results/72173392047809222-network-implementation-engineer-network-delivery-implementation",
+  "posted": null,
+  "region": "US",
+  "found": "2026-12-18T07:45:00.469413+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:etched#b03b607d-88ef-4871-8496-98cfee9cef4b",
   "company": "Etched",
   "ats": "ashby",
@@ -3886,20 +3901,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 2
- },
- {
-  "date_only": false,
-  "key": "greenhouse:reddit#8486997",
-  "company": "Reddit",
-  "ats": "greenhouse",
-  "title": "Machine Learning Platform Engineer",
-  "location": "Remote - United States",
-  "url": "https://job-boards.greenhouse.io/reddit/jobs/8486997",
-  "posted": "2026-12-15T07:29:32+00:00",
-  "region": "US",
-  "found": "2026-12-15T07:30:01.222771+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
