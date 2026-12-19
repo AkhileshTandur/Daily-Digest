@@ -2776,35 +2776,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "greenhouse:quisitivejobs#8496746",
-  "company": "Quisitive",
-  "ats": "greenhouse",
-  "title": "Microsoft Security Consultant",
-  "location": "Remote",
-  "url": "https://job-boards.greenhouse.io/quisitivejobs/jobs/8496746",
-  "posted": "2026-12-16T21:44:31+00:00",
-  "region": "US",
-  "found": "2026-12-16T21:45:01.060229+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "microsoft:microsoft#1970393557070176",
-  "company": "Microsoft",
-  "ats": "microsoft",
-  "title": "Technical Support Engineer - UEX",
-  "location": "Irving, TX, US; Charlotte, NC, US",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393557070176",
-  "posted": "2026-12-16T20:51:09+00:00",
-  "region": "US",
-  "found": "2026-12-16T21:45:01.060229+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
