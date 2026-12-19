@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "apple:apple#200701906",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Software Engineer, Distributed Build Systems - PA&T",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200701906/software-engineer-distributed-build-systems-pa-t",
+  "posted": "2026-12-19T00:30:59.615000+00:00",
+  "region": "US",
+  "found": "2026-12-19T00:44:09.853640+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "lists:newgrad#af017e1e-73b1-42d8-b550-b8c50052e8fa",
+  "company": "Hedge Specialty",
+  "ats": "newgrad_list",
+  "title": "Software Engineer New Grad",
+  "location": "SF",
+  "url": "https://jobs.ashbyhq.com/hedge/de6b724a-38f4-42cb-aeef-6ebe9c03f5cc/application?embed=true",
+  "posted": "2026-12-18T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-19T00:44:09.853640+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "apple:apple#200692246",
   "company": "Apple",
   "ats": "apple",
