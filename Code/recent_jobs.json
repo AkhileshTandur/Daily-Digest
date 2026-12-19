@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "ashby:meridianlink#dc3d547f-dfb9-4822-ac48-1c90dfafca73",
+  "company": "Meridianlink",
+  "ats": "ashby",
+  "title": "Implementation Analyst",
+  "location": "US Remote (United States)",
+  "url": "https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73",
+  "posted": "2026-12-19T05:02:28.800000+00:00",
+  "region": "US",
+  "found": "2026-12-19T05:15:00.772673+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "microsoft:microsoft#1970393556988108",
+  "company": "Microsoft",
+  "ats": "microsoft",
+  "title": "Data Scientist, Product Analytics, XBOX Growth",
+  "location": "US; Redmond, WA, US; San Francisco, CA, US",
+  "url": "https://apply.careers.microsoft.com/careers/job/1970393556988108",
+  "posted": "2026-12-19T05:01:38+00:00",
+  "region": "US",
+  "found": "2026-12-19T05:15:00.772673+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "apple:apple#200701684",
   "company": "Apple",
   "ats": "apple",
