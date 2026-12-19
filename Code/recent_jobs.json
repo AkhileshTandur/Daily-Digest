@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "apple:apple#200692246",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Software Development Engineer - Cellular (Instrument Engineering)",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200692246/software-development-engineer-cellular-instrument-engineering",
+  "posted": "2026-12-19T00:18:14.972000+00:00",
+  "region": "US",
+  "found": "2026-12-19T00:30:00.436737+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#54c05737-dad4-42b3-a5f2-2fc929e0791c",
   "company": "TriNet",
   "ats": "newgrad_list",
@@ -3631,35 +3646,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 2
- },
- {
-  "date_only": false,
-  "key": "ashby:benchling#bc878e2a-b544-4d66-9f2a-8fd0879e90f7",
-  "company": "Benchling",
-  "ats": "ashby",
-  "title": "Security Response Engineer",
-  "location": "San Francisco, CA (United States)",
-  "url": "https://jobs.ashbyhq.com/benchling/bc878e2a-b544-4d66-9f2a-8fd0879e90f7",
-  "posted": "2026-12-16T00:14:22.648000+00:00",
-  "region": "US",
-  "found": "2026-12-16T00:15:00.945014+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "apple:apple#200696147",
-  "company": "Apple",
-  "ats": "apple",
-  "title": "AR/VR Software Engineer - Spatial System UI, Vision Products Software",
-  "location": "United States of America",
-  "url": "https://jobs.apple.com/en-us/details/200696147/ar-vr-software-engineer-spatial-system-ui-vision-products-software",
-  "posted": "2026-12-16T00:11:01.063000+00:00",
-  "region": "US",
-  "found": "2026-12-16T00:15:00.945014+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
  }
 ]
