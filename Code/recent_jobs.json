@@ -2806,50 +2806,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 1
- },
- {
-  "date_only": false,
-  "key": "microsoft:microsoft#1970393557138282",
-  "company": "Microsoft",
-  "ats": "microsoft",
-  "title": "Technical Support Engineering",
-  "location": "Charlotte, NC, US; Irving, TX, US; Fargo, ND, US",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393557138282",
-  "posted": "2026-12-16T21:18:11+00:00",
-  "region": "US",
-  "found": "2026-12-16T21:30:01.228381+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10631062",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Software Dev Engineer II - AMZ10563916",
-  "location": "Nashville, Tennessee, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10631062/software-dev-engineer-ii-amz10563916",
-  "posted": "2026-12-16T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-16T21:30:01.228381+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": false,
-  "key": "greenhouse:robinhood#8477099",
-  "company": "Robinhood",
-  "ats": "greenhouse",
-  "title": "Software Engineer",
-  "location": "New York, NY",
-  "url": "https://boards.greenhouse.io/robinhood/jobs/8477099?t=gh_src=&gh_jid=8477099",
-  "posted": "2026-12-14T20:05:15+00:00",
-  "region": "US",
-  "found": "2026-12-16T21:30:01.228381+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
