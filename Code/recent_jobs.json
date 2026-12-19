@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "apple:apple#200701684",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Applied AI Engineer - Health",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200701684/applied-ai-engineer-health",
+  "posted": "2026-12-19T03:17:31.501000+00:00",
+  "region": "US",
+  "found": "2026-12-19T03:30:01.211368+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "ashby:sciforium#b5c36095-9588-437e-ab75-f46925517b0c",
   "company": "Sciforium",
   "ats": "ashby",
