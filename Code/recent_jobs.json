@@ -3496,35 +3496,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "greenhouse:mediaalpha#8987183002",
-  "company": "MediaAlpha",
-  "ats": "greenhouse",
-  "title": "Data Analyst II",
-  "location": "Los Angeles, CA",
-  "url": "https://job-boards.greenhouse.io/mediaalpha/jobs/8987183002",
-  "posted": "2026-12-15T18:38:21+00:00",
-  "region": "US",
-  "found": "2026-12-16T05:30:00.711103+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": false,
-  "key": "greenhouse:fusionworldwide#8235819003",
-  "company": "Fusion Worldwide",
-  "ats": "greenhouse",
-  "title": "Endpoint Security & Vulnerability Analyst",
-  "location": "Boston, MA",
-  "url": "https://job-boards.greenhouse.io/fusionworldwide/jobs/8235819003",
-  "posted": "2026-12-15T16:25:07+00:00",
-  "region": "US",
-  "found": "2026-12-16T05:30:00.711103+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
  }
 ]
