@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#54c05737-dad4-42b3-a5f2-2fc929e0791c",
+  "company": "TriNet",
+  "ats": "newgrad_list",
+  "title": "Associate Front-End Developer",
+  "location": "Remote in USA; Atlanta, GA",
+  "url": "https://fa-etgw-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/3004547",
+  "posted": "2026-12-18T23:56:38+00:00",
+  "region": "US",
+  "found": "2026-12-19T00:15:00.653334+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
+  "key": "lists:newgrad#52c41999-ffe4-42cd-853e-189bd63c7e09",
+  "company": "Amazon",
+  "ats": "newgrad_list",
+  "title": "Software Development Engineer New Grad - Product Knowledge Store",
+  "location": "Seattle, WA",
+  "url": "https://amazon.jobs/en/jobs/10633785/software-dev-engineer-product-knowledge-store",
+  "posted": "2026-12-18T23:52:54+00:00",
+  "region": "US",
+  "found": "2026-12-19T00:15:00.653334+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "apple:apple#200700499",
   "company": "Apple",
   "ats": "apple",
