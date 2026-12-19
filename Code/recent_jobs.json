@@ -3601,35 +3601,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "greenhouse:layerhealth#5512248008",
-  "company": "Layer Health",
-  "ats": "greenhouse",
-  "title": "Data Platform Engineer",
-  "location": "Boston, Massachusetts, United States, New York, New York, United States",
-  "url": "https://job-boards.greenhouse.io/layerhealth/jobs/5512248008",
-  "posted": "2026-12-16T01:44:54+00:00",
-  "region": "US",
-  "found": "2026-12-16T01:45:00.563260+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:harmonic#fa042545-7707-46c1-a58d-0a1b6c96e767",
-  "company": "Harmonic",
-  "ats": "ashby",
-  "title": "Forward Deployed Engineer, Infrastructure",
-  "location": "Palo Alto (United States)",
-  "url": "https://jobs.ashbyhq.com/Harmonic/fa042545-7707-46c1-a58d-0a1b6c96e767",
-  "posted": "2026-12-16T01:42:08.955000+00:00",
-  "region": "US",
-  "found": "2026-12-16T01:45:00.563260+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
