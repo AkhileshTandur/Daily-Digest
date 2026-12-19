@@ -2746,35 +2746,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:nationalsoftwaremanagement1#744000167527529",
-  "company": "National Software Management",
-  "ats": "smartrecruiters",
-  "title": "Entry Level Business Analyst",
-  "location": "Dallas, TX (United States) Remote",
-  "url": "https://jobs.smartrecruiters.com/NationalSoftwareManagement1/744000167527529",
-  "posted": "2026-12-16T21:52:25.503000+00:00",
-  "region": "US",
-  "found": "2026-12-16T22:00:00.497759+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10631453",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Business Analyst II",
-  "location": "Seattle, Washington, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10631453/business-analyst-ii",
-  "posted": "2026-12-16T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-16T22:00:00.497759+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
