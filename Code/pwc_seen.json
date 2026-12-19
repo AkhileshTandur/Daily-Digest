@@ -367,6 +367,7 @@
   "US_Experienced_Careers/job/IL-Chicago/Engineer-II--Google-Cloud_773190WD": "2026-12-16",
   "US_Experienced_Careers/job/IL-Chicago/Engineer-II--Google-Cloud_774428WD": "2026-12-16",
   "US_Experienced_Careers/job/IL-Chicago/Engineering-Director--Google-Cloud_774420WD": "2026-12-16",
+  "US_Experienced_Careers/job/IL-Chicago/Engineering-Manager--Google-Cloud-AI-ML_765352WD": "2026-12-19",
   "US_Experienced_Careers/job/IL-Chicago/Enterprise---Cloud-Security---Cloud-Security-Senior-Associate_780324WD-1": "2026-12-16",
   "US_Experienced_Careers/job/IL-Chicago/Finance-Solutions---FP-A-Consultant---Senior-Manager_779727WD": "2026-12-16",
   "US_Experienced_Careers/job/IL-Chicago/Finance-Solutions---Treasury-and-Working-Capital-Consultant--Senior-Associate_779771WD": "2026-12-16",
@@ -374,7 +375,9 @@
   "US_Experienced_Careers/job/IL-Chicago/Forward-Deployed-Software-Engineer-Palantir-Foundry-Manager_763357WD-1": "2026-12-16",
   "US_Experienced_Careers/job/IL-Chicago/Forward-Deployed-Software-Engineer-Palantir-Foundry-Senior-Associate_763752WD": "2026-12-16",
   "US_Experienced_Careers/job/IL-Chicago/GenAI-Python-Systems-Engineer--Senior-Manager_774460WD-1": "2026-12-16",
+  "US_Experienced_Careers/job/IL-Chicago/Google-Cloud-Engineer---Senior-Associate_773193WD": "2026-12-19",
   "US_Experienced_Careers/job/IL-Chicago/Google-Cloud-Engineer---Senior-Associate_774431WD": "2026-12-16",
+  "US_Experienced_Careers/job/IL-Chicago/Google-Cloud-Engineer--Experienced-Associate_773194WD": "2026-12-19",
   "US_Experienced_Careers/job/IL-Chicago/Google-Cloud-Engineer--Experienced-Associate_774432WD": "2026-12-16",
   "US_Experienced_Careers/job/IL-Chicago/Guidewire-AI-Engineer-Consultant--Senior-Associate_769526WD": "2026-12-18",
   "US_Experienced_Careers/job/IL-Chicago/Guidewire-Configuration---Integration-Consultant--Senior-Associate_769529WD": "2026-12-18",
@@ -395,6 +398,7 @@
   "US_Experienced_Careers/job/IL-Chicago/Senior-Associate--Azure-AI-Engineer_773181WD": "2026-12-18",
   "US_Experienced_Careers/job/IL-Chicago/Senior-Engineer--Google-Cloud_771989WD": "2026-12-16",
   "US_Experienced_Careers/job/IL-Chicago/Senior-Engineer--Google-Cloud_774427WD": "2026-12-16",
+  "US_Experienced_Careers/job/IL-Chicago/Senior-Engineering-Manager--Google-Cloud-AI-ML_765356WD": "2026-12-19",
   "US_Experienced_Careers/job/IL-Chicago/Senior-Lead-Engineer--Google-Cloud_774894WD-1": "2026-12-16",
   "US_Experienced_Careers/job/IL-Chicago/Senior-Lead-Engineer_772706WD-1": "2026-12-16",
   "US_Experienced_Careers/job/IL-Chicago/Strategy-----Operations-Strategy-Consultant--Senior-Manager_763188WD-1": "2026-12-17",
@@ -529,6 +533,7 @@
   "US_Experienced_Careers/job/TX-Dallas/Data--Risk---Privacy---Data-Governance---Data-Engineer---Senior-Manager_777294WD": "2026-12-18",
   "US_Experienced_Careers/job/TX-Dallas/Data-Engineer-Associate_777930WD": "2026-12-17",
   "US_Experienced_Careers/job/TX-Dallas/DevOps-Senior-Associate---Tax_769836WD": "2026-12-16",
+  "US_Experienced_Careers/job/TX-Dallas/Gemini-Tech-Lead--Manager_765380WD": "2026-12-19",
   "US_Experienced_Careers/job/TX-Dallas/Gemini-Tech-Lead--Manager_774430WD": "2026-12-16",
   "US_Experienced_Careers/job/TX-Dallas/Google-AI---Data-Solutions-Architect--Senior-Manager_774429WD-1": "2026-12-16",
   "US_Experienced_Careers/job/TX-Dallas/Microsoft-Entra-ID-Identity-and-Access-Management---Manager_765450WD": "2026-12-18",
@@ -616,6 +621,11 @@
    "date": "2026-12-16",
    "title": "Palantir Foundry Engineer- Experienced Associate",
    "url": "https://pwc.wd3.myworkdayjobs.com/en-US/US_Experienced_Careers/job/IL-Chicago/Forward-Deployed-Software-Engineer-Palantir-Foundry-Experienced-Associate_763755WD"
+  },
+  "US_Experienced_Careers/job/IL-Chicago/Google-Cloud-Engineer--Experienced-Associate_773194WD": {
+   "date": "2026-12-19",
+   "title": "Google Cloud Engineer, Experienced Associate",
+   "url": "https://pwc.wd3.myworkdayjobs.com/en-US/US_Experienced_Careers/job/IL-Chicago/Google-Cloud-Engineer--Experienced-Associate_773194WD"
   },
   "US_Experienced_Careers/job/IL-Chicago/Google-Cloud-Engineer--Experienced-Associate_774432WD": {
    "date": "2026-12-16",
