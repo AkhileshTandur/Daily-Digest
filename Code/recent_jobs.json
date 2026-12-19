@@ -3271,50 +3271,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 1
- },
- {
-  "date_only": false,
-  "key": "ashby:applied#37fa509c-71ef-4e84-a1d1-6533fb2fc75b",
-  "company": "Applied Intuition",
-  "ats": "ashby",
-  "title": "Systems Engineer, Behavior Validation",
-  "location": "Sunnyvale (United States)",
-  "url": "https://jobs.ashbyhq.com/applied/37fa509c-71ef-4e84-a1d1-6533fb2fc75b",
-  "posted": "2026-12-16T18:42:11.311000+00:00",
-  "region": "US",
-  "found": "2026-12-16T18:45:00.454369+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:applied#8e5d038e-9b9a-4185-ac9e-afe5efab04cf",
-  "company": "Applied Intuition",
-  "ats": "ashby",
-  "title": "Systems Engineer, AI Safety Validation",
-  "location": "Sunnyvale (United States)",
-  "url": "https://jobs.ashbyhq.com/applied/8e5d038e-9b9a-4185-ac9e-afe5efab04cf",
-  "posted": "2026-12-16T18:42:08.598000+00:00",
-  "region": "US",
-  "found": "2026-12-16T18:45:00.454369+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "apple:apple#200664058",
-  "company": "Apple",
-  "ats": "apple",
-  "title": "Packaging Product Design Engineer",
-  "location": "United States of America",
-  "url": "https://jobs.apple.com/en-us/details/200664058/packaging-product-design-engineer",
-  "posted": "2026-12-16T18:41:07.373000+00:00",
-  "region": "US",
-  "found": "2026-12-16T18:45:00.454369+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
