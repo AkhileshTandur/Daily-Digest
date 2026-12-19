@@ -3541,20 +3541,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#185cc5fc-d8d0-48d4-a243-58dd6784f750",
-  "company": "Amazon",
-  "ats": "newgrad_list",
-  "title": "Applied Scientist",
-  "location": "Boston, MA; Seattle, WA; SF; East Palo Alto, CA; NYC; Portland, OR",
-  "url": "https://amazon.jobs/en/jobs/10630464/applied-scientist-amazon-cryptographic-libraries-amazon-cryptographic-libraries",
-  "posted": "2026-12-16T02:09:24+00:00",
-  "region": "US",
-  "found": "2026-12-16T02:45:01.195384+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
