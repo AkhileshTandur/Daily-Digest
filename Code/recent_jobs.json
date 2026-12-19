@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:sciforium#b5c36095-9588-437e-ab75-f46925517b0c",
+  "company": "Sciforium",
+  "ats": "ashby",
+  "title": "Software Engineer, Fullstack",
+  "location": "San Francisco, CA (United States)",
+  "url": "https://jobs.ashbyhq.com/Sciforium/b5c36095-9588-437e-ab75-f46925517b0c",
+  "posted": "2026-12-19T01:02:48.409000+00:00",
+  "region": "US",
+  "found": "2026-12-19T01:15:01.169309+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "apple:apple#200701906",
   "company": "Apple",
   "ats": "apple",
