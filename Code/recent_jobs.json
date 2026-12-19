@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "smartrecruiters:cityofnewyork#3743990017550521",
+  "company": "Cityofnewyork",
+  "ats": "smartrecruiters",
+  "title": "Data Analyst - Data Analytics and Reporting",
+  "location": "New York, NY (United States)",
+  "url": "https://jobs.smartrecruiters.com/CityOfNewYork/3743990017550521",
+  "posted": "2026-12-19T11:37:19.949000+00:00",
+  "region": "US",
+  "found": "2026-12-19T11:39:06.058951+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "smartrecruiters:cityofnewyork#3743990017550471",
+  "company": "Cityofnewyork",
+  "ats": "smartrecruiters",
+  "title": "Software Engineer",
+  "location": "New York City, NY (United States)",
+  "url": "https://jobs.smartrecruiters.com/CityOfNewYork/3743990017550471",
+  "posted": "2026-12-19T11:37:07.453000+00:00",
+  "region": "US",
+  "found": "2026-12-19T11:39:06.058951+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#40567fbf-36f0-4cc9-95bc-0a0c5bd62b5b",
   "company": "JP Morgan Chase",
   "ats": "newgrad_list",
