@@ -2686,35 +2686,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 2
- },
- {
-  "date_only": false,
-  "key": "greenhouse:roblox#8431246",
-  "company": "Roblox",
-  "ats": "greenhouse",
-  "title": "Software Engineer, Subscriptions",
-  "location": "San Mateo, CA, United States",
-  "url": "https://careers.roblox.com/jobs/8431246?gh_jid=8431246",
-  "posted": "2026-12-16T22:56:10+00:00",
-  "region": "US",
-  "found": "2026-12-16T23:00:00.727733+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10631516",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Software Development Engineer, Amazon Quick",
-  "location": "New York, New York, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10631516/software-development-engineer-amazon-quick",
-  "posted": "2026-12-16T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-16T23:00:00.727733+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
