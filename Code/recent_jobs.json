@@ -2491,35 +2491,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10631460",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Software Development Engineer, Alexa Personal Agents",
-  "location": "Irvine, California, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10631460/software-development-engineer-alexa-personal-agents",
-  "posted": "2026-12-17T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-17T00:30:00.719817+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "microsoft:microsoft#1970393557051412",
-  "company": "Microsoft",
-  "ats": "microsoft",
-  "title": "Site Reliability Engineer II",
-  "location": "Redmond, WA, US",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393557051412",
-  "posted": "2026-12-16T23:34:54+00:00",
-  "region": "US",
-  "found": "2026-12-17T00:30:00.719817+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
