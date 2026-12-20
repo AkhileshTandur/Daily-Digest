@@ -2054,50 +2054,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:triumph-arcade#1f42f234-ec11-451a-8b42-fc46a5bc3c0f",
-  "company": "Triumph",
-  "ats": "ashby",
-  "title": "Software Engineer (Operations Technology & Automation)",
-  "location": "San Francisco HQ (United States)",
-  "url": "https://jobs.ashbyhq.com/triumph-arcade/1f42f234-ec11-451a-8b42-fc46a5bc3c0f",
-  "posted": "2026-12-17T19:05:33.130000+00:00",
-  "region": "US",
-  "found": "2026-12-17T19:15:01.294500+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": false,
-  "key": "ashby:triumph-arcade#ab36ef22-3fbc-48bd-9cc5-bcd9a17a8a88",
-  "company": "Triumph",
-  "ats": "ashby",
-  "title": "Data Engineer",
-  "location": "San Francisco HQ (United States)",
-  "url": "https://jobs.ashbyhq.com/triumph-arcade/ab36ef22-3fbc-48bd-9cc5-bcd9a17a8a88",
-  "posted": "2026-12-17T19:05:22.435000+00:00",
-  "region": "US",
-  "found": "2026-12-17T19:15:01.294500+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
- },
- {
-  "date_only": false,
-  "key": "ashby:applied#d6560e7d-473a-4f4f-b53d-a92aa7c6c6dc",
-  "company": "Applied Intuition",
-  "ats": "ashby",
-  "title": "Software Integration Engineer",
-  "location": "Ann Arbor (United States)",
-  "url": "https://jobs.ashbyhq.com/applied/d6560e7d-473a-4f4f-b53d-a92aa7c6c6dc",
-  "posted": "2026-12-17T19:04:07.646000+00:00",
-  "region": "US",
-  "found": "2026-12-17T19:15:01.294500+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
