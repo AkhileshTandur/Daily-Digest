@@ -1574,35 +1574,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "greenhouse:generalmatter#5512047008",
-  "company": "General Matter",
-  "ats": "greenhouse",
-  "title": "Safety Basis Program Integration Engineer",
-  "location": "Los Angeles, CA",
-  "url": "https://job-boards.greenhouse.io/generalmatter/jobs/5512047008",
-  "posted": "2026-12-17T22:56:39+00:00",
-  "region": "US",
-  "found": "2026-12-17T23:00:00.481801+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "microsoft:microsoft#1970393556962281",
-  "company": "Microsoft",
-  "ats": "microsoft",
-  "title": "Software Engineering II - AI Compiler Engineer",
-  "location": "US",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393556962281",
-  "posted": "2026-12-17T22:33:14+00:00",
-  "region": "US",
-  "found": "2026-12-17T22:45:01.474106+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
