@@ -2401,35 +2401,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#cd9d19c7-f330-48bf-9f7d-7595a948d952",
-  "company": "NationsBenefits",
-  "ats": "newgrad_list",
-  "title": "Data Engineer 1",
-  "location": "Plantation, FL",
-  "url": "https://nationsbenefits.breezy.hr/p/d667fdca1c59/apply",
-  "posted": "2026-12-17T10:26:31+00:00",
-  "region": "US",
-  "found": "2026-12-17T10:45:01.023995+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#1922449e-efc0-42cd-83fd-e1adfaae6a14",
-  "company": "Gournay Consulting",
-  "ats": "newgrad_list",
-  "title": "Systems Engineer 1",
-  "location": "New Hope, PA",
-  "url": "https://ats.rippling.com/gournay-consulting/jobs/1e56ca8d-f574-445f-96c6-a318c30c1cfc",
-  "posted": "2026-12-17T10:09:04+00:00",
-  "region": "US",
-  "found": "2026-12-17T10:45:01.023995+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
