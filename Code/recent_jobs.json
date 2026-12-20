@@ -2265,35 +2265,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": false,
-  "key": "ashby:aurora-operations-inc#434dbfb2-9933-4cbd-a9dc-ef8350dc2544",
-  "company": "Aurora Innovation",
-  "ats": "ashby",
-  "title": "Data Scientist",
-  "location": "Pittsburgh, PA; Dallas, TX (United States)",
-  "url": "https://jobs.ashbyhq.com/aurora-operations-inc/434dbfb2-9933-4cbd-a9dc-ef8350dc2544",
-  "posted": "2026-12-17T16:27:46.921000+00:00",
-  "region": "US",
-  "found": "2026-12-17T16:30:01.334389+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": false,
-  "key": "greenhouse:coretelligent#5513725008",
-  "company": "Coretelligent",
-  "ats": "greenhouse",
-  "title": "Remote Support Engineer II",
-  "location": "Remote",
-  "url": "https://job-boards.greenhouse.io/coretelligent/jobs/5513725008",
-  "posted": "2026-12-17T16:26:55+00:00",
-  "region": "US",
-  "found": "2026-12-17T16:30:01.334389+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
