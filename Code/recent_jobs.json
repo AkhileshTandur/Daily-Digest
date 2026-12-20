@@ -2371,35 +2371,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#db4b8fb7-217a-4f0e-99f9-bbad029d2ecf",
-  "company": "Cyngyn",
-  "ats": "newgrad_list",
-  "title": "Software Engineer - Multiple Teams",
-  "location": "Mountain View, CA",
-  "url": "https://ats.rippling.com/cyngn/jobs/97edf572-a9ef-4ea6-a643-ee7b30226b6a",
-  "posted": "2026-12-17T11:22:56+00:00",
-  "region": "US",
-  "found": "2026-12-17T11:45:00.983827+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#1d8c3960-ae53-4105-9cfe-1bf954ce854e",
-  "company": "Mistral AI",
-  "ats": "newgrad_list",
-  "title": "AI Scientist - Recursive Self-Improvement",
-  "location": "Palo Alto, CA; London, UK; Île-de-France, France; SF; Warsaw, Poland; Zürich, Switzerland",
-  "url": "https://jobs.ashbyhq.com/mistral.ai/992cfe47-486d-419d-8e73-baf78b34e48d/application?embed=true",
-  "posted": "2026-12-17T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-17T11:45:00.983827+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
