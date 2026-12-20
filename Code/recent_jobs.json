@@ -1874,35 +1874,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "greenhouse:alarmcom#8965468002",
-  "company": "Alarm.com",
-  "ats": "greenhouse",
-  "title": "Software Engineer II",
-  "location": "Needham, Massachusetts",
-  "url": "https://job-boards.greenhouse.io/alarmcom/jobs/8965468002",
-  "posted": "2026-12-17T20:47:33+00:00",
-  "region": "US",
-  "found": "2026-12-17T20:45:00.413979+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#70f915b6-6bbc-41e0-b080-0c87d71f27b3",
-  "company": "Nike",
-  "ats": "newgrad_list",
-  "title": "Software Engineer 1",
-  "location": "Beaverton, OR",
-  "url": "https://nike.wd1.myworkdayjobs.com/nke/job/Beaverton-Oregon/Software-Engineer-I_R-99041",
-  "posted": "2026-12-17T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-17T20:45:00.413979+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
