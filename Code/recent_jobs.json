@@ -2219,51 +2219,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": false,
-  "key": "greenhouse:arrivelogistics#4537762009",
-  "company": "Arrive Logistics",
-  "ats": "greenhouse",
-  "title": "Platform Engineer",
-  "location": "Austin; Chicago",
-  "url": "https://job-boards.greenhouse.io/arrivelogistics/jobs/4537762009",
-  "posted": "2026-12-17T17:25:37+00:00",
-  "region": "US",
-  "found": "2026-12-17T17:30:01.263816+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#02ed9d3d-2d6b-4ef7-8b7d-e8320b605ed1",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "Product Engineer, Consumer",
-  "location": "Palo Alto (United States)",
-  "url": "https://jobs.ashbyhq.com/Clera/02ed9d3d-2d6b-4ef7-8b7d-e8320b605ed1",
-  "posted": "2026-12-17T17:16:36.372000+00:00",
-  "region": "US",
-  "found": "2026-12-17T17:30:01.263816+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#cf0ca6c9-1423-48c3-b2ff-524e25dbede1",
-  "company": "Symbotic",
-  "ats": "newgrad_list",
-  "title": "New Grad: Software Engineer, Integrated Testing",
-  "location": "Wilmington, MA",
-  "url": "https://go.vansh.nyc/23D",
-  "posted": "2026-12-17T17:05:41+00:00",
-  "region": "US",
-  "found": "2026-12-17T17:30:01.263816+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null,
-  "desc_unread": true
  }
 ]
