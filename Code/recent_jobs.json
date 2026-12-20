@@ -2235,35 +2235,5 @@
   "sponsor_quote": "",
   "years": null,
   "desc_unread": true
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:umdaschgroup#744000167725069",
-  "company": "Umdaschgroup",
-  "ats": "smartrecruiters",
-  "title": "Junior Regional IT Support Analyst",
-  "location": "Kenilworth, NJ (United States)",
-  "url": "https://jobs.smartrecruiters.com/UmdaschGroup/744000167725069",
-  "posted": "2026-12-17T16:57:27.630000+00:00",
-  "region": "US",
-  "found": "2026-12-17T17:00:01.125072+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": false,
-  "key": "greenhouse:clear#8486476",
-  "company": "CLEAR",
-  "ats": "greenhouse",
-  "title": "Data Engineer I",
-  "location": "New York, NY, United States",
-  "url": "https://job-boards.greenhouse.io/clear/jobs/8486476",
-  "posted": "2026-12-17T16:48:48+00:00",
-  "region": "US",
-  "found": "2026-12-17T17:00:01.125072+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
  }
 ]
