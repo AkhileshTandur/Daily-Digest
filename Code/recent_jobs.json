@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:clera#c6b7f7d5-9d4c-46d6-a902-6f002bbbd7d3",
+  "company": "Clera",
+  "ats": "ashby",
+  "title": "Full-Stack Software Engineer, Design",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/Clera/c6b7f7d5-9d4c-46d6-a902-6f002bbbd7d3",
+  "posted": "2026-12-20T17:05:43.909000+00:00",
+  "region": "US",
+  "found": "2026-12-20T17:15:01.155344+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "Visa sponsorship is available.",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#78f3a2ae-f3f0-46b2-b702-483c27e0ef27",
   "company": "Gartner",
   "ats": "newgrad_list",
