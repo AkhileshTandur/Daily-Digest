@@ -1784,50 +1784,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "greenhouse:nice#5082190101",
-  "company": "NICE",
-  "ats": "greenhouse",
-  "title": "AI Interactions Engineer, CX",
-  "location": "USA - Remote",
-  "url": "https://boards.eu.greenhouse.io/nice/jobs/5082190101?gh_jid=5082190101",
-  "posted": "2026-12-17T21:34:08+00:00",
-  "region": "US",
-  "found": "2026-12-17T21:30:00.698096+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "microsoft:microsoft#1970393557132042",
-  "company": "Microsoft",
-  "ats": "microsoft",
-  "title": "Data Engineer II - Data Platform",
-  "location": "Redmond, WA, US",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393557132042",
-  "posted": "2026-12-17T21:16:36+00:00",
-  "region": "US",
-  "found": "2026-12-17T21:30:00.698096+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10632587",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Clearable Network Infrastructure Engineer I, Amazon Dedicated Cloud (NIDD)",
-  "location": "Broomfield, Colorado, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10632587/clearable-network-infrastructure-engineer-i-amazon-dedicated-cloud-nidd",
-  "posted": "2026-12-17T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-17T21:30:00.698096+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
