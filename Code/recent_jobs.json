@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "smartrecruiters:wabtec#3743990017567136",
+  "company": "Wabtec",
+  "ats": "smartrecruiters",
+  "title": "Reliability Engineer",
+  "location": "Greenville, SC (United States)",
+  "url": "https://jobs.smartrecruiters.com/Wabtec/3743990017567136",
+  "posted": "2026-12-21T19:03:20.511000+00:00",
+  "region": "US",
+  "found": "2026-12-21T19:15:01.127441+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:harborglobal#5333525007",
   "company": "Harbor",
   "ats": "greenhouse",
@@ -1363,35 +1378,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "greenhouse:appian#8499570",
-  "company": "Appian",
-  "ats": "greenhouse",
-  "title": "Business Technology Analyst II",
-  "location": "McLean, Virginia",
-  "url": "https://job-boards.greenhouse.io/appian/jobs/8499570",
-  "posted": "2026-12-18T19:08:10+00:00",
-  "region": "US",
-  "found": "2026-12-18T19:08:51.175356+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "greenhouse:bertramcapitalmanagement#8993248002",
-  "company": "Bertram Capital Management",
-  "ats": "greenhouse",
-  "title": "Cybersecurity Analyst",
-  "location": "Broomfield, CO or Foster City, CA",
-  "url": "https://job-boards.greenhouse.io/bertramcapitalmanagement/jobs/8993248002",
-  "posted": "2026-12-18T19:01:18+00:00",
-  "region": "US",
-  "found": "2026-12-18T19:08:51.175356+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
  }
 ]
