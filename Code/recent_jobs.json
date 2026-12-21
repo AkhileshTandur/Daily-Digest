@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:denverbroncosteamllc#5517736008",
+  "company": "Denver Broncos and Stadium Management Company",
+  "ats": "greenhouse",
+  "title": "CRM & Business Intelligence Analyst",
+  "location": "Englewood, CO",
+  "url": "https://job-boards.greenhouse.io/denverbroncosteamllc/jobs/5517736008",
+  "posted": "2026-12-21T23:23:00+00:00",
+  "region": "US",
+  "found": "2026-12-21T23:30:00.607076+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "smartrecruiters:intuitive#744000168325569",
+  "company": "Intuitive Surgical",
+  "ats": "smartrecruiters",
+  "title": "IT Security Analyst",
+  "location": "Peachtree Corners, GA (United States)",
+  "url": "https://jobs.smartrecruiters.com/Intuitive/744000168325569",
+  "posted": "2026-12-21T23:17:39.953000+00:00",
+  "region": "US",
+  "found": "2026-12-21T23:30:00.607076+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "ashby:mandl#40223ad0-0675-465a-a786-f5eee8f89ec4",
   "company": "Mandl",
   "ats": "ashby",
@@ -1274,20 +1304,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 1
- },
- {
-  "date_only": false,
-  "key": "ashby:lambda#9f67b0c1-e5ff-4478-943a-f9d640bd0e1a",
-  "company": "Lambda",
-  "ats": "ashby",
-  "title": "Software Engineer – Identity & Access Management",
-  "location": "Bellevue Office; San Jose Office (First St); San Francisco Office (Fremont St) (United States)",
-  "url": "https://jobs.ashbyhq.com/Lambda/9f67b0c1-e5ff-4478-943a-f9d640bd0e1a",
-  "posted": "2026-12-18T23:04:11.780000+00:00",
-  "region": "US",
-  "found": "2026-12-18T23:15:00.821149+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
