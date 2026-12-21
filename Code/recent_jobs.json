@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10634457",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Front-End Engineer",
+  "location": "Seattle, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10634457/front-end-engineer",
+  "posted": "2026-12-21T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-21T20:45:00.790574+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "greenhouse:peloton#8499629",
   "company": "Peloton",
@@ -1288,65 +1303,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "greenhouse:andesite#5331449007",
-  "company": "Andesite",
-  "ats": "greenhouse",
-  "title": "Software Engineer - Full Stack",
-  "location": "Remote (USA)",
-  "url": "https://job-boards.greenhouse.io/andesite/jobs/5331449007",
-  "posted": "2026-12-18T20:42:32+00:00",
-  "region": "US",
-  "found": "2026-12-18T20:45:00.433772+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#225c22df-3a83-4e1c-b45a-267e63f7f51c",
-  "company": "Fortegra",
-  "ats": "newgrad_list",
-  "title": "Junior Data Analyst",
-  "location": "Jacksonville, FL",
-  "url": "https://recruiting.ultipro.com/for1024frtf/JobBoard/10967d5b-ac04-43a2-81f2-e75751559c2c/OpportunityDetail?opportunityId=601c6970-e03c-4729-a394-2b475070fa7b",
-  "posted": "2026-12-18T20:08:24+00:00",
-  "region": "US",
-  "found": "2026-12-18T20:45:00.433772+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#311a9a70-671d-44bf-9890-9e6d4b163d4c",
-  "company": "Mastercard",
-  "ats": "newgrad_list",
-  "title": "Software Engineer 1",
-  "location": "O'Fallon, MO",
-  "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/OFallon-Missouri/Software-Engineer-I_R-296725",
-  "posted": "2026-12-18T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-18T20:45:00.433772+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": false,
-  "key": "google:google#125813288268112582",
-  "company": "Google",
-  "ats": "google",
-  "title": "Security Engineer II, Core, Enterprise Access Security Engineering",
-  "location": "San Jose, CA, USA",
-  "url": "https://www.google.com/about/careers/applications/jobs/results/125813288268112582-security-engineer-ii-core-enterprise-access-security-engineering",
-  "posted": null,
-  "region": "US",
-  "found": "2026-12-18T20:45:00.433772+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
