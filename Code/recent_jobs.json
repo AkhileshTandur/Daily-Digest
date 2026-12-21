@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "greenhouse:trovebrands#4562938009",
+  "company": "Trove Brands",
+  "ats": "greenhouse",
+  "title": "Software Developer",
+  "location": "Lehi, UT",
+  "url": "https://job-boards.greenhouse.io/trovebrands/jobs/4562938009",
+  "posted": "2026-12-21T22:42:49+00:00",
+  "region": "US",
+  "found": "2026-12-21T22:45:00.869341+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": true,
   "key": "amazon:amazon#10634823",
   "company": "Amazon",
@@ -1229,20 +1244,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 2
- },
- {
-  "date_only": false,
-  "key": "greenhouse:upstart#8397860",
-  "company": "Upstart",
-  "ats": "greenhouse",
-  "title": "Infrastructure Security Engineer",
-  "location": "United States | Remote",
-  "url": "https://careers.upstart.com/jobs?gh_jid=8397860",
-  "posted": "2026-12-18T22:38:42+00:00",
-  "region": "US",
-  "found": "2026-12-18T22:45:00.557381+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
