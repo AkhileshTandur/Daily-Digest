@@ -61,7 +61,7 @@ jobs:
           test="${FIRST_TEST:-false}"
           while [ "$(date +%s)" -lt "$end" ]; do
             git pull -q --rebase || true
-            JOBWATCH_MODE=workday JOBWATCH_TEST="$test" python jobwatch.py || echo "check failed, will retry next round"
+            JOBWATCH_MODE=workday JOBWATCH_WD_PROFILE=github JOBWATCH_TEST="$test" python jobwatch.py || echo "check failed, will retry next round"
             test=false
             git add recent_jobs_workday.json
             if ! git diff --cached --quiet; then

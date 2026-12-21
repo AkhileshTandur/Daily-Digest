@@ -962,6 +962,8 @@ async def run():
     others = [c for c in companies if c["ats"] != "workday"]
     if MODE == "workday":
         cfg = {**cfg, **cfg.get("workday_mode", {})}  # slower lane, bigger batch, longer budget
+        if os.getenv("JOBWATCH_WD_PROFILE") == "github":
+            cfg = {**cfg, **cfg.get("workday_github", {})}  # GitHub servers get far fewer Workday requests
         others = []
     elif cfg.get("workday_separate_process"):
         wd = []  # the Workday process checks those
@@ -977,6 +979,12 @@ async def run():
         wd = [c for c in wd if c["id"] not in prio_ids]
         cursor = state.get("workday_cursor", 0) % max(len(wd), 1)
         retry_wd = [c for c in retry_wd if c["id"] not in prio_ids]
+        n_prio = cfg.get("prio_per_run")
+        if n_prio and n_prio < len(prio):
+            # too few requests allowed to check every top company each round: rotate through them
+            pc = state.get("prio_cursor", 0) % len(prio)
+            prio = (prio + prio)[pc:pc + n_prio]
+            state["prio_cursor"] = pc + n_prio
         per_run = max(per_run - len(prio), 0)
     fresh = (wd + wd)[cursor:cursor + min(per_run - len(retry_wd), len(wd))]
     next_cursor = (cursor + len(fresh)) % max(len(wd), 1)
@@ -1142,6 +1150,7 @@ async def run():
     retry_boards = [i for i in missed_now if not i.startswith("workday:")]
     SEEN_FILE.write_text(encoding="utf-8", data=json.dumps({"jobs": seen, "companies": sorted(known), "dead": dead,
                                      "workday_cursor": next_cursor, "workday_retry": workday_retry,
+                                     "prio_cursor": state.get("prio_cursor", 0),
                                      "retry_boards": retry_boards},
                                     separators=(",", ":")))
 

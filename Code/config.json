@@ -176,5 +176,10 @@
     "workday:cmegroup/wd1/cme_careers",
     "workday:gevernova/wd5/vernova_externalsite",
     "workday:gehc/wd5/GEHC_ExternalSite"
-  ]
+  ],
+  "workday_github": {
+    "prio_per_run": 12,
+    "workday_per_run": 14,
+    "workday_gap_sec": 15.0
+  }
 }
