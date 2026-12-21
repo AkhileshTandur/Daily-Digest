@@ -80,7 +80,7 @@ jobs:
           path: Code/seen_workday.json
           key: workday-state-${{ github.run_id }}
       - name: Start the next run
-        if: always() && inputs.once != true
+        if: (success() || failure()) && inputs.once != true
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run workday-watch.yml --ref main -R "$GITHUB_REPOSITORY"
