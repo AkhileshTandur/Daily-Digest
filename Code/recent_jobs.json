@@ -1498,21 +1498,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#cc90a462-dd44-4ccc-81f7-f20196727225",
-  "company": "Goaly",
-  "ats": "newgrad_list",
-  "title": "New Grad: AI Infra Engineer",
-  "location": "Palo Alto, CA",
-  "url": "https://go.vansh.nyc/246",
-  "posted": "2026-12-17T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-18T00:30:01.354058+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null,
-  "desc_unread": true
  }
 ]
