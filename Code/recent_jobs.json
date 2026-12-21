@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "apple:apple#200702264",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Power System Design and Integration Engineer",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200702264/power-system-design-and-integration-engineer",
+  "posted": "2026-12-21T22:52:19.606000+00:00",
+  "region": "US",
+  "found": "2026-12-21T23:00:01.234601+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:trovebrands#4562938009",
   "company": "Trove Brands",
   "ats": "greenhouse",
