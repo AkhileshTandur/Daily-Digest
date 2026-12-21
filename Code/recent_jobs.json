@@ -1453,20 +1453,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10632736",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Software Development Engineer, Amazon Cloud Management Foundations",
-  "location": "Seattle, Washington, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10632736/software-development-engineer-amazon-cloud-management-foundations",
-  "posted": "2026-12-18T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-18T01:15:00.621576+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
