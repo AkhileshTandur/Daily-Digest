@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:lovable#38ca4208-27ff-487e-b98e-6c8f7ed71cf6",
+  "company": "Lovable",
+  "ats": "ashby",
+  "title": "Technical Support Engineer (APAC)",
+  "location": "Remote",
+  "url": "https://jobs.ashbyhq.com/lovable/38ca4208-27ff-487e-b98e-6c8f7ed71cf6",
+  "posted": "2026-12-21T14:36:33.134000+00:00",
+  "region": "US",
+  "found": "2026-12-21T14:45:00.903888+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lever:ion#619d22de-14cc-486e-89eb-929f783621a6",
   "company": "ION Group",
   "ats": "lever",
@@ -1390,36 +1405,6 @@
   "posted": "2026-12-18T15:09:17.037000+00:00",
   "region": "US",
   "found": "2026-12-18T15:15:00.542064+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "greenhouse:greenthumbindustries#8417700",
-  "company": "Green Thumb",
-  "ats": "greenhouse",
-  "title": "Product Development Scientist - Extraction",
-  "location": "Rock Island, Illinois, United States",
-  "url": "https://job-boards.greenhouse.io/greenthumbindustries/jobs/8417700",
-  "posted": "2026-12-18T14:42:30+00:00",
-  "region": "US",
-  "found": "2026-12-18T14:45:00.568642+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "greenhouse:deepintent#6296274004",
-  "company": "DeepIntent",
-  "ats": "greenhouse",
-  "title": "Client Support Analyst",
-  "location": "New York, New York",
-  "url": "https://job-boards.greenhouse.io/deepintent/jobs/6296274004",
-  "posted": "2026-12-18T14:38:38+00:00",
-  "region": "US",
-  "found": "2026-12-18T14:45:00.568642+00:00",
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 2
