@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lever:loftorbital#48f12e1f-52a2-4036-a635-71c776b8891c",
+  "company": "Loft Orbital",
+  "ats": "lever",
+  "title": "Backend Engineer - Execution & Insights",
+  "location": "San Francisco, CA",
+  "url": "https://jobs.lever.co/loftorbital/48f12e1f-52a2-4036-a635-71c776b8891c",
+  "posted": "2026-12-21T18:10:29.867000+00:00",
+  "region": "US",
+  "found": "2026-12-21T18:15:01.005134+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "smartrecruiters:thenielsencompany#3743990017564126",
   "company": "Nielsen",
   "ats": "smartrecruiters",
@@ -1420,36 +1435,6 @@
   "posted": "2026-12-18T18:05:18.369000+00:00",
   "region": "US",
   "found": "2026-12-18T18:15:01.113291+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#7145fbf9-6ba1-4643-a7a0-42bda22baee9",
-  "company": "Canonical",
-  "ats": "newgrad_list",
-  "title": "New Grad 2027: Graduate Software Engineer - Open Source and Linux",
-  "location": "Remote",
-  "url": "https://go.vansh.nyc/24X",
-  "posted": "2026-12-18T17:47:42+00:00",
-  "region": "US",
-  "found": "2026-12-18T18:00:01.301327+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:boschgroup#744000167942458",
-  "company": "Robert Bosch Venture Capital",
-  "ats": "smartrecruiters",
-  "title": "Systems Engineer (Multiple Positions) (REF303729R)",
-  "location": "Plymouth, MI (United States)",
-  "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167942458",
-  "posted": "2026-12-18T17:47:24.124000+00:00",
-  "region": "US",
-  "found": "2026-12-18T18:00:01.301327+00:00",
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
