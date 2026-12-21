@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "greenhouse:tubescience52#5333708007",
+  "company": " TubeScience",
+  "ats": "greenhouse",
+  "title": "Digital Ad Quality Analyst (AI-Assisted QC) | Philippines based, Remote",
+  "location": "International Remote",
+  "url": "https://job-boards.greenhouse.io/tubescience52/jobs/5333708007",
+  "posted": "2026-12-21T21:02:46+00:00",
+  "region": "US",
+  "found": "2026-12-21T21:00:01.062467+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
   "date_only": true,
   "key": "amazon:amazon#10634457",
   "company": "Amazon",
@@ -1258,50 +1273,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 2
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#fd053a0d-297b-49de-80c4-08518adc8524",
-  "company": "Jack Henry",
-  "ats": "newgrad_list",
-  "title": "Software Engineer",
-  "location": "Allen, TX; Louisville, KY; Birmingham, AL; Cedar Falls, IA; Charlotte, NC; Monett, MO; Springfield, MO; Overland Park, KS",
-  "url": "https://go.vansh.nyc/25a",
-  "posted": "2026-12-18T19:51:05+00:00",
-  "region": "US",
-  "found": "2026-12-18T21:00:00.352015+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "This position is ineligible for immigration sponsorship and support.",
-  "years": 2
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10633694",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Jr. Software Development Engineer - San Diego, CA, Jr. Developer Program",
-  "location": "San Diego, California, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10633694/jr-software-development-engineer-san-diego-ca-jr-developer-program",
-  "posted": "2026-12-18T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-18T21:00:00.352015+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10633686",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Jr. Software Development Engineer - Detroit, MI, Jr. Developer Program",
-  "location": "Detroit, Michigan, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10633686/jr-software-development-engineer-detroit-mi-jr-developer-program",
-  "posted": "2026-12-18T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-18T21:00:00.352015+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
