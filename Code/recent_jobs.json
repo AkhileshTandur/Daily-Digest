@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:tastylive#6303684004",
+  "company": "tastylive",
+  "ats": "greenhouse",
+  "title": "Junior Software Engineer",
+  "location": "Chicago, IL",
+  "url": "https://job-boards.greenhouse.io/tastylive/jobs/6303684004",
+  "posted": "2026-12-21T19:34:36+00:00",
+  "region": "US",
+  "found": "2026-12-21T19:30:01.106498+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
+  "key": "greenhouse:robinhood#8464636",
+  "company": "Robinhood",
+  "ats": "greenhouse",
+  "title": "Analytics Engineer, Finance & Strategy",
+  "location": "Menlo Park, CA",
+  "url": "https://boards.greenhouse.io/robinhood/jobs/8464636?t=gh_src=&gh_jid=8464636",
+  "posted": "2026-12-21T19:19:06+00:00",
+  "region": "US",
+  "found": "2026-12-21T19:30:01.106498+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "smartrecruiters:wabtec#3743990017567136",
   "company": "Wabtec",
   "ats": "smartrecruiters",
