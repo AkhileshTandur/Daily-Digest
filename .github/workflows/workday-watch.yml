@@ -11,6 +11,10 @@ on:
         description: "Send a Telegram test message"
         type: boolean
         default: false
+      once:
+        description: "Run one round only (for checking)"
+        type: boolean
+        default: false
   schedule:
     - cron: "41 * * * *"
 
@@ -49,6 +53,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           FIRST_TEST: ${{ inputs.test }}
+          ONCE: ${{ inputs.once }}
         run: |
           git config user.name "jobwatch-bot"
           git config user.email "jobwatch-bot@users.noreply.github.com"
@@ -63,6 +68,7 @@ jobs:
               git commit -qm "new Workday alerts sent"
               git pull -q --rebase && git push -q || echo "push failed, will retry next round"
             fi
+            [ "$ONCE" = "true" ] && break
             now=$(date +%s); next=$(( (now / 900 + 1) * 900 ))
             [ "$next" -ge "$end" ] && break
             sleep $(( next - now ))
@@ -74,7 +80,7 @@ jobs:
           path: Code/seen_workday.json
           key: workday-state-${{ github.run_id }}
       - name: Start the next run
-        if: always()
+        if: always() && inputs.once != true
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run workday-watch.yml --ref main -R "$GITHUB_REPOSITORY"
