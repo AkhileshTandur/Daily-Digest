@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#ae91dd6d-f98c-4147-b689-ea0527c3330d",
+  "company": "Texas A&M University - College Station",
+  "ats": "newgrad_list",
+  "title": "Software Applications Developer 1",
+  "location": "College Station, TX",
+  "url": "https://tamus.wd1.myworkdayjobs.com/TAMU_External/job/College-Station-TX/Software-Applications-Developer-I_R-099752-2",
+  "posted": "2026-12-21T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-21T15:45:01.228724+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "smartrecruiters:msxinternational#3743990017559276",
   "company": "MSX International",
   "ats": "smartrecruiters",
@@ -1423,20 +1438,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#56a3af2c-ffd0-4267-844e-96bf59813191",
-  "company": "Harwood International",
-  "ats": "newgrad_list",
-  "title": "AI & Business Solutions Analyst",
-  "location": "Dallas, TX",
-  "url": "https://recruiting2.ultipro.com/HAR1031HARW/JobBoard/c9aeaa76-492e-433b-9455-1daa0f53557f/OpportunityDetail?opportunityId=b6bfe62d-463f-480d-b5e4-4709c0ed435e",
-  "posted": "2026-12-18T15:15:09+00:00",
-  "region": "US",
-  "found": "2026-12-18T15:45:00.704149+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
  }
 ]
