@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "ashby:factory#6af9d125-d9cd-4539-b75e-1090813d2e99",
+  "company": "Factory",
+  "ats": "ashby",
+  "title": "IT Engineer",
+  "location": "San Francisco, CA (United States)",
+  "url": "https://jobs.ashbyhq.com/factory/6af9d125-d9cd-4539-b75e-1090813d2e99",
+  "posted": "2026-12-21T23:40:29.795000+00:00",
+  "region": "US",
+  "found": "2026-12-21T23:45:00.823575+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "lists:newgrad#c8fc41ea-7be1-470b-af9e-c1ad534d8b3b",
+  "company": "Alloy Partners",
+  "ats": "newgrad_list",
+  "title": "Software Engineer - Digital Health & AI",
+  "location": "Atlanta, GA",
+  "url": "https://apply.workable.com/alloy-partners/j/427D8B6A74/apply",
+  "posted": "2026-12-21T23:20:33+00:00",
+  "region": "US",
+  "found": "2026-12-21T23:45:00.823575+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:denverbroncosteamllc#5517736008",
   "company": "Denver Broncos and Stadium Management Company",
   "ats": "greenhouse",
@@ -1274,35 +1304,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:dnanexus#744000167976469",
-  "company": "Dnanexus",
-  "ats": "smartrecruiters",
-  "title": "Identity & DevOps Engineer",
-  "location": "Mountain View, CA (United States) Remote",
-  "url": "https://jobs.smartrecruiters.com/DNAnexus/744000167976469",
-  "posted": "2026-12-18T23:40:09.436000+00:00",
-  "region": "US",
-  "found": "2026-12-18T23:45:00.639414+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:benchling#d82e6d15-38c5-401c-b5fb-62eee2567005",
-  "company": "Benchling",
-  "ats": "ashby",
-  "title": "Software Engineer, Data Platform",
-  "location": "San Francisco, CA (United States)",
-  "url": "https://jobs.ashbyhq.com/benchling/d82e6d15-38c5-401c-b5fb-62eee2567005",
-  "posted": "2026-12-18T23:21:54.320000+00:00",
-  "region": "US",
-  "found": "2026-12-18T23:30:00.813927+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
