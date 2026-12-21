@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "smartrecruiters:thenielsencompany#3743990017564126",
+  "company": "Nielsen",
+  "ats": "smartrecruiters",
+  "title": "Cyber Operations Analyst II",
+  "location": "Remote, FL (United States) Remote",
+  "url": "https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017564126",
+  "posted": "2026-12-21T17:30:34.661000+00:00",
+  "region": "US",
+  "found": "2026-12-21T17:45:01.076661+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:boxinc#8505653",
   "company": "Box",
   "ats": "greenhouse",
@@ -1438,65 +1453,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10633456",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "ML Kernel Performance Engineer, AWS Neuron, Annapurna Labs",
-  "location": "Cupertino, California, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10633456/ml-kernel-performance-engineer-aws-neuron-annapurna-labs",
-  "posted": "2026-12-18T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-18T17:45:00.647492+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "greenhouse:esri#5316256007",
-  "company": "Esri",
-  "ats": "greenhouse",
-  "title": "DevSecOps Engineer I",
-  "location": "Redlands, CA",
-  "url": "https://www.esri.com/careers/5316256007?gh_jid=5316256007",
-  "posted": "2026-12-18T17:30:31+00:00",
-  "region": "US",
-  "found": "2026-12-18T17:30:00.966075+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": false,
-  "key": "ashby:aurora-operations-inc#c21e036b-8e48-4882-8951-92c19122d39f",
-  "company": "Aurora Innovation",
-  "ats": "ashby",
-  "title": "Systems Test Engineer I",
-  "location": "Pittsburgh, PA (United States)",
-  "url": "https://jobs.ashbyhq.com/aurora-operations-inc/c21e036b-8e48-4882-8951-92c19122d39f",
-  "posted": "2026-12-18T17:28:45.393000+00:00",
-  "region": "US",
-  "found": "2026-12-18T17:30:00.966075+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": false,
-  "key": "greenhouse:esri#5330537007",
-  "company": "Esri",
-  "ats": "greenhouse",
-  "title": "Spatial Data Engineer I",
-  "location": "Redlands, CA",
-  "url": "https://www.esri.com/careers/5330537007?gh_jid=5330537007",
-  "posted": "2026-12-18T17:26:19+00:00",
-  "region": "US",
-  "found": "2026-12-18T17:30:00.966075+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
