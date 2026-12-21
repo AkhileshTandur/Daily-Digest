@@ -96,7 +96,11 @@ def search(site, query):
     return out
 
 
-from jobwatch import region_of  # same US-only check as the main watcher
+from jobwatch import region_of, sponsorship, years_required, grad_year_ok, Filters  # same checks as the main watcher
+
+_CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+FILTERS = Filters(_CFG)
+MAX_YEARS = _CFG.get("max_years_experience", 3)
 
 
 def is_us(location):
@@ -107,7 +111,8 @@ def is_us(location):
 def wanted(job):
     t = job["title"]
     return bool(TECH.search(t) and LEVEL.search(t) and not EXCLUDE.search(t)
-                and is_us(job["location"]))
+                and not re.search(r"\btax\s+llm\b", t, re.I)
+                and FILTERS.title_ok(t) and is_us(job["location"]))
 
 
 def add_details(job):
@@ -115,6 +120,7 @@ def add_details(job):
     d = http("GET", f"{BASE}/wday/cxs/pwc/{job['site']}{job['path']}")
     info = (d or {}).get("jobPostingInfo", {})
     if not info:
+        job["skip"] = True  # description unreadable: don't send it unchecked
         return job
     locs = [info.get("location")] + (info.get("additionalLocations") or [])
     locs = [l for l in locs if l]
@@ -125,8 +131,12 @@ def add_details(job):
     if m:
         job["pay"] = m.group(1)
     job["no_h1b"] = "H-1B lottery" in text
-    if not is_us(job["location"]):
+    spons, quote = sponsorship(text)
+    yrs = years_required(text)
+    if (not is_us(job["location"]) or spons in ("no", "unreadable") or job["no_h1b"]
+            or (yrs is not None and yrs > MAX_YEARS) or grad_year_ok(text, job["title"]) is False):
         job["skip"] = True
+        print(f"  skipped: {job['title']} ({spons} {quote[:80]!r}, years={yrs})")
     time.sleep(0.7)
     return job
 
