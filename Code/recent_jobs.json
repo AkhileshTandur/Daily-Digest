@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "smartrecruiters:msxinternational#3743990017559276",
+  "company": "MSX International",
+  "ats": "smartrecruiters",
+  "title": "Ford Connected Services Data Analyst",
+  "location": "Dearborn, MI (United States)",
+  "url": "https://jobs.smartrecruiters.com/MSXInternational/3743990017559276",
+  "posted": "2026-12-21T15:29:48.731000+00:00",
+  "region": "US",
+  "found": "2026-12-21T15:30:00.392470+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "smartrecruiters:syncreonconsulting#744000168255459",
   "company": "Syncreonconsulting",
   "ats": "smartrecruiters",
@@ -1423,20 +1438,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:continentalgroupsectorcontitech#744000167904450",
-  "company": "Continentalgroupsectorcontitech",
-  "ats": "smartrecruiters",
-  "title": "Process and Product Engineer",
-  "location": "Mount Pleasant, Iowa (United States)",
-  "url": "https://jobs.smartrecruiters.com/ContinentalGroupSectorContiTech/744000167904450",
-  "posted": "2026-12-18T15:09:17.037000+00:00",
-  "region": "US",
-  "found": "2026-12-18T15:15:00.542064+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
