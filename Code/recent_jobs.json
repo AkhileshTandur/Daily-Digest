@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "ashby:mandl#40223ad0-0675-465a-a786-f5eee8f89ec4",
+  "company": "Mandl",
+  "ats": "ashby",
+  "title": "Forward Deployed Engineer",
+  "location": "San Francisco, CA (USA)",
+  "url": "https://jobs.ashbyhq.com/mandl/40223ad0-0675-465a-a786-f5eee8f89ec4",
+  "posted": "2026-12-21T23:07:27.428000+00:00",
+  "region": "US",
+  "found": "2026-12-21T23:15:00.677595+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "apple:apple#200702338",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "SoC Power Binning and Post-Si Optimization Engineer",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200702338/soc-power-binning-and-post-si-optimization-engineer",
+  "posted": "2026-12-21T23:03:21.704000+00:00",
+  "region": "US",
+  "found": "2026-12-21T23:15:00.677595+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "apple:apple#200702264",
   "company": "Apple",
   "ats": "apple",
