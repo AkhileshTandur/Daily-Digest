@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10634823",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Front End Engineer, Amazon Leo - Deployment & Release Engineering",
+  "location": "Redmond, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10634823/front-end-engineer-amazon-leo-deployment-release-engineering",
+  "posted": "2026-12-21T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-21T22:30:00.799852+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
   "date_only": false,
   "key": "lists:newgrad#2c131348-3824-43c7-9e0c-5739ff708b94",
   "company": "AssetMark",
