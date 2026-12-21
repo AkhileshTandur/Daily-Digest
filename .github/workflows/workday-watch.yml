@@ -1,0 +1,80 @@
+name: workday watch
+
+# Workday boards on their own server, separate from the main jobwatch run, so
+# Workday's slow pace (about 1 request every 12 seconds) never delays other boards.
+# Checks the top Workday companies (workday_priority in config.json) every 15 minutes.
+# Same 5.5-hour loop and self-restart as jobwatch.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send a Telegram test message"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "41 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: workday-state
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: Code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: Code/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Load which jobs were already seen
+        uses: actions/cache/restore@v4
+        with:
+          path: Code/seen_workday.json
+          key: workday-state-${{ github.run_id }}
+          restore-keys: workday-state-
+      - name: Check Workday boards every 15 minutes
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          FIRST_TEST: ${{ inputs.test }}
+        run: |
+          git config user.name "jobwatch-bot"
+          git config user.email "jobwatch-bot@users.noreply.github.com"
+          end=$(( $(date +%s) + 330*60 ))
+          test="${FIRST_TEST:-false}"
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git pull -q --rebase || true
+            JOBWATCH_MODE=workday JOBWATCH_TEST="$test" python jobwatch.py || echo "check failed, will retry next round"
+            test=false
+            git add recent_jobs_workday.json
+            if ! git diff --cached --quiet; then
+              git commit -qm "new Workday alerts sent"
+              git pull -q --rebase && git push -q || echo "push failed, will retry next round"
+            fi
+            now=$(date +%s); next=$(( (now / 900 + 1) * 900 ))
+            [ "$next" -ge "$end" ] && break
+            sleep $(( next - now ))
+          done
+      - name: Save which jobs were already seen
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: Code/seen_workday.json
+          key: workday-state-${{ github.run_id }}
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run workday-watch.yml --ref main -R "$GITHUB_REPOSITORY"
