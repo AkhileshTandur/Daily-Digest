@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:january#bcd14f2d-c954-48ef-9df8-411a4b794e9f",
+  "company": "January",
+  "ats": "ashby",
+  "title": "Software Engineer",
+  "location": "New York City (United States)",
+  "url": "https://jobs.ashbyhq.com/january/bcd14f2d-c954-48ef-9df8-411a4b794e9f",
+  "posted": "2026-12-22T00:18:00.134000+00:00",
+  "region": "US",
+  "found": "2026-12-22T00:30:01.208895+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#a9ceea68-0e42-4c94-ab6d-fd1d84c3355c",
   "company": "Churchill Downs",
   "ats": "newgrad_list",
@@ -1274,50 +1289,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "apple:apple#200692246",
-  "company": "Apple",
-  "ats": "apple",
-  "title": "Software Development Engineer - Cellular (Instrument Engineering)",
-  "location": "United States of America",
-  "url": "https://jobs.apple.com/en-us/details/200692246/software-development-engineer-cellular-instrument-engineering",
-  "posted": "2026-12-19T00:18:14.972000+00:00",
-  "region": "US",
-  "found": "2026-12-19T00:30:00.436737+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#54c05737-dad4-42b3-a5f2-2fc929e0791c",
-  "company": "TriNet",
-  "ats": "newgrad_list",
-  "title": "Associate Front-End Developer",
-  "location": "Remote in USA; Atlanta, GA",
-  "url": "https://fa-etgw-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/3004547",
-  "posted": "2026-12-18T23:56:38+00:00",
-  "region": "US",
-  "found": "2026-12-19T00:15:00.653334+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#52c41999-ffe4-42cd-853e-189bd63c7e09",
-  "company": "Amazon",
-  "ats": "newgrad_list",
-  "title": "Software Development Engineer New Grad - Product Knowledge Store",
-  "location": "Seattle, WA",
-  "url": "https://amazon.jobs/en/jobs/10633785/software-dev-engineer-product-knowledge-store",
-  "posted": "2026-12-18T23:52:54+00:00",
-  "region": "US",
-  "found": "2026-12-19T00:15:00.653334+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
