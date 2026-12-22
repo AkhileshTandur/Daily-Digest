@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:true-talent-solutions-partners#06184589-4615-4df3-8b9e-6d7efc8305fc",
+  "company": "True Talent Solutions Partners",
+  "ats": "ashby",
+  "title": "Software Engineer, Marketplace",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/06184589-4615-4df3-8b9e-6d7efc8305fc",
+  "posted": "2026-12-22T18:02:53.446000+00:00",
+  "region": "US",
+  "found": "2026-12-22T18:15:01.067834+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "Visa sponsorship is available.",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:true-talent-solutions-partners#ad422f1a-ff3a-488c-b2e7-550ae6053883",
   "company": "True Talent Solutions Partners",
   "ats": "ashby",
@@ -1379,35 +1394,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:true-talent-solutions-partners#9d1085f7-c3f8-4172-a81c-f8ffcf8eea2a",
-  "company": "True Talent Solutions Partners",
-  "ats": "ashby",
-  "title": "Software Engineer",
-  "location": "Seattle (United States)",
-  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/9d1085f7-c3f8-4172-a81c-f8ffcf8eea2a",
-  "posted": "2026-12-19T17:57:16.891000+00:00",
-  "region": "US",
-  "found": "2026-12-19T18:00:01.328420+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "Visa sponsorship is available.",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "ashby:true-talent-solutions-partners#c4bf7b11-dd7a-411d-9fc6-d4f80170736b",
-  "company": "True Talent Solutions Partners",
-  "ats": "ashby",
-  "title": "Machine Learning Engineer",
-  "location": "Seattle (United States)",
-  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/c4bf7b11-dd7a-411d-9fc6-d4f80170736b",
-  "posted": "2026-12-19T17:48:24.209000+00:00",
-  "region": "US",
-  "found": "2026-12-19T18:00:01.328420+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "Visa sponsorship is available.",
-  "years": 1
  }
 ]
