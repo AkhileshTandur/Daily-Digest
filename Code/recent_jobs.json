@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#a9ceea68-0e42-4c94-ab6d-fd1d84c3355c",
+  "company": "Churchill Downs",
+  "ats": "newgrad_list",
+  "title": "Junior Data Analyst",
+  "location": "Louisville, KY",
+  "url": "https://jobs.churchilldowns.com/job/Louisville-Junior-Data-Analyst-KY-40222/1455831600/?ats=successfactors",
+  "posted": "2026-12-21T23:30:35+00:00",
+  "region": "US",
+  "found": "2026-12-22T00:09:49.470457+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
+  "key": "lists:newgrad#f291dc92-b01d-489f-aac8-a1a389232900",
+  "company": "UMRF Ventures Website",
+  "ats": "newgrad_list",
+  "title": "Associate AI Solutions Developer",
+  "location": "Memphis, TN",
+  "url": "https://job-boards.greenhouse.io/umrfventures/jobs/4559317009",
+  "posted": "2026-12-21T21:46:32+00:00",
+  "region": "US",
+  "found": "2026-12-22T00:09:49.470457+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "ashby:factory#6af9d125-d9cd-4539-b75e-1090813d2e99",
   "company": "Factory",
   "ats": "ashby",
@@ -1289,20 +1319,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "apple:apple#200700499",
-  "company": "Apple",
-  "ats": "apple",
-  "title": "Systems Software Engineer",
-  "location": "United States of America",
-  "url": "https://jobs.apple.com/en-us/details/200700499/systems-software-engineer",
-  "posted": "2026-12-18T23:45:59.019000+00:00",
-  "region": "US",
-  "found": "2026-12-19T00:00:01.312656+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
  }
 ]
