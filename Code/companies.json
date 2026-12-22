@@ -34438,6 +34438,12 @@
  },
  {
   "ats": "greenhouse",
+  "slug": "mixpanel",
+  "id": "greenhouse:mixpanel",
+  "name": "Mixpanel"
+ },
+ {
+  "ats": "greenhouse",
   "slug": "mixtiles",
   "id": "greenhouse:mixtiles",
   "name": "Mixtiles"
@@ -42814,6 +42820,12 @@
  },
  {
   "ats": "greenhouse",
+  "slug": "tapestryenergy",
+  "id": "greenhouse:tapestryenergy",
+  "name": "Tapestry"
+ },
+ {
+  "ats": "greenhouse",
   "slug": "tarsusrx",
   "id": "greenhouse:tarsusrx",
   "name": "Tarsus Pharmaceuticals"
@@ -44533,6 +44545,12 @@
   "slug": "umistone",
   "id": "greenhouse:umistone",
   "name": "UMI Stone"
+ },
+ {
+  "ats": "greenhouse",
+  "slug": "umrfventures",
+  "id": "greenhouse:umrfventures",
+  "name": "UMRF Ventures Website"
  },
  {
   "ats": "greenhouse",
@@ -48199,6 +48217,12 @@
   "slug": "mindtickle",
   "id": "lever:mindtickle",
   "name": "Mindtickle"
+ },
+ {
+  "ats": "lever",
+  "slug": "mindy",
+  "id": "lever:mindy",
+  "name": "Mindy Support"
  },
  {
   "ats": "lever",
@@ -60144,16 +60168,16 @@
   "ats": "workday",
   "tenant": "galderma",
   "dc": "wd3",
-  "site": "broadbean_external",
-  "id": "workday:galderma/wd3/broadbean_external",
+  "site": "external",
+  "id": "workday:galderma/wd3/external",
   "name": "galderma"
  },
  {
   "ats": "workday",
   "tenant": "galderma",
   "dc": "wd3",
-  "site": "external",
-  "id": "workday:galderma/wd3/external",
+  "site": "broadbean_external",
+  "id": "workday:galderma/wd3/broadbean_external",
   "name": "galderma"
  },
  {
@@ -66150,6 +66174,14 @@
  },
  {
   "ats": "workday",
+  "tenant": "selfhelp",
+  "dc": "wd108",
+  "site": "SELF_HELP_CAREERS",
+  "id": "workday:selfhelp/wd108/SELF_HELP_CAREERS",
+  "name": "Self-Help Credit Union"
+ },
+ {
+  "ats": "workday",
   "tenant": "selinc",
   "dc": "wd1",
   "site": "sel",
@@ -68568,16 +68600,16 @@
   "ats": "workday",
   "tenant": "visa",
   "dc": "wd5",
-  "site": "visa",
-  "id": "workday:visa/wd5/visa",
+  "site": "visa_early_careers",
+  "id": "workday:visa/wd5/visa_early_careers",
   "name": "visa"
  },
  {
   "ats": "workday",
   "tenant": "visa",
   "dc": "wd5",
-  "site": "visa_early_careers",
-  "id": "workday:visa/wd5/visa_early_careers",
+  "site": "visa",
+  "id": "workday:visa/wd5/visa",
   "name": "visa"
  },
  {

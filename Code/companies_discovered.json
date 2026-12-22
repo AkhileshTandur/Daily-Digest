@@ -1921,6 +1921,12 @@
  },
  {
   "ats": "greenhouse",
+  "slug": "mixpanel",
+  "id": "greenhouse:mixpanel",
+  "name": "Mixpanel"
+ },
+ {
+  "ats": "greenhouse",
   "slug": "modernhealth",
   "id": "greenhouse:modernhealth",
   "name": "Modern Health"
