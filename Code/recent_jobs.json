@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:boomilp#6303431004",
+  "company": "Boomi",
+  "ats": "greenhouse",
+  "title": "Data Engineer I",
+  "location": "United States of America",
+  "url": "https://job-boards.greenhouse.io/boomilp/jobs/6303431004",
+  "posted": "2026-12-22T19:56:00+00:00",
+  "region": "US",
+  "found": "2026-12-22T20:00:01.254888+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
+  "key": "smartrecruiters:averydennison#744000168606755",
+  "company": "Avery Dennison",
+  "ats": "smartrecruiters",
+  "title": "Software Engineer II (Hybrid - 2x/week)",
+  "location": "Little Rock, AR (United States)",
+  "url": "https://jobs.smartrecruiters.com/AveryDennison/744000168606755",
+  "posted": "2026-12-22T19:47:05.123000+00:00",
+  "region": "US",
+  "found": "2026-12-22T20:00:01.254888+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#cbb8ae25-63c9-43e3-a103-196e25005dd7",
   "company": "Marvell",
   "ats": "newgrad_list",
