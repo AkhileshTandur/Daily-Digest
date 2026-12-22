@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10635132",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Applied Scientist II, Kiro Science",
+  "location": "Santa Clara, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10635132/applied-scientist-ii-kiro-science",
+  "posted": "2026-12-22T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-22T12:45:01.027355+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "smartrecruiters:cityofnewyork#3743990017580476",
   "company": "Cityofnewyork",
