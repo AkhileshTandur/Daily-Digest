@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:nasdaq#4555855009",
+  "company": "Nasdaq",
+  "ats": "greenhouse",
+  "title": "Client Support Analyst",
+  "location": "Taguig City",
+  "url": "https://job-boards.greenhouse.io/nasdaq/jobs/4555855009",
+  "posted": "2026-12-22T05:11:38+00:00",
+  "region": "US",
+  "found": "2026-12-22T05:30:00.676923+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:cleargov#4563213009",
   "company": "ClearGov",
   "ats": "greenhouse",
@@ -1304,35 +1319,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "ashby:meridianlink#dc3d547f-dfb9-4822-ac48-1c90dfafca73",
-  "company": "Meridianlink",
-  "ats": "ashby",
-  "title": "Implementation Analyst",
-  "location": "US Remote (United States)",
-  "url": "https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73",
-  "posted": "2026-12-19T05:02:28.800000+00:00",
-  "region": "US",
-  "found": "2026-12-19T05:15:00.772673+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "microsoft:microsoft#1970393556988108",
-  "company": "Microsoft",
-  "ats": "microsoft",
-  "title": "Data Scientist, Product Analytics, XBOX Growth",
-  "location": "US; Redmond, WA, US; San Francisco, CA, US",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393556988108",
-  "posted": "2026-12-19T05:01:38+00:00",
-  "region": "US",
-  "found": "2026-12-19T05:15:00.772673+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
