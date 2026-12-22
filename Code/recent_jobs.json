@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:robinhood#8502582",
+  "company": "Robinhood",
+  "ats": "greenhouse",
+  "title": "Analytics Engineer, Platforms Data Science",
+  "location": "Menlo Park, CA",
+  "url": "https://boards.greenhouse.io/robinhood/jobs/8502582?t=gh_src=&gh_jid=8502582",
+  "posted": "2026-12-22T23:00:51+00:00",
+  "region": "US",
+  "found": "2026-12-22T23:00:00.445803+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:judihealth#5512736008",
   "company": "Judi Health",
   "ats": "greenhouse",
