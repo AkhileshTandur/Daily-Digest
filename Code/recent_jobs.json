@@ -1349,35 +1349,5 @@
   "sponsorship": "yes",
   "sponsor_quote": "Visa sponsorship is available.",
   "years": 1
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#e61e62b9-2f7c-44d6-adaf-e425a7eed025",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "Machine Learning Engineer, Mid-Level",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/Clera/e61e62b9-2f7c-44d6-adaf-e425a7eed025",
-  "posted": "2026-12-19T17:23:35.873000+00:00",
-  "region": "US",
-  "found": "2026-12-19T17:30:01.037443+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#7f1b3d93-4653-474b-a2bb-e2a042147766",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "Mid-Level Product Engineer",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/Clera/7f1b3d93-4653-474b-a2bb-e2a042147766",
-  "posted": "2026-12-19T17:14:37.635000+00:00",
-  "region": "US",
-  "found": "2026-12-19T17:30:01.037443+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
