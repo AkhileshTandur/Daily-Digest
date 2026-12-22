@@ -178,7 +178,7 @@
     "workday:gehc/wd5/GEHC_ExternalSite"
   ],
   "workday_github": {
-    "prio_per_run": 6,
+    "skip_priority": true,
     "workday_per_run": 6,
     "workday_gap_sec": 25.0
   }

@@ -975,6 +975,12 @@ async def run():
     # on the laptop, the big tech companies on Workday are checked every round; the rest rotate
     prio_ids = set(cfg.get("workday_priority", [])) if MODE == "workday" else set()
     prio = [c for c in wd if c["id"] in prio_ids]
+    if prio and cfg.get("skip_priority"):
+        # GitHub's Workday run leaves the top companies to the laptop, so the two never send the same job
+        wd = [c for c in wd if c["id"] not in prio_ids]
+        retry_wd = [c for c in retry_wd if c["id"] not in prio_ids]
+        cursor = state.get("workday_cursor", 0) % max(len(wd), 1)
+        prio = []
     if prio:
         wd = [c for c in wd if c["id"] not in prio_ids]
         cursor = state.get("workday_cursor", 0) % max(len(wd), 1)
