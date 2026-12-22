@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "ashby:true-talent-solutions-partners#23b4b9f6-9a6f-4ca7-a2dd-b97808d527f1",
+  "company": "True Talent Solutions Partners",
+  "ats": "ashby",
+  "title": "Forward Deployed Infrastructure Engineer",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/23b4b9f6-9a6f-4ca7-a2dd-b97808d527f1",
+  "posted": "2026-12-22T17:39:45.914000+00:00",
+  "region": "US",
+  "found": "2026-12-22T17:45:00.387474+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "lever:atomcomputing#540d6207-3f70-4252-82a2-7e4488b62098",
+  "company": "Atom Computing",
+  "ats": "lever",
+  "title": "System Integration & Test Engineer",
+  "location": "Boulder, CO",
+  "url": "https://jobs.lever.co/atomcomputing/540d6207-3f70-4252-82a2-7e4488b62098",
+  "posted": "2026-12-22T17:36:13.786000+00:00",
+  "region": "US",
+  "found": "2026-12-22T17:45:00.387474+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "ashby:clera#f765f019-534c-489e-b6f2-4e2b8498cd5a",
   "company": "Clera",
   "ats": "ashby",
