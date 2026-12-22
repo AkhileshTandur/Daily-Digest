@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:vultr#69e91180-0af9-42ad-91a1-cbb401a30180",
+  "company": "Vultr",
+  "ats": "ashby",
+  "title": "Forward Deployed Engineer",
+  "location": "Remote - United States",
+  "url": "https://jobs.ashbyhq.com/Vultr/69e91180-0af9-42ad-91a1-cbb401a30180",
+  "posted": "2026-12-22T16:49:02.221000+00:00",
+  "region": "US",
+  "found": "2026-12-22T17:00:01.002735+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lever:bold-orange#187d856b-a86c-4cb9-9763-cefe867dc87c",
   "company": "Bold Orange",
   "ats": "lever",
