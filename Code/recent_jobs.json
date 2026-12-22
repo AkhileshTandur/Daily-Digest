@@ -1319,35 +1319,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#40567fbf-36f0-4cc9-95bc-0a0c5bd62b5b",
-  "company": "JP Morgan Chase",
-  "ats": "newgrad_list",
-  "title": "Public Finance Analyst - Digital Products",
-  "location": "SF",
-  "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210818458",
-  "posted": "2026-12-19T10:27:28+00:00",
-  "region": "US",
-  "found": "2026-12-19T11:15:00.962621+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#61c058ba-56fa-4874-b55f-8affca9eae0d",
-  "company": "JP Morgan Chase",
-  "ats": "newgrad_list",
-  "title": "Market Risk Time Series Analytics Analyst",
-  "location": "Jersey City, NJ",
-  "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210817076",
-  "posted": "2026-12-19T10:27:27+00:00",
-  "region": "US",
-  "found": "2026-12-19T11:15:00.962621+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
