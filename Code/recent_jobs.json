@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#60016c44-c064-44ac-acb7-3fcc7df877af",
+  "company": "Honda",
+  "ats": "newgrad_list",
+  "title": "Mechatronics Test Engineer",
+  "location": "Haw River, NC",
+  "url": "https://careers.honda.com/us/en/job/13419",
+  "posted": "2026-12-23T15:01:20+00:00",
+  "region": "US",
+  "found": "2026-12-23T15:45:01.232780+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:schonfeld#8511406",
   "company": "Schonfeld",
   "ats": "greenhouse",
