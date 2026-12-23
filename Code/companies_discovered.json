@@ -571,6 +571,12 @@
  },
  {
   "ats": "ashby",
+  "slug": "casco",
+  "id": "ashby:casco",
+  "name": "Casco"
+ },
+ {
+  "ats": "ashby",
   "slug": "centralize",
   "id": "ashby:centralize",
   "name": "Centralize"
@@ -1578,6 +1584,12 @@
   "name": "Junction"
  },
  {
+  "ats": "ashby",
+  "slug": "kaizen",
+  "id": "ashby:kaizen",
+  "name": "Kaizen"
+ },
+ {
   "ats": "greenhouse",
   "slug": "kernalbio",
   "id": "greenhouse:kernalbio",
@@ -2407,6 +2419,12 @@
  },
  {
   "ats": "ashby",
+  "slug": "primordiant",
+  "id": "ashby:primordiant",
+  "name": "Primordiant"
+ },
+ {
+  "ats": "ashby",
   "slug": "prism",
   "id": "ashby:prism",
   "name": "Prism"
@@ -2662,6 +2680,12 @@
   "slug": "roboflow",
   "id": "ashby:roboflow",
   "name": "Roboflow"
+ },
+ {
+  "ats": "ashby",
+  "slug": "rollstack",
+  "id": "ashby:rollstack",
+  "name": "Rollstack"
  },
  {
   "ats": "greenhouse",
