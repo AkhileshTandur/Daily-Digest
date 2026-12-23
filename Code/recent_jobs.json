@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "ashby:openart#8e6e5f2b-c25f-4690-b442-8e515d960a44",
+  "company": "OpenArt AI",
+  "ats": "ashby",
+  "title": "AI Software Engineer",
+  "location": "San Carlos, California, USA",
+  "url": "https://jobs.ashbyhq.com/openart/8e6e5f2b-c25f-4690-b442-8e515d960a44",
+  "posted": "2026-12-23T22:41:56.907000+00:00",
+  "region": "US",
+  "found": "2026-12-23T22:45:00.794086+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "- Visa sponsorship available.",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "apple:apple#200698034",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Battery Management Systems IC Engineer",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200698034/battery-management-systems-ic-engineer",
+  "posted": "2026-12-23T22:43:18.195000+00:00",
+  "region": "US",
+  "found": "2026-12-23T22:45:00.794086+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:extrahopnetworks#6298663004",
   "company": "ExtraHop",
   "ats": "greenhouse",
