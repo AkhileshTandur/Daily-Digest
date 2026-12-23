@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "ashby:butterflymx#922dc56d-00ac-452b-8a93-b29930628f6a",
+  "company": "Butterflymx",
+  "ats": "ashby",
+  "title": "Digital Marketing Analyst",
+  "location": "US Remote  (United States)",
+  "url": "https://jobs.ashbyhq.com/butterflymx/922dc56d-00ac-452b-8a93-b29930628f6a",
+  "posted": "2026-12-23T18:36:13.643000+00:00",
+  "region": "US",
+  "found": "2026-12-23T18:45:00.589642+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": true,
+  "key": "amazon:amazon#10636899",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Development Engineer, AWS Central SDE Team",
+  "location": "Seattle, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10636899/software-development-engineer-aws-central-sde-team",
+  "posted": "2026-12-23T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-23T18:45:00.589642+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "apple:apple#200702797",
   "company": "Apple",
   "ats": "apple",
