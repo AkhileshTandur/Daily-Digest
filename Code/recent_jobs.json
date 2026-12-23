@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:gallup#4552923009",
+  "company": "Gallup",
+  "ats": "greenhouse",
+  "title": "Data Scientist",
+  "location": "Omaha Riverfront",
+  "url": "https://job-boards.greenhouse.io/gallup/jobs/4552923009",
+  "posted": "2026-12-23T16:27:14+00:00",
+  "region": "US",
+  "found": "2026-12-23T16:30:00.370771+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "greenhouse:gallup#4552174009",
+  "company": "Gallup",
+  "ats": "greenhouse",
+  "title": "Android Developer",
+  "location": "Omaha Riverfront",
+  "url": "https://job-boards.greenhouse.io/gallup/jobs/4552174009",
+  "posted": "2026-12-23T16:21:27+00:00",
+  "region": "US",
+  "found": "2026-12-23T16:30:00.370771+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#8e0dafd5-3711-43fa-bbe8-8856ce9d0c60",
   "company": "Starbucks",
   "ats": "newgrad_list",
