@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:extrahopnetworks#6298663004",
+  "company": "ExtraHop",
+  "ats": "greenhouse",
+  "title": "Security Analyst I | Security Operations",
+  "location": "United States | Remote",
+  "url": "https://job-boards.greenhouse.io/extrahopnetworks/jobs/6298663004",
+  "posted": "2026-12-23T22:08:05+00:00",
+  "region": "US",
+  "found": "2026-12-23T22:15:00.877978+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": true,
+  "key": "amazon:amazon#10637066",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Front-End Engineer II, AWS Agentic WorkSpaces -  WorkSpaces Admin and Builder CX",
+  "location": "Seattle, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10637066/front-end-engineer-ii-aws-agentic-workspaces-workspaces-admin-and-builder-cx",
+  "posted": "2026-12-23T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-23T22:15:00.877978+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:prolific#5088337101",
   "company": "Prolific",
   "ats": "greenhouse",
