@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:faradayfuture#8242561003",
+  "company": "Faraday Future",
+  "ats": "greenhouse",
+  "title": "Forward Deployed Engineer (FDE)",
+  "location": "El Segundo, California, United States; Fremont, California, United States",
+  "url": "https://job-boards.greenhouse.io/faradayfuture/jobs/8242561003",
+  "posted": "2026-12-23T17:14:28+00:00",
+  "region": "US",
+  "found": "2026-12-23T17:15:00.636902+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "greenhouse:cognitiv#4567157009",
+  "company": "Cognitiv",
+  "ats": "greenhouse",
+  "title": "Machine Learning Engineer, Features (Ad Tech)",
+  "location": "San Mateo",
+  "url": "https://job-boards.greenhouse.io/cognitiv/jobs/4567157009",
+  "posted": "2026-12-23T17:13:04+00:00",
+  "region": "US",
+  "found": "2026-12-23T17:15:00.636902+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "microsoft:microsoft#1970393557140417",
   "company": "Microsoft",
   "ats": "microsoft",
