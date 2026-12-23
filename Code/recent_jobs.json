@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "microsoft:microsoft#1970393557140417",
+  "company": "Microsoft",
+  "ats": "microsoft",
+  "title": "Software Engineer II",
+  "location": "Redmond, WA, US",
+  "url": "https://apply.careers.microsoft.com/careers/job/1970393557140417",
+  "posted": "2026-12-23T16:45:07+00:00",
+  "region": "US",
+  "found": "2026-12-23T17:00:01.142697+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:gallup#4552923009",
   "company": "Gallup",
   "ats": "greenhouse",
