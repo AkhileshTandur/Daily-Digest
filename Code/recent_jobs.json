@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "microsoft:microsoft#1970393557051130",
+  "company": "Microsoft",
+  "ats": "microsoft",
+  "title": "Business Planner, Azure Container Services and Developer Innovation",
+  "location": "Redmond, WA, US; Mountain View, CA, US; Atlanta, GA, US; New York, NY, US",
+  "url": "https://apply.careers.microsoft.com/careers/job/1970393557051130",
+  "posted": "2026-12-23T17:05:57+00:00",
+  "region": "US",
+  "found": "2026-12-23T19:30:00.333858+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:artosai#9e9582ca-2b61-4a25-b7d9-6726d8f708d7",
   "company": "Artos",
   "ats": "ashby",
