@@ -1,6 +1,51 @@
 [
  {
   "date_only": false,
+  "key": "ashby:clera#938fe799-b37d-42cb-9552-fb978f6fcf6c",
+  "company": "Clera",
+  "ats": "ashby",
+  "title": "Platform Engineer (Kubernetes)",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/Clera/938fe799-b37d-42cb-9552-fb978f6fcf6c",
+  "posted": "2026-12-23T17:15:20.703000+00:00",
+  "region": "US",
+  "found": "2026-12-23T17:30:01.227029+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "Visa sponsorship is available.",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "greenhouse:bpcs#8511816",
+  "company": "Blueprint Technologies",
+  "ats": "greenhouse",
+  "title": "Manual Test Engineer- Gaming",
+  "location": "Redmond, WA",
+  "url": "https://job-boards.greenhouse.io/bpcs/jobs/8511816",
+  "posted": "2026-12-23T17:33:26+00:00",
+  "region": "US",
+  "found": "2026-12-23T17:30:01.227029+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "greenhouse:cognitiv#4567394009",
+  "company": "Cognitiv",
+  "ats": "greenhouse",
+  "title": "Machine Learning Engineer, Features: New Grad (2027)",
+  "location": "San Mateo",
+  "url": "https://job-boards.greenhouse.io/cognitiv/jobs/4567394009",
+  "posted": "2026-12-23T17:30:14+00:00",
+  "region": "US",
+  "found": "2026-12-23T17:30:01.227029+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:faradayfuture#8242561003",
   "company": "Faraday Future",
   "ats": "greenhouse",
@@ -1979,35 +2024,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#9a1c6570-95a3-4129-8378-9985ca50c32f",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "Product Designer / Engineer",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/Clera/9a1c6570-95a3-4129-8378-9985ca50c32f",
-  "posted": "2026-12-20T17:17:25.267000+00:00",
-  "region": "US",
-  "found": "2026-12-20T17:30:00.899410+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "COMPENSATION & BENEFITS Visa sponsorship is available.",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#c6b7f7d5-9d4c-46d6-a902-6f002bbbd7d3",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "Full-Stack Software Engineer, Design",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/Clera/c6b7f7d5-9d4c-46d6-a902-6f002bbbd7d3",
-  "posted": "2026-12-20T17:05:43.909000+00:00",
-  "region": "US",
-  "found": "2026-12-20T17:15:01.155344+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "Visa sponsorship is available.",
-  "years": 3
  }
 ]
