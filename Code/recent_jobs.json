@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "apple:apple#200702797",
+  "company": "Apple",
+  "ats": "apple",
+  "title": "Software Engineer, Commerce Engineering",
+  "location": "United States of America",
+  "url": "https://jobs.apple.com/en-us/details/200702797/software-engineer-commerce-engineering",
+  "posted": "2026-12-23T18:25:15.850000+00:00",
+  "region": "US",
+  "found": "2026-12-23T18:30:00.913936+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:true-talent-solutions-partners#47e446f1-b8a1-4e52-8a03-64bd9e10c5f8",
   "company": "True Talent Solutions Partners",
   "ats": "ashby",
