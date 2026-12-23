@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "smartrecruiters:cityofnewyork#3743990017603132",
+  "company": "Cityofnewyork",
+  "ats": "smartrecruiters",
+  "title": "IT AUTOMATION AND MONITORING ENGINEER",
+  "location": "New York City, NY (United States)",
+  "url": "https://jobs.smartrecruiters.com/CityOfNewYork/3743990017603132",
+  "posted": "2026-12-23T11:23:32.757000+00:00",
+  "region": "US",
+  "found": "2026-12-23T11:30:00.712538+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#3bb9d1f0-efc9-44ab-8adb-f47d192cad84",
   "company": "Aflac",
   "ats": "newgrad_list",
