@@ -2099,50 +2099,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "greenhouse:harborglobal#5333497007",
-  "company": "Harbor",
-  "ats": "greenhouse",
-  "title": "Machine Learning Engineer",
-  "location": "Chicago, Illinois, United States",
-  "url": "https://job-boards.greenhouse.io/harborglobal/jobs/5333497007",
-  "posted": "2026-12-21T18:30:52+00:00",
-  "region": "US",
-  "found": "2026-12-21T18:30:01.175336+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "microsoft:microsoft#1970393557076034",
-  "company": "Microsoft",
-  "ats": "microsoft",
-  "title": "Software Engineer II - AI Infrastructure",
-  "location": "Redmond, WA, US",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393557076034",
-  "posted": "2026-12-21T18:11:24+00:00",
-  "region": "US",
-  "found": "2026-12-21T18:30:01.175336+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "lever:loftorbital#48f12e1f-52a2-4036-a635-71c776b8891c",
-  "company": "Loft Orbital",
-  "ats": "lever",
-  "title": "Backend Engineer - Execution & Insights",
-  "location": "San Francisco, CA",
-  "url": "https://jobs.lever.co/loftorbital/48f12e1f-52a2-4036-a635-71c776b8891c",
-  "posted": "2026-12-21T18:10:29.867000+00:00",
-  "region": "US",
-  "found": "2026-12-21T18:15:01.005134+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
