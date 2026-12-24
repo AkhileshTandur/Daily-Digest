@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#17ab38bf-40f6-40f0-be3f-313e9c8c4654",
+  "company": "Lilac Solutions",
+  "ats": "newgrad_list",
+  "title": "Applied AI Engineer",
+  "location": "Berkeley, CA",
+  "url": "https://ats.rippling.com/lilac-solutions/jobs/818033be-b363-4a68-ba6a-701dba8b5c56",
+  "posted": "2026-12-24T10:06:41+00:00",
+  "region": "US",
+  "found": "2026-12-24T10:40:01.133749+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "ashby:airwallex#bd91b283-8de0-41bd-aba4-8cae281808a7",
   "company": "Airwallex",
   "ats": "ashby",
