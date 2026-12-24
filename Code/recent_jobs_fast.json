@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:airwallex#bd91b283-8de0-41bd-aba4-8cae281808a7",
+  "company": "Airwallex",
+  "ats": "ashby",
+  "title": "Software Engineer, AI Tooling",
+  "location": "US - San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/airwallex/bd91b283-8de0-41bd-aba4-8cae281808a7",
+  "posted": "2026-12-24T03:53:04.378000+00:00",
+  "region": "US",
+  "found": "2026-12-24T03:55:00.737317+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#bfb95fdf-8a36-4810-819a-5d319dc47a82",
   "company": "Axos Bank",
   "ats": "newgrad_list",
