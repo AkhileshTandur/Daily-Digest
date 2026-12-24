@@ -215,7 +215,9 @@ class Filters:
 
     def company_ok(self, name):
         n = (name or "").lower()
-        return not any(b in n for b in self.blocked) and not RE_GOV_COMPANY.search(name or "")
+        squashed = re.sub(r"[^a-z]", "", n)  # "Cityofnewyork" has no spaces
+        return (not any(b in n for b in self.blocked) and not RE_GOV_COMPANY.search(name or "")
+                and not re.match(r"(cityof|countyof|stateof|cityandcountyof|departmentof|commonwealthof|townof)", squashed))
 
 
 # ---------------------------------------------------------------- helpers
