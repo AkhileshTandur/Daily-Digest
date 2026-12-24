@@ -2489,35 +2489,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "greenhouse:echo#4552568009",
-  "company": "Kaon",
-  "ats": "greenhouse",
-  "title": "ML Research Engineer (Speech BCI)",
-  "location": "San Francisco, CA",
-  "url": "https://job-boards.greenhouse.io/echo/jobs/4552568009",
-  "posted": "2026-12-21T06:31:30+00:00",
-  "region": "US",
-  "found": "2026-12-21T06:30:01.133050+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": false,
-  "key": "ashby:airwallex#1ba30b91-9107-49c4-88d9-ea83b6e16520",
-  "company": "Airwallex",
-  "ats": "ashby",
-  "title": "Corporate Security Engineer II",
-  "location": "US - San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/airwallex/1ba30b91-9107-49c4-88d9-ea83b6e16520",
-  "posted": "2026-12-21T06:28:15.305000+00:00",
-  "region": "US",
-  "found": "2026-12-21T06:30:01.133050+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
