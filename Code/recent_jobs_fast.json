@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "ashby:clera#61a36f28-da94-4389-971a-9d63ae7c569a",
+  "company": "Clera",
+  "ats": "ashby",
+  "title": "QA Engineer",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/Clera/61a36f28-da94-4389-971a-9d63ae7c569a",
+  "posted": "2026-12-24T17:02:53.873000+00:00",
+  "region": "US",
+  "found": "2026-12-24T17:05:00.785742+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": true,
   "key": "oracle:eeho/CX_45001#355411",
   "company": "Oracle",
