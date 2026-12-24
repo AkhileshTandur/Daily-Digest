@@ -18047,6 +18047,12 @@
  },
  {
   "ats": "bamboohr",
+  "slug": "clearspace",
+  "id": "bamboohr:clearspace",
+  "name": "ClearSpace"
+ },
+ {
+  "ats": "bamboohr",
   "slug": "conetec",
   "id": "bamboohr:conetec",
   "name": "ConeTec Group"
@@ -53726,6 +53732,12 @@
  },
  {
   "ats": "lever",
+  "slug": "sila",
+  "id": "lever:sila",
+  "name": "Sila"
+ },
+ {
+  "ats": "lever",
   "slug": "SimbeRobotics",
   "id": "lever:simberobotics",
   "name": "Simbe Robotics"
@@ -55966,6 +55978,12 @@
   "slug": "lightguide",
   "id": "rippling:lightguide",
   "name": "LightGuide, Inc."
+ },
+ {
+  "ats": "rippling",
+  "slug": "lilac-solutions",
+  "id": "rippling:lilac-solutions",
+  "name": "Lilac Solutions"
  },
  {
   "ats": "rippling",
@@ -63211,12 +63229,6 @@
  },
  {
   "ats": "workable",
-  "slug": "zego",
-  "id": "workable:zego",
-  "name": "Zego"
- },
- {
-  "ats": "workable",
   "slug": "zippd",
   "id": "workable:zippd",
   "name": "Zippd"
@@ -64553,16 +64565,16 @@
   "ats": "workday",
   "tenant": "autodesk",
   "dc": "wd1",
-  "site": "Ext",
-  "id": "workday:autodesk/wd1/Ext",
+  "site": "uni",
+  "id": "workday:autodesk/wd1/uni",
   "name": "Autodesk"
  },
  {
   "ats": "workday",
   "tenant": "autodesk",
   "dc": "wd1",
-  "site": "uni",
-  "id": "workday:autodesk/wd1/uni",
+  "site": "Ext",
+  "id": "workday:autodesk/wd1/Ext",
   "name": "Autodesk"
  },
  {
@@ -69220,6 +69232,22 @@
   "site": "GSKCareers",
   "id": "workday:gsk/wd5/GSKCareers",
   "name": "GSK"
+ },
+ {
+  "ats": "workday",
+  "tenant": "gsma",
+  "dc": "wd3",
+  "site": "External_Careers",
+  "id": "workday:gsma/wd3/External_Careers",
+  "name": "GSMA"
+ },
+ {
+  "ats": "workday",
+  "tenant": "gh",
+  "dc": "wd1",
+  "site": "gh",
+  "id": "workday:gh/wd1/gh",
+  "name": "Guardant Health"
  },
  {
   "ats": "workday",
