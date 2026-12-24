@@ -550,6 +550,9 @@ class Fetcher:
         self.lanes = {
             "greenhouse.io": Lane(cfg.get("greenhouse_concurrency", 8), cfg.get("greenhouse_gap_sec", 0.1)),
             "myworkdayjobs.com": Lane(cfg.get("workday_concurrency", 2), cfg.get("workday_gap_sec", 1.2)),
+            # shared hosts for many companies: keep them gentle so they don't start refusing
+            "apply.workable.com": Lane(cfg.get("workable_concurrency", 4), cfg.get("workable_gap_sec", 0.3)),
+            "jobs.jobvite.com": Lane(cfg.get("jobvite_concurrency", 3), cfg.get("jobvite_gap_sec", 0.3)),
         }
         self.wants = lambda title: True  # set by run(): only keep descriptions for likely matches
 
@@ -730,6 +733,73 @@ class Fetcher:
                 break
         return out
 
+    async def workable(self, c):
+        d = await self.request("GET", f"https://apply.workable.com/api/v1/widget/accounts/{c['slug']}?details=false")
+        out = []
+        for j in d.get("jobs") or []:
+            locs = j.get("locations") or [{"city": j.get("city"), "region": j.get("state"), "country": j.get("country")}]
+            loc = "; ".join(", ".join(x for x in [l.get("city"), l.get("region"), l.get("country")] if x) for l in locs)
+            if j.get("telecommuting"):
+                loc = (loc + " (Remote)").strip()
+            out.append(job(c, "workable", j.get("shortcode"), j.get("title"), loc,
+                           j.get("url") or f"https://apply.workable.com/{c['slug']}/j/{j.get('shortcode')}/",
+                           parse_iso(j.get("published_on") or j.get("created_at")), date_only=True))
+        return out
+
+    async def bamboohr(self, c):
+        d = await self.request("GET", f"https://{c['slug']}.bamboohr.com/careers/list",
+                               headers={"Accept": "application/json"})
+        out = []
+        for j in d.get("result") or []:
+            L = j.get("atsLocation") or j.get("location") or {}
+            loc = ", ".join(x for x in [L.get("city"), L.get("state") or L.get("province"), L.get("country")] if x)
+            if j.get("isRemote"):
+                loc = (loc + " (Remote)").strip()
+            out.append(job(c, "bamboohr", str(j.get("id")), j.get("jobOpeningName"), loc,
+                           f"https://{c['slug']}.bamboohr.com/careers/{j.get('id')}", None))
+        return out
+
+    async def jobvite(self, c):
+        page = await self.request("GET", f"https://jobs.jobvite.com/{c['slug']}/jobs", text=True)
+        out, seen_ids = [], set()
+        for m in re.finditer(r'<a[^>]+href="(/[^"/]+/job/([A-Za-z0-9]+))"[^>]*>(.*?)</a>', page, re.S):
+            path, jid, title = m.group(1), m.group(2), html_to_text(m.group(3)).strip()
+            if jid in seen_ids or not title:
+                continue
+            seen_ids.add(jid)
+            near = page[m.end():m.end() + 800]
+            lm = re.search(r'jv-job-list-location[^>]*>(.*?)</', near, re.S)
+            loc = re.sub(r"\s+", " ", html_to_text(lm.group(1))).strip() if lm else ""
+            out.append(job(c, "jobvite", jid, title, loc, "https://jobs.jobvite.com" + path, None))
+        return out
+
+    async def icims(self, c):
+        base = f"https://{c['slug']}.icims.com"
+        out, seen_ids = [], set()
+        for pr in (0, 1):
+            page = await self.request("GET", f"{base}/jobs/search?ss=1&in_iframe=1&pr={pr}", text=True)
+            found = 0
+            for m in re.finditer(r'<a\b([^>]*?href="(https?://[^"]+\.icims\.com/jobs/(\d+)/[^"?]*/job)[^"]*"[^>]*)>(.*?)</a>',
+                                 page, re.S):
+                attrs, url, jid, inner = m.group(1), m.group(2), m.group(3), m.group(4)
+                if jid in seen_ids:
+                    continue
+                seen_ids.add(jid)
+                found += 1
+                tm = re.search(r'title="\d+\s*-\s*([^"]*)"', attrs)
+                title = html.unescape(tm.group(1)) if tm else re.sub(r"\s+", " ", html_to_text(inner)).strip()
+                near = html_to_text(page[m.end():m.end() + 1500])
+                lm = re.search(r"\b([A-Z]{2})-([A-Z]{2})-([A-Za-z .'-]{2,40})", near)
+                if lm:
+                    loc = f"{lm.group(3).strip()}, {lm.group(2)}, {lm.group(1)}"
+                else:
+                    lm = re.search(r"\b([A-Z]{2})-([A-Za-z .'-]{2,40})", near)
+                    loc = f"{lm.group(2).strip()}, {lm.group(1)}" if lm else ""
+                out.append(job(c, "icims", jid, title, loc, url, None))
+            if not found:
+                break
+        return out
+
     async def amazon(self, c):
         out = []
         for country in ("USA", "IND"):
@@ -841,6 +911,27 @@ class Fetcher:
             d = await self.request("GET", "https://apply.careers.microsoft.com/api/pcsx/position_details"
                                           f"?position_id={jid}&domain=microsoft.com&hl=en")
             return html_to_text((d.get("data") or {}).get("jobDescription"))
+        if c["ats"] == "workable":
+            try:
+                d = await self.request("GET", f"https://apply.workable.com/api/v2/accounts/{c['slug']}/jobs/{jid}")
+                t = html_to_text(" \n".join(str(d.get(k) or "") for k in ("description", "requirements", "benefits")))
+                if len(t) > 300:
+                    return t
+            except LookupError:
+                pass
+            page = await self.request("GET", j["url"], text=True)
+            return html_to_text(re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", page))
+        if c["ats"] == "bamboohr":
+            d = await self.request("GET", f"https://{c['slug']}.bamboohr.com/careers/{jid}/detail",
+                                   headers={"Accept": "application/json"})
+            o = (d.get("result") or {}).get("jobOpening") or {}
+            if o.get("datePosted"):
+                j["posted"] = o["datePosted"]
+            return html_to_text(o.get("description") or "")
+        if c["ats"] in ("jobvite", "icims"):
+            u = j["url"] + ("&" if "?" in j["url"] else "?") + "in_iframe=1" if c["ats"] == "icims" else j["url"]
+            page = await self.request("GET", u, text=True)
+            return html_to_text(re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", page))
         if c["ats"] == "oracle":
             sn = c.get("site_number") or c.get("_site_number") or c["site"]
             d = await self.request("GET", f"https://{c['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails"
@@ -881,7 +972,7 @@ class Fetcher:
 def ago(posted_iso, date_only=False):
     p = parse_iso(posted_iso)
     if not p:
-        return "time not shown"
+        return "just appeared on their site"
     if date_only:
         days = (NOW.date() - p.date()).days
         return "posted today" if days <= 0 else "posted yesterday" if days == 1 else f"posted {days}d ago"

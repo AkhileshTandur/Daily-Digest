@@ -41,8 +41,12 @@ PATTERNS = [
     ("ashby", re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9_.%-]+)")),
     ("smartrecruiters", re.compile(r"(?:jobs|careers)\.smartrecruiters\.com/([A-Za-z0-9_-]+)")),
     ("workday", re.compile(r"https?://([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)")),
+    ("workable", re.compile(r"apply\.workable\.com/(?!j/|api/)([A-Za-z0-9_-]+)")),
+    ("bamboohr", re.compile(r"https?://([a-z0-9-]+)\.bamboohr\.com/(?:careers|jobs|hiring)")),
+    ("jobvite", re.compile(r"jobs\.jobvite\.com/(?:careers/)?([A-Za-z0-9_-]+)")),
+    ("icims", re.compile(r"https?://([a-z0-9-]+)\.icims\.com/jobs")),
 ]
-SKIP_SLUGS = {"embed", "jobs", "job", "v1", "boards", "agency", "careers", "en-US", "wday"}
+SKIP_SLUGS = {"embed", "jobs", "job", "v1", "boards", "agency", "careers", "en-US", "wday", "j", "api", "www", "app"}
 SKIP_WORKDAY_SITES = {"job", "details", "wday", "login"}
 
 

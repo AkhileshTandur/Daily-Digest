@@ -9,6 +9,7 @@ kept only if it exists and lists at least one job.
 """
 import asyncio
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -31,6 +32,10 @@ PREFIXES = [
     "boards.greenhouse.io/",
     "job-boards.greenhouse.io/",
     "jobs.smartrecruiters.com/",
+    "apply.workable.com/",
+    "jobs.jobvite.com/",
+    "*.bamboohr.com",   # a "*." entry means every subdomain (each company has its own)
+    "*.icims.com",
 ]
 UA = {"User-Agent": "jobwatch/1.0 (personal job alerts; reads the CC index politely)"}
 
@@ -59,7 +64,10 @@ async def crawl_slugs(session):
             pair = f"{prefix} {api.rsplit('/', 1)[-1]}"
             if pair in done:
                 continue
-            q = f"{api}?url={urllib.parse.quote(prefix)}&matchType=prefix&output=json&fl=url"
+            if prefix.startswith("*."):
+                q = f"{api}?url={urllib.parse.quote(prefix[2:])}&matchType=domain&output=json&fl=url"
+            else:
+                q = f"{api}?url={urllib.parse.quote(prefix)}&matchType=prefix&output=json&fl=url"
             meta = await get_text(session, q + "&showNumPages=true")
             try:
                 pages = json.loads(meta)["pages"]
@@ -95,7 +103,12 @@ async def check_board(session, sem, b):
         "greenhouse": f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs",
         "lever": f"https://api.lever.co/v0/postings/{slug}?mode=json&limit=3",
         "smartrecruiters": f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=1",
+        "workable": f"https://apply.workable.com/api/v1/widget/accounts/{slug}?details=false",
+        "bamboohr": f"https://{slug}.bamboohr.com/careers/list",
+        "jobvite": f"https://jobs.jobvite.com/{slug}/jobs",
+        "icims": f"https://{slug}.icims.com/jobs/search?ss=1&in_iframe=1",
     }[b["ats"]]
+    html_board = b["ats"] in ("jobvite", "icims")
     async with sem:
         for attempt in range(4):
             try:
@@ -105,6 +118,13 @@ async def check_board(session, sem, b):
                         continue
                     if r.status != 200:
                         return None
+                    if html_board:
+                        page = await r.text()
+                        # keep it only if the page lists at least one job
+                        if not re.search(r"/job/[A-Za-z0-9]+|icims\.com/jobs/\d+/", page):
+                            return None
+                        return {"ats": b["ats"], "slug": b["slug"], "id": b["id"],
+                                "name": b["slug"].replace("careers-", "").replace("-", " ").title()}
                     d = await r.json(content_type=None)
                     break
             except Exception:
@@ -115,11 +135,14 @@ async def check_board(session, sem, b):
         jobs = d
     elif b["ats"] == "smartrecruiters":
         jobs = d.get("content") or []
+    elif b["ats"] == "bamboohr":
+        jobs = d.get("result") or []
     else:
         jobs = d.get("jobs") or []
     if not jobs:
         return None
-    name = (jobs[0].get("company_name") if isinstance(jobs[0], dict) else None) or \
+    name = (d.get("name") if b["ats"] == "workable" and isinstance(d, dict) else None) or \
+        (jobs[0].get("company_name") if isinstance(jobs[0], dict) else None) or \
         urllib.parse.unquote(b["slug"]).replace("-", " ").title()
     return {"ats": b["ats"], "slug": b["slug"], "id": b["id"], "name": name}
 
