@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "breezy:beli#f5e1ac51ce99",
+  "company": "beli",
+  "ats": "breezy",
+  "title": "Software Engineer",
+  "location": "New York, NY",
+  "url": "https://beli.breezy.hr/p/f5e1ac51ce99-software-engineer",
+  "posted": "2026-12-23T19:24:02.317000+00:00",
+  "region": "US",
+  "found": "2026-12-24T04:00:01.022277+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:true-talent-solutions-partners#ceabe019-b012-42dc-a06c-30833e85d76e",
   "company": "True Talent Solutions Partners",
   "ats": "ashby",
