@@ -1,0 +1,79 @@
+name: fast watch
+
+# Fast lane: the ~300 top new-grad companies (fast_ids in config.json) and the
+# new grad lists, every 5 minutes. The main jobwatch run skips these.
+# Same 5.5-hour loop and self-restart as jobwatch.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send a Telegram test message"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "26 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fast-state
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: Code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: Code/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Load which jobs were already seen
+        uses: actions/cache/restore@v4
+        with:
+          path: Code/seen_fast.json
+          key: fast-state-${{ github.run_id }}
+          restore-keys: fast-state-
+      - name: Check top companies and lists every 5 minutes
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          FIRST_TEST: ${{ inputs.test }}
+        run: |
+          git config user.name "jobwatch-bot"
+          git config user.email "jobwatch-bot@users.noreply.github.com"
+          end=$(( $(date +%s) + 330*60 ))
+          test="${FIRST_TEST:-false}"
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git pull -q --rebase || true
+            JOBWATCH_MODE=fast JOBWATCH_TEST="$test" python jobwatch.py || echo "check failed, will retry next round"
+            test=false
+            git add recent_jobs_fast.json
+            if ! git diff --cached --quiet; then
+              git commit -qm "fast lane alerts sent"
+              git pull -q --rebase && git push -q || echo "push failed, will retry next round"
+            fi
+            now=$(date +%s); next=$(( (now / 300 + 1) * 300 ))
+            [ "$next" -ge "$end" ] && break
+            sleep $(( next - now ))
+          done
+      - name: Save which jobs were already seen
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: Code/seen_fast.json
+          key: fast-state-${{ github.run_id }}
+      - name: Start the next run
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run fast-watch.yml --ref main -R "$GITHUB_REPOSITORY"

@@ -33,9 +33,10 @@ CONFIG_FILE = ROOT / "config.json"
 # JOBWATCH_MODE=workday runs only the Workday boards, slowly and nonstop, in a process of its
 # own (Workday refuses fast checking). It keeps its own state and alert log.
 MODE = os.getenv("JOBWATCH_MODE", "")
-SEEN_FILE = ROOT / ("seen_workday.json" if MODE == "workday" else "seen.json")
-RECENT_FILE = ROOT / ("recent_jobs_workday.json" if MODE == "workday" else "recent_jobs.json")
-ALL_RECENT_FILES = [ROOT / "recent_jobs.json", ROOT / "recent_jobs_workday.json"]
+# "workday": the slow Workday lane. "fast": top companies + new grad lists every 5 minutes.
+SEEN_FILE = ROOT / {"workday": "seen_workday.json", "fast": "seen_fast.json"}.get(MODE, "seen.json")
+RECENT_FILE = ROOT / {"workday": "recent_jobs_workday.json", "fast": "recent_jobs_fast.json"}.get(MODE, "recent_jobs.json")
+ALL_RECENT_FILES = [ROOT / "recent_jobs.json", ROOT / "recent_jobs_workday.json", ROOT / "recent_jobs_fast.json"]
 
 UA = "Mozilla/5.0 (compatible; jobwatch/1.0; personal job alerts)"
 NOW = datetime.now(timezone.utc)
@@ -946,6 +947,12 @@ async def run():
     companies = load_json(COMPANIES_FILE, [])
     if not companies:
         sys.exit("companies.json is empty. Run: python build_companies.py")
+    fast_ids = set(cfg.get("fast_ids", []))
+    if MODE == "fast":
+        cfg = {**cfg, **cfg.get("fast_mode", {})}
+        companies = [c for c in companies if c["id"] in fast_ids]
+    elif MODE == "" and cfg.get("fast_separate_process"):
+        companies = [c for c in companies if c["id"] not in fast_ids]  # the fast lane checks these
     only = [a for a in os.getenv("JOBWATCH_ONLY", "").split(",") if a]
     if only:
         companies = [c for c in companies if c["ats"] in only]
