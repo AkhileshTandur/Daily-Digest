@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10637359",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Network Dev Engineer II - AMZ10593792",
+  "location": "Arlington, Virginia, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10637359/network-dev-engineer-ii-amz10593792",
+  "posted": "2026-12-24T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-24T15:30:00.773056+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "lists:newgrad#17ab38bf-40f6-40f0-be3f-313e9c8c4654",
   "company": "Lilac Solutions",
