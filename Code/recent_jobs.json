@@ -1844,50 +1844,5 @@
   "sponsor_quote": "",
   "years": null,
   "desc_unread": true
- },
- {
-  "date_only": false,
-  "key": "ashby:socure#095be3e2-8fbc-49c6-84cb-1d765d0a8576",
-  "company": "Socure",
-  "ats": "ashby",
-  "title": "Data Scientist II, Client Analysis",
-  "location": "Hub - New York; Hub - San Francisco; Hub - Miami; Hub - Washington DC; Hub - Seattle (United States)",
-  "url": "https://jobs.ashbyhq.com/socure/095be3e2-8fbc-49c6-84cb-1d765d0a8576",
-  "posted": "2026-12-21T21:28:16.538000+00:00",
-  "region": "US",
-  "found": "2026-12-21T21:30:00.762748+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "ashby:dune#bdbaa819-db6e-46d7-9aab-cb2c824dacb5",
-  "company": "Dune",
-  "ats": "ashby",
-  "title": "Solutions Engineer",
-  "location": "East Coast US & Europe (Remote) (United States)",
-  "url": "https://jobs.ashbyhq.com/dune/bdbaa819-db6e-46d7-9aab-cb2c824dacb5",
-  "posted": "2026-12-21T21:25:59.422000+00:00",
-  "region": "US",
-  "found": "2026-12-21T21:30:00.762748+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10634704",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Security Engineer I, CLS Application Security",
-  "location": "Irvine, California, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10634704/security-engineer-i-cls-application-security",
-  "posted": "2026-12-21T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-21T21:30:00.762748+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
