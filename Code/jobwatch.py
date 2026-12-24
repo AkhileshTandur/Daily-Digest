@@ -543,6 +543,7 @@ class Fetcher:
         self.sem = sem
         self.timeout = aiohttp.ClientTimeout(total=timeout)
         self.failed = {}  # company id -> reason
+        self._oracle_sites = {}  # Oracle career site name -> its API site number
         self.workday_429 = 0
         self.greenhouse_429 = 0
         # Greenhouse and Workday rate-limit by IP, so each gets its own slow lane
@@ -697,6 +698,38 @@ class Fetcher:
             raise LookupError("no new grad list could be read")
         return out
 
+    async def oracle(self, c):
+        """Oracle Recruiting Cloud career sites (Oracle, Texas Instruments, JPMorgan Chase...).
+        Uses the same public API the career site itself calls, newest postings first."""
+        host, site = c["host"], c["site"]
+        sn = c.get("site_number") or self._oracle_sites.get(host + site)
+        if not sn:
+            page = await self.request("GET", f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/requisitions",
+                                      text=True)
+            m = re.search(r"siteNumber\W{1,6}(CX[_0-9]*)", page)
+            sn = m.group(1) if m else site
+            self._oracle_sites[host + site] = sn
+        c["_site_number"] = sn
+        out = []
+        for offset in (0, 50):
+            url = (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true"
+                   "&expand=requisitionList.secondaryLocations"
+                   f"&finder=findReqs;siteNumber={sn},limit=50,offset={offset},sortBy=POSTING_DATES_DESC")
+            d = await self.request("GET", url, headers={"Accept": "application/json"})
+            items = (d.get("items") or [{}])[0].get("requisitionList") or []
+            for j in items:
+                locs = [j.get("PrimaryLocation") or ""] + [x.get("Name") or "" for x in j.get("secondaryLocations") or []]
+                loc = "; ".join(l for l in locs if l)
+                if j.get("PrimaryLocationCountry") and j["PrimaryLocationCountry"] not in loc:
+                    loc += f" ({j['PrimaryLocationCountry']})"
+                posted = parse_iso(j.get("PostedDate"))
+                out.append(job(c, "oracle", j.get("Id"), j.get("Title"), loc,
+                               f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{j.get('Id')}",
+                               posted, date_only=bool(j.get("PostedDate") and len(j["PostedDate"]) <= 10)))
+            if len(items) < 50:
+                break
+        return out
+
     async def amazon(self, c):
         out = []
         for country in ("USA", "IND"):
@@ -808,6 +841,15 @@ class Fetcher:
             d = await self.request("GET", "https://apply.careers.microsoft.com/api/pcsx/position_details"
                                           f"?position_id={jid}&domain=microsoft.com&hl=en")
             return html_to_text((d.get("data") or {}).get("jobDescription"))
+        if c["ats"] == "oracle":
+            sn = c.get("site_number") or c.get("_site_number") or c["site"]
+            d = await self.request("GET", f"https://{c['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails"
+                                          f"?expand=all&onlyData=true&finder=ById;Id=%22{jid}%22,siteNumber={sn}",
+                                   headers={"Accept": "application/json"})
+            r = (d.get("items") or [{}])[0]
+            return html_to_text(" \n".join(str(r.get(k) or "") for k in
+                                ("ExternalDescriptionStr", "ExternalResponsibilitiesStr", "ExternalQualificationsStr",
+                                 "CorporateDescriptionStr")))
         if c["ats"] == "workday":
             base = f"https://{c['tenant']}.{c['dc']}.myworkdayjobs.com"
             d = await self.request("GET", f"{base}/wday/cxs/{c['tenant']}/{c['site']}{jid}",

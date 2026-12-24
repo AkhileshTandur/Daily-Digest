@@ -69377,5 +69377,27 @@
   "site": "Elkay_External",
   "id": "workday:elkay/wd1/Elkay_External",
   "name": "Zurn Elkay Water Solutions"
+ },
+ {
+  "ats": "oracle",
+  "id": "oracle:oracle",
+  "name": "Oracle",
+  "host": "eeho.fa.us2.oraclecloud.com",
+  "site": "jobsearch"
+ },
+ {
+  "ats": "oracle",
+  "id": "oracle:ti",
+  "name": "Texas Instruments",
+  "host": "edbz.fa.us2.oraclecloud.com",
+  "site": "CX"
+ },
+ {
+  "ats": "oracle",
+  "id": "oracle:jpmorgan",
+  "name": "JPMorgan Chase",
+  "host": "jpmc.fa.oraclecloud.com",
+  "site": "CX_1001",
+  "site_number": "CX_1001"
  }
 ]
