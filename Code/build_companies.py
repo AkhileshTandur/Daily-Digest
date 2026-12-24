@@ -45,16 +45,36 @@ PATTERNS = [
     ("bamboohr", re.compile(r"https?://([a-z0-9-]+)\.bamboohr\.com/(?:careers|jobs|hiring)")),
     ("jobvite", re.compile(r"jobs\.jobvite\.com/(?:careers/)?([A-Za-z0-9_-]+)")),
     ("icims", re.compile(r"https?://([a-z0-9-]+)\.icims\.com/jobs")),
+    ("recruitee", re.compile(r"https?://([a-z0-9-]+)\.recruitee\.com")),
+    ("breezy", re.compile(r"https?://([a-z0-9-]+)\.breezy\.hr")),
+    ("jazzhr", re.compile(r"https?://([a-z0-9-]+)\.applytojob\.com")),
+    ("rippling", re.compile(r"ats\.rippling\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)")),
+    ("eightfold", re.compile(r"https?://([a-z0-9-]+)\.eightfold\.ai")),
+    ("oracle", re.compile(r"https?://([a-z0-9]+\.fa(?:\.[a-z0-9]+)?\.oraclecloud\.com)/hcmUI/CandidateExperience/[a-z]{2}/sites/([A-Za-z0-9_]+)")),
 ]
+# Eightfold sites that live on the company's own domain instead of <name>.eightfold.ai
+EIGHTFOLD_HOSTS = {"explore.jobs.netflix.net": "netflix.com"}
 SKIP_SLUGS = {"embed", "jobs", "job", "v1", "boards", "agency", "careers", "en-US", "wday", "j", "api", "www", "app"}
 SKIP_WORKDAY_SITES = {"job", "details", "wday", "login"}
 
 
 def board_from_url(url):
+    for host, dom in EIGHTFOLD_HOSTS.items():
+        if f"//{host}/" in (url or ""):
+            return {"ats": "eightfold", "host": host, "domain": dom, "id": f"eightfold:{dom.split('.')[0]}"}
     for ats, pat in PATTERNS:
         m = pat.search(url or "")
         if not m:
             continue
+        if ats == "oracle":
+            host, site = m.groups()
+            return {"ats": ats, "host": host, "site": site, "id": f"oracle:{host.split('.')[0]}/{site}"}
+        if ats == "eightfold":
+            name = m.group(1)
+            if name in SKIP_SLUGS:
+                return None
+            dom = (re.search(r"[?&]domain=([a-z0-9.-]+)", url) or [None, f"{name}.com"])[1]
+            return {"ats": ats, "host": f"{name}.eightfold.ai", "domain": dom, "id": f"eightfold:{name}"}
         if ats == "workday":
             tenant, dc, site = m.groups()
             if site in SKIP_WORKDAY_SITES or "internal" in site.lower():
@@ -80,7 +100,7 @@ def main():
 
     def add(b, name):
         if b:
-            b["name"] = (name or b.get("slug") or b.get("tenant") or "").strip()
+            b["name"] = (name or b.get("slug") or b.get("tenant") or b.get("host") or "").strip()
             boards.setdefault(b["id"], b)
 
     for src in SOURCES:

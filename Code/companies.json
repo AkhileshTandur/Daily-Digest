@@ -18730,6 +18730,154 @@
   "name": "Zepto Life Technology"
  },
  {
+  "ats": "breezy",
+  "slug": "beli",
+  "id": "breezy:beli",
+  "name": "beli"
+ },
+ {
+  "ats": "breezy",
+  "slug": "forge-nano",
+  "id": "breezy:forge-nano",
+  "name": "Forge Nano"
+ },
+ {
+  "ats": "breezy",
+  "slug": "transact-campus",
+  "id": "breezy:transact-campus",
+  "name": "Illumia"
+ },
+ {
+  "ats": "breezy",
+  "slug": "lumerate",
+  "id": "breezy:lumerate",
+  "name": "Lumerate"
+ },
+ {
+  "ats": "breezy",
+  "slug": "nationsbenefits",
+  "id": "breezy:nationsbenefits",
+  "name": "NationsBenefits"
+ },
+ {
+  "ats": "breezy",
+  "slug": "navaide",
+  "id": "breezy:navaide",
+  "name": "Navaide"
+ },
+ {
+  "ats": "breezy",
+  "slug": "ninjaholdings",
+  "id": "breezy:ninjaholdings",
+  "name": "NinjaHoldings"
+ },
+ {
+  "ats": "breezy",
+  "slug": "nucleusteq",
+  "id": "breezy:nucleusteq",
+  "name": "NucleusTeq"
+ },
+ {
+  "ats": "breezy",
+  "slug": "otto-engineering-inc",
+  "id": "breezy:otto-engineering-inc",
+  "name": "otto-engineering-inc"
+ },
+ {
+  "ats": "breezy",
+  "slug": "pyrovio",
+  "id": "breezy:pyrovio",
+  "name": "Pyrovio"
+ },
+ {
+  "ats": "breezy",
+  "slug": "q-block-computing",
+  "id": "breezy:q-block-computing",
+  "name": "Q-Block Computing"
+ },
+ {
+  "ats": "breezy",
+  "slug": "seasats",
+  "id": "breezy:seasats",
+  "name": "Seasats"
+ },
+ {
+  "ats": "breezy",
+  "slug": "vetsez",
+  "id": "breezy:vetsez",
+  "name": "VetsEZ"
+ },
+ {
+  "ats": "eightfold",
+  "host": "amdocs.eightfold.ai",
+  "domain": "amdocs.com",
+  "id": "eightfold:amdocs",
+  "name": "Amdocs"
+ },
+ {
+  "ats": "eightfold",
+  "host": "bostonscientific.eightfold.ai",
+  "domain": "bostonscientific.com",
+  "id": "eightfold:bostonscientific",
+  "name": "Boston Scientific"
+ },
+ {
+  "ats": "eightfold",
+  "host": "eaton.eightfold.ai",
+  "domain": "eaton.com",
+  "id": "eightfold:eaton",
+  "name": "Eaton Corporation"
+ },
+ {
+  "ats": "eightfold",
+  "host": "johndeere.eightfold.ai",
+  "domain": "johndeere.com",
+  "id": "eightfold:johndeere",
+  "name": "John Deere"
+ },
+ {
+  "ats": "eightfold",
+  "host": "lockheedmartin.eightfold.ai",
+  "domain": "lockheedmartin.com",
+  "id": "eightfold:lockheedmartin",
+  "name": "lockheedmartin.eightfold.ai"
+ },
+ {
+  "ats": "eightfold",
+  "id": "eightfold:netflix",
+  "name": "Netflix",
+  "host": "explore.jobs.netflix.net",
+  "domain": "netflix.com"
+ },
+ {
+  "ats": "eightfold",
+  "id": "eightfold:paypal",
+  "name": "PayPal",
+  "host": "paypal.eightfold.ai",
+  "domain": "paypal.com"
+ },
+ {
+  "ats": "eightfold",
+  "id": "eightfold:qualcomm",
+  "name": "Qualcomm",
+  "host": "qualcomm.eightfold.ai",
+  "domain": "qualcomm.com"
+ },
+ {
+  "ats": "eightfold",
+  "host": "starbucks.eightfold.ai",
+  "domain": "starbucks.com",
+  "id": "eightfold:starbucks",
+  "name": "Starbucks"
+ },
+ {
+  "ats": "eightfold",
+  "host": "ralliant.eightfold.ai",
+  "domain": "ralliant.com",
+  "id": "eightfold:ralliant",
+  "name": "Tektronix"
+ },
+ {
   "ats": "google",
   "id": "google:google",
   "name": "Google"
@@ -49635,6 +49783,1236 @@
   "name": "Yusen Logistics"
  },
  {
+  "ats": "jazzhr",
+  "slug": "3dblabs",
+  "id": "jazzhr:3dblabs",
+  "name": "3dB Labs"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "adimab",
+  "id": "jazzhr:adimab",
+  "name": "adimab"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "arminstitute",
+  "id": "jazzhr:arminstitute",
+  "name": "Advanced Robotics for Manufacturing"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "advyzon",
+  "id": "jazzhr:advyzon",
+  "name": "Advyzon"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "aerotech",
+  "id": "jazzhr:aerotech",
+  "name": "Aerotech"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "afterschoolmatters",
+  "id": "jazzhr:afterschoolmatters",
+  "name": "After School Matters"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "aircontrolconcepts",
+  "id": "jazzhr:aircontrolconcepts",
+  "name": "AIR Control Concepts"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "alexandriainsights",
+  "id": "jazzhr:alexandriainsights",
+  "name": "Alexandria Insights"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "alllinestechnology",
+  "id": "jazzhr:alllinestechnology",
+  "name": "All Lines Technology"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "allenlundcompany",
+  "id": "jazzhr:allenlundcompany",
+  "name": "Allen Lund Company"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "amsive",
+  "id": "jazzhr:amsive",
+  "name": "Amsive"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "analyticallc",
+  "id": "jazzhr:analyticallc",
+  "name": "Analytica"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "aoglobelifebrittmarieyarian",
+  "id": "jazzhr:aoglobelifebrittmarieyarian",
+  "name": "AO Globe Life"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "aramcoservices",
+  "id": "jazzhr:aramcoservices",
+  "name": "Aramco Americas Company"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "ardmoreroderick",
+  "id": "jazzhr:ardmoreroderick",
+  "name": "Ardmore Roderick"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "arteratechnologies",
+  "id": "jazzhr:arteratechnologies",
+  "name": "Artera Technologies"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "asrinternationalcorp",
+  "id": "jazzhr:asrinternationalcorp",
+  "name": "ASR INTERNATIONAL"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "ataengineering",
+  "id": "jazzhr:ataengineering",
+  "name": "ATA Engineering"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "atomdesignservicesllc",
+  "id": "jazzhr:atomdesignservicesllc",
+  "name": "AtomTech Inc."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "austincapitalbank",
+  "id": "jazzhr:austincapitalbank",
+  "name": "Austin Capital Bank"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "axtriainc",
+  "id": "jazzhr:axtriainc",
+  "name": "Axtria"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "beesweetcitrus",
+  "id": "jazzhr:beesweetcitrus",
+  "name": "Bee Sweet Citrus"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "bespoketechinc",
+  "id": "jazzhr:bespoketechinc",
+  "name": "Bespoke Technologies, Inc."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "bestgateengineering",
+  "id": "jazzhr:bestgateengineering",
+  "name": "Bestgate Engineering"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "blackcape",
+  "id": "jazzhr:blackcape",
+  "name": "Black Cape"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "simplifycompliance",
+  "id": "jazzhr:simplifycompliance",
+  "name": "BLR | Leadership Platforms | CCMI"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "bluematterconsulting",
+  "id": "jazzhr:bluematterconsulting",
+  "name": "Blue Matter"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "bodyspec",
+  "id": "jazzhr:bodyspec",
+  "name": "BodySpec"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "bookofthemonth",
+  "id": "jazzhr:bookofthemonth",
+  "name": "Book of the Month"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "bookerdimaio",
+  "id": "jazzhr:bookerdimaio",
+  "name": "Booker DiMaio, LLC"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "bravas",
+  "id": "jazzhr:bravas",
+  "name": "Bravas"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "brightsilicontechnologies",
+  "id": "jazzhr:brightsilicontechnologies",
+  "name": "Bright Silicon Technologies"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "busek",
+  "id": "jazzhr:busek",
+  "name": "Busek"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "bcrta",
+  "id": "jazzhr:bcrta",
+  "name": "Butler County Regional Transit Authority"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "calyxcontainers",
+  "id": "jazzhr:calyxcontainers",
+  "name": "Calyx Containers"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "carbonengineering",
+  "id": "jazzhr:carbonengineering",
+  "name": "Carbon Engineering Ltd."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "cennox",
+  "id": "jazzhr:cennox",
+  "name": "Cennox"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "centurum",
+  "id": "jazzhr:centurum",
+  "name": "Centurum"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "circuitboardmedics",
+  "id": "jazzhr:circuitboardmedics",
+  "name": "Circuit Board Medics"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "cityofwoodstock",
+  "id": "jazzhr:cityofwoodstock",
+  "name": "City of Woodstock"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "cloudfitsoftware",
+  "id": "jazzhr:cloudfitsoftware",
+  "name": "CloudFit Software"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "coatscompany",
+  "id": "jazzhr:coatscompany",
+  "name": "Coats"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "ctstatecommunitycollege",
+  "id": "jazzhr:ctstatecommunitycollege",
+  "name": "Connecticut State Community College"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "connectivebusinesssolution",
+  "id": "jazzhr:connectivebusinesssolution",
+  "name": "Connective Business Solution"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "csptest2025",
+  "id": "jazzhr:csptest2025",
+  "name": "CornerStone Partners"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "crackajackdigitalsolutionsllc",
+  "id": "jazzhr:crackajackdigitalsolutionsllc",
+  "name": "CrackaJack Digital Solutions LLC"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "ctcgroup",
+  "id": "jazzhr:ctcgroup",
+  "name": "CTC Group"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "ctpboston",
+  "id": "jazzhr:ctpboston",
+  "name": "CTP"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "cvhcare",
+  "id": "jazzhr:cvhcare",
+  "name": "CVHCare"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "mcgillstlaurent",
+  "id": "jazzhr:mcgillstlaurent",
+  "name": "CWP Energy"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "d3engineering",
+  "id": "jazzhr:d3engineering",
+  "name": "D3 Embedded"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "defensestorm",
+  "id": "jazzhr:defensestorm",
+  "name": "DefenseStorm"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "deka",
+  "id": "jazzhr:deka",
+  "name": "DEKA Research & Development Corp."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "digitalfoundry",
+  "id": "jazzhr:digitalfoundry",
+  "name": "Digital Foundry, Inc."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "digitalunitedllc",
+  "id": "jazzhr:digitalunitedllc",
+  "name": "Digital United"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "diligencevault",
+  "id": "jazzhr:diligencevault",
+  "name": "DiligenceVault"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "directagents",
+  "id": "jazzhr:directagents",
+  "name": "Direct Agents"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "dtprosusa",
+  "id": "jazzhr:dtprosusa",
+  "name": "DT Professional Services"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "eaiti",
+  "id": "jazzhr:eaiti",
+  "name": "EAi Technologies"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "echelon",
+  "id": "jazzhr:echelon",
+  "name": "Echelon Insights"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "educationunlimited",
+  "id": "jazzhr:educationunlimited",
+  "name": "Education Unlimited"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "elucid",
+  "id": "jazzhr:elucid",
+  "name": "Elucid"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "emcresearch",
+  "id": "jazzhr:emcresearch",
+  "name": "EMC Research"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "emergingtech",
+  "id": "jazzhr:emergingtech",
+  "name": "Emerging Tech"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "engeniousdesign",
+  "id": "jazzhr:engeniousdesign",
+  "name": "Engenious Design"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "egbc",
+  "id": "jazzhr:egbc",
+  "name": "Engineers and Geoscientists BC"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "evertz",
+  "id": "jazzhr:evertz",
+  "name": "Evertz Microsystems Limited"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "joinus",
+  "id": "jazzhr:joinus",
+  "name": "Finn Partners"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "themaxchallenge",
+  "id": "jazzhr:themaxchallenge",
+  "name": "Fit Franchise Brands"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "flyspaceprod",
+  "id": "jazzhr:flyspaceprod",
+  "name": "Flyspace Productions LLC"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "foxconnqedge",
+  "id": "jazzhr:foxconnqedge",
+  "name": "Foxconn"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "foxconnassemblyllc",
+  "id": "jazzhr:foxconnassemblyllc",
+  "name": "Foxconn Industrial Internet"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "foxconnggroup",
+  "id": "jazzhr:foxconnggroup",
+  "name": "Foxconn Industrial Internet"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "futuretechenterpriseinc",
+  "id": "jazzhr:futuretechenterpriseinc",
+  "name": "Future Tech"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "gabletek",
+  "id": "jazzhr:gabletek",
+  "name": "GABLETEK"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "gainsystems",
+  "id": "jazzhr:gainsystems",
+  "name": "GAINSystems"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "geoowl",
+  "id": "jazzhr:geoowl",
+  "name": "Geo Owl"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "gliacelltechnologies",
+  "id": "jazzhr:gliacelltechnologies",
+  "name": "GliaCell Technologies"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "goodapple",
+  "id": "jazzhr:goodapple",
+  "name": "Good Apple"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "goodpower",
+  "id": "jazzhr:goodpower",
+  "name": "GoodPower"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "grassvalley",
+  "id": "jazzhr:grassvalley",
+  "name": "Grass Valley"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "gulfmanagement",
+  "id": "jazzhr:gulfmanagement",
+  "name": "Gulf Management"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "h2oai",
+  "id": "jazzhr:h2oai",
+  "name": "H2O.ai"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "hanescompanies",
+  "id": "jazzhr:hanescompanies",
+  "name": "Hanes Companies"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "harmonytech",
+  "id": "jazzhr:harmonytech",
+  "name": "HarmonyTech"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "hayselectricalservices",
+  "id": "jazzhr:hayselectricalservices",
+  "name": "Hays Electrical Services"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "healthpeak",
+  "id": "jazzhr:healthpeak",
+  "name": "Healthpeak Properties"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "heliosww",
+  "id": "jazzhr:heliosww",
+  "name": "Helios WorldWide"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "hiebing",
+  "id": "jazzhr:hiebing",
+  "name": "Hiebing"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "hraadvisors",
+  "id": "jazzhr:hraadvisors",
+  "name": "HR&A Advisors"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "ignitehumancapital",
+  "id": "jazzhr:ignitehumancapital",
+  "name": "Ignite Human Capital"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "ilsos",
+  "id": "jazzhr:ilsos",
+  "name": "Illinois Secretary of State"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "imanagecom",
+  "id": "jazzhr:imanagecom",
+  "name": "iManage"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "independentsoftware",
+  "id": "jazzhr:independentsoftware",
+  "name": "Independent Software"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "infinitive",
+  "id": "jazzhr:infinitive",
+  "name": "Infinitive"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "innoflightinc",
+  "id": "jazzhr:innoflightinc",
+  "name": "Innoflight LLC"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "innovationworks",
+  "id": "jazzhr:innovationworks",
+  "name": "Innovation Works, Inc."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "innovativesystems",
+  "id": "jazzhr:innovativesystems",
+  "name": "Innovative Systems"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "intelliforceitsolutionsgroup",
+  "id": "jazzhr:intelliforceitsolutionsgroup",
+  "name": "Intelliforce-IT Solutions Group"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "intelligenesis",
+  "id": "jazzhr:intelligenesis",
+  "name": "IntelliGenesis"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "intellipro",
+  "id": "jazzhr:intellipro",
+  "name": "IntelliPro Group Inc."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "intellisensesystemsinc",
+  "id": "jazzhr:intellisensesystemsinc",
+  "name": "Intellisense Systems Inc"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "itcdefense",
+  "id": "jazzhr:itcdefense",
+  "name": "ITC Defense Corp."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "k1im",
+  "id": "jazzhr:k1im",
+  "name": "K1"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "thekentuckyscienceandtechnologycorporation",
+  "id": "jazzhr:thekentuckyscienceandtechnologycorporation",
+  "name": "Kentucky Science and Technology Corporation"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "ketkentuckyeducationaltelevision",
+  "id": "jazzhr:ketkentuckyeducationaltelevision",
+  "name": "KET-Kentucky Educational Television"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "kippdc",
+  "id": "jazzhr:kippdc",
+  "name": "KIPP DC"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "kqed",
+  "id": "jazzhr:kqed",
+  "name": "KQED"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "laansu",
+  "id": "jazzhr:laansu",
+  "name": "Laansu"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "lamons",
+  "id": "jazzhr:lamons",
+  "name": "Lamons"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "ldiconnect",
+  "id": "jazzhr:ldiconnect",
+  "name": "LDI Connect"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "lentechinc",
+  "id": "jazzhr:lentechinc",
+  "name": "Lentech Inc."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "lowrisc",
+  "id": "jazzhr:lowrisc",
+  "name": "lowRISC CIC"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "lpanalyst",
+  "id": "jazzhr:lpanalyst",
+  "name": "LP Analyst"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "vpitechnology",
+  "id": "jazzhr:vpitechnology",
+  "name": "Ludlum Measurement, Inc (VPI Technology, ADIT, Eljen, WTM, Protean Instr)"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "luxaeterna",
+  "id": "jazzhr:luxaeterna",
+  "name": "Lux Aeterna"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "luxfermeltechnologiesuk",
+  "id": "jazzhr:luxfermeltechnologiesuk",
+  "name": "Luxfer MEL Technologies"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "mamoru",
+  "id": "jazzhr:mamoru",
+  "name": "Mamoru"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "marketbridge",
+  "id": "jazzhr:marketbridge",
+  "name": "Marketbridge"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "mcgillstlaurentb8",
+  "id": "jazzhr:mcgillstlaurentb8",
+  "name": "McGill St Laurent"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "metecs",
+  "id": "jazzhr:metecs",
+  "name": "METECS"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "fintools",
+  "id": "jazzhr:fintools",
+  "name": "Montgomery Investment Technology, Inc."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "nro",
+  "id": "jazzhr:nro",
+  "name": "National Reconnaissance Office"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "naveruhubinc",
+  "id": "jazzhr:naveruhubinc",
+  "name": "Naver U.Hub INC"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "neboagency",
+  "id": "jazzhr:neboagency",
+  "name": "Nebo"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "njdepartmentofenvironmentalprotection",
+  "id": "jazzhr:njdepartmentofenvironmentalprotection",
+  "name": "NJ Department of Environmental Protection"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "nottinghamspirk",
+  "id": "jazzhr:nottinghamspirk",
+  "name": "Nottingham Spirk"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "novatechengineering",
+  "id": "jazzhr:novatechengineering",
+  "name": "Nova-Tech"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "novatechc1",
+  "id": "jazzhr:novatechc1",
+  "name": "NovaTech Automation"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "obsidian",
+  "id": "jazzhr:obsidian",
+  "name": "Obsidian Entertainment"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "openroadmedia",
+  "id": "jazzhr:openroadmedia",
+  "name": "Open Road Integrated Media"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "mogo",
+  "id": "jazzhr:mogo",
+  "name": "Orion Digital"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "ovhus",
+  "id": "jazzhr:ovhus",
+  "name": "OVH"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "pathlabs",
+  "id": "jazzhr:pathlabs",
+  "name": "Pathlabs"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "peaktwentyone",
+  "id": "jazzhr:peaktwentyone",
+  "name": "Peak 21"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "pegatrontechnologiesllc",
+  "id": "jazzhr:pegatrontechnologiesllc",
+  "name": "Pegatron Technologies LLC"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "perspectivetherapeutics",
+  "id": "jazzhr:perspectivetherapeutics",
+  "name": "Perspective Therapeutics"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "petersontechnologies",
+  "id": "jazzhr:petersontechnologies",
+  "name": "Peterson Technologies"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "phase2",
+  "id": "jazzhr:phase2",
+  "name": "Phase 2"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "pointblueconservationscience",
+  "id": "jazzhr:pointblueconservationscience",
+  "name": "Point Blue Conservation Science"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "poncaworks",
+  "id": "jazzhr:poncaworks",
+  "name": "Ponca City Development Authority"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "prospectequities",
+  "id": "jazzhr:prospectequities",
+  "name": "Prospect Equities"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "protechgroup",
+  "id": "jazzhr:protechgroup",
+  "name": "Protech Group"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "quantumsignalai",
+  "id": "jazzhr:quantumsignalai",
+  "name": "Quantum Signal AI"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "rrhrsolutions",
+  "id": "jazzhr:rrhrsolutions",
+  "name": "R&R Human Resources Solutions"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "ragleinc",
+  "id": "jazzhr:ragleinc",
+  "name": "Ragle Inc"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "rantecpowersystemsinc",
+  "id": "jazzhr:rantecpowersystemsinc",
+  "name": "Rantec Power Systems Inc."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "redarchsolutions",
+  "id": "jazzhr:redarchsolutions",
+  "name": "Red Arch Solutions"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "redhawktechnologies",
+  "id": "jazzhr:redhawktechnologies",
+  "name": "Red Hawk Technologies"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "resourcedatainc",
+  "id": "jazzhr:resourcedatainc",
+  "name": "Resource Data"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "richmondnationalservices",
+  "id": "jazzhr:richmondnationalservices",
+  "name": "Richmond National"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "rinconconsultants",
+  "id": "jazzhr:rinconconsultants",
+  "name": "Rincon Consultants, Inc"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "rjleegroupinc",
+  "id": "jazzhr:rjleegroupinc",
+  "name": "RJ Lee Group"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "rodanenergysolutionsinc",
+  "id": "jazzhr:rodanenergysolutionsinc",
+  "name": "Rodan Energy Solutions Inc."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "roush",
+  "id": "jazzhr:roush",
+  "name": "ROUSH"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "rpigroup",
+  "id": "jazzhr:rpigroup",
+  "name": "RPI Group Inc"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "setofx",
+  "id": "jazzhr:setofx",
+  "name": "Set of X"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "sherwooddesignengineers",
+  "id": "jazzhr:sherwooddesignengineers",
+  "name": "Sherwood Design Engineers"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "shopline",
+  "id": "jazzhr:shopline",
+  "name": "SHOPLINE"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "sigmadesign",
+  "id": "jazzhr:sigmadesign",
+  "name": "Sigma Design"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "simisinc",
+  "id": "jazzhr:simisinc",
+  "name": "SimIS"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "smartodds",
+  "id": "jazzhr:smartodds",
+  "name": "Smartodds"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "solvarus",
+  "id": "jazzhr:solvarus",
+  "name": "Solvarus"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "southernmississippitradingllc",
+  "id": "jazzhr:southernmississippitradingllc",
+  "name": "Southern Mississippi Trading"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "southernstatesllc",
+  "id": "jazzhr:southernstatesllc",
+  "name": "Southern States, LLC"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "spacedynamicslaboratory",
+  "id": "jazzhr:spacedynamicslaboratory",
+  "name": "Space Dynamics Laboratory"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "specialisterne",
+  "id": "jazzhr:specialisterne",
+  "name": "Specialisterne"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "spherixglobalinsights",
+  "id": "jazzhr:spherixglobalinsights",
+  "name": "SPHERIX GLOBAL INSIGHTS US INC"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "sportsinfosolutions1",
+  "id": "jazzhr:sportsinfosolutions1",
+  "name": "Sports Info Solutions"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "stellarscience",
+  "id": "jazzhr:stellarscience",
+  "name": "Stellar Science"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "sunbirdsoftwareinc",
+  "id": "jazzhr:sunbirdsoftwareinc",
+  "name": "Sunbird Software Inc."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "swjtechnology",
+  "id": "jazzhr:swjtechnology",
+  "name": "SWJ TECHNOLOGY"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "synecsolu",
+  "id": "jazzhr:synecsolu",
+  "name": "Synectic Solutions"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "tampainternationalforestproductsllc",
+  "id": "jazzhr:tampainternationalforestproductsllc",
+  "name": "Tampa International Forest Products"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "tapengineering",
+  "id": "jazzhr:tapengineering",
+  "name": "TAP Engineering"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "taranawireless",
+  "id": "jazzhr:taranawireless",
+  "name": "Tarana Wireless"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "targray",
+  "id": "jazzhr:targray",
+  "name": "Targray"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "techinsights",
+  "id": "jazzhr:techinsights",
+  "name": "TechInsights"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "techstrasolutions",
+  "id": "jazzhr:techstrasolutions",
+  "name": "Techstra Solutions"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "archetypestrategy",
+  "id": "jazzhr:archetypestrategy",
+  "name": "The Archetype Strategy"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "thecarycompany",
+  "id": "jazzhr:thecarycompany",
+  "name": "The Cary Company"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "newventurefund",
+  "id": "jazzhr:newventurefund",
+  "name": "The Hub Project"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "tmsinternationalrawmaterialsandoptmization",
+  "id": "jazzhr:tmsinternationalrawmaterialsandoptmization",
+  "name": "TMS International"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "taec",
+  "id": "jazzhr:taec",
+  "name": "Toshiba America Electronic Components"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "trofholztechnologies",
+  "id": "jazzhr:trofholztechnologies",
+  "name": "Trofholz Technologies"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "truckcabmanufacturersinc",
+  "id": "jazzhr:truckcabmanufacturersinc",
+  "name": "Truck Cab Manufacturers, Inc."
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "truckingpeople",
+  "id": "jazzhr:truckingpeople",
+  "name": "TRUCKING PEOPLE"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "karman",
+  "id": "jazzhr:karman",
+  "name": "Utilidata"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "validity",
+  "id": "jazzhr:validity",
+  "name": "Validity"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "valitanallc",
+  "id": "jazzhr:valitanallc",
+  "name": "Valitana"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "valnetconcept",
+  "id": "jazzhr:valnetconcept",
+  "name": "Valnet Freelance"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "vantagemedtech",
+  "id": "jazzhr:vantagemedtech",
+  "name": "Vantage MedTech"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "versa",
+  "id": "jazzhr:versa",
+  "name": "VersaDesk"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "vikingforestproductsllc",
+  "id": "jazzhr:vikingforestproductsllc",
+  "name": "Viking Forest Products"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "virtualtechnologygroupllc",
+  "id": "jazzhr:virtualtechnologygroupllc",
+  "name": "Virtual Technologies Group"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "vivsofttechnologiesfa",
+  "id": "jazzhr:vivsofttechnologiesfa",
+  "name": "VivSoft Technologies"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "fxcareers",
+  "id": "jazzhr:fxcareers",
+  "name": "WebFX"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "wellhealthtechnologiescorp",
+  "id": "jazzhr:wellhealthtechnologiescorp",
+  "name": "WELLSTAR Technologies"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "wgnstar",
+  "id": "jazzhr:wgnstar",
+  "name": "WGNSTAR"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "wmeexpress",
+  "id": "jazzhr:wmeexpress",
+  "name": "WME Express"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "wonderbotz",
+  "id": "jazzhr:wonderbotz",
+  "name": "WonderBotz"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "wyetech",
+  "id": "jazzhr:wyetech",
+  "name": "Wyetech"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "xtscareers",
+  "id": "jazzhr:xtscareers",
+  "name": "Xcellent Technology Solutions"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "zgfarchitects",
+  "id": "jazzhr:zgfarchitects",
+  "name": "ZGF Architects"
+ },
+ {
+  "ats": "jazzhr",
+  "slug": "zotecpartners",
+  "id": "jazzhr:zotecpartners",
+  "name": "Zotec Partners"
+ },
+ {
   "ats": "jobvite",
   "slug": "aarete",
   "id": "jobvite:aarete",
@@ -53048,7 +54426,483 @@
  },
  {
   "ats": "oracle",
-  "id": "oracle:jpmorgan",
+  "host": "ebwg.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:ebwg/CX",
+  "name": "ACI Worldwide"
+ },
+ {
+  "ats": "oracle",
+  "host": "eczy.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:eczy/CX_1",
+  "name": "Acosta Group"
+ },
+ {
+  "ats": "oracle",
+  "host": "ehtl.fa.us6.oraclecloud.com",
+  "site": "CX_2",
+  "id": "oracle:ehtl/CX_2",
+  "name": "ADI Global Distribution"
+ },
+ {
+  "ats": "oracle",
+  "host": "ecvz.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ecvz/CX_1",
+  "name": "Adventist Health"
+ },
+ {
+  "ats": "oracle",
+  "host": "eofd.fa.us6.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:eofd/CX_1001",
+  "name": "Albertsons"
+ },
+ {
+  "ats": "oracle",
+  "host": "hbbq.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hbbq/CX_1",
+  "name": "American Bureau of Shipping"
+ },
+ {
+  "ats": "oracle",
+  "host": "egug.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:egug/CX_1",
+  "name": "American Express"
+ },
+ {
+  "ats": "oracle",
+  "host": "ebcs.fa.em2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ebcs/CX_1",
+  "name": "Arcadis"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdnn.fa.us6.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:hdnn/CX",
+  "name": "Arconic"
+ },
+ {
+  "ats": "oracle",
+  "host": "eezy.fa.ca2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:eezy/CX",
+  "name": "ATCO"
+ },
+ {
+  "ats": "oracle",
+  "host": "erqh.fa.us2.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:erqh/CX_1001",
+  "name": "Atlantic Health System"
+ },
+ {
+  "ats": "oracle",
+  "host": "egud.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:egud/CX_1",
+  "name": "AutoZone"
+ },
+ {
+  "ats": "oracle",
+  "host": "eoje.fa.us2.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:eoje/CX_1001",
+  "name": "Black Box"
+ },
+ {
+  "ats": "oracle",
+  "host": "ejko.fa.us2.oraclecloud.com",
+  "site": "CX_3",
+  "id": "oracle:ejko/CX_3",
+  "name": "Blue Cross Blue Shield of Michigan"
+ },
+ {
+  "ats": "oracle",
+  "host": "ecge.fa.us2.oraclecloud.com",
+  "site": "CX_1003",
+  "id": "oracle:ecge/CX_1003",
+  "name": "Blue Shield of California"
+ },
+ {
+  "ats": "oracle",
+  "host": "eofe.fa.us2.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:eofe/CX_1001",
+  "name": "BNY"
+ },
+ {
+  "ats": "oracle",
+  "host": "edxn.fa.us2.oraclecloud.com",
+  "site": "CX_5001",
+  "id": "oracle:edxn/CX_5001",
+  "name": "Boston Properties"
+ },
+ {
+  "ats": "oracle",
+  "host": "edmn.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:edmn/CX_1",
+  "name": "Caesars Entertainment"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdow.fa.us6.oraclecloud.com",
+  "site": "CX_1003",
+  "id": "oracle:hdow/CX_1003",
+  "name": "Cantor Fitzgerald"
+ },
+ {
+  "ats": "oracle",
+  "host": "ekiz.fa.em2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:ekiz/CX",
+  "name": "Carmeuse"
+ },
+ {
+  "ats": "oracle",
+  "host": "eicl.fa.em5.oraclecloud.com",
+  "site": "CORP",
+  "id": "oracle:eicl/CORP",
+  "name": "Carnival Corporation"
+ },
+ {
+  "ats": "oracle",
+  "host": "ebhu.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:ebhu/CX",
+  "name": "Cetera Financial Group"
+ },
+ {
+  "ats": "oracle",
+  "host": "hcgn.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hcgn/CX_1",
+  "name": "Citizens Financial Group"
+ },
+ {
+  "ats": "oracle",
+  "host": "elvp.fa.us2.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:elvp/CX_1001",
+  "name": "City of Greeley"
+ },
+ {
+  "ats": "oracle",
+  "host": "epyc.fa.us2.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:epyc/CX_1001",
+  "name": "Clean Harbors"
+ },
+ {
+  "ats": "oracle",
+  "host": "hcwp.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hcwp/CX_1",
+  "name": "Coherent"
+ },
+ {
+  "ats": "oracle",
+  "host": "egua.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:egua/CX_1",
+  "name": "Conduent"
+ },
+ {
+  "ats": "oracle",
+  "host": "ejcu.fa.us6.oraclecloud.com",
+  "site": "CX_1033",
+  "id": "oracle:ejcu/CX_1033",
+  "name": "Consolidated Edison"
+ },
+ {
+  "ats": "oracle",
+  "host": "hcjy.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hcjy/CX_1",
+  "name": "Cooper Companies"
+ },
+ {
+  "ats": "oracle",
+  "host": "edix.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:edix/CX_1",
+  "name": "Corsair"
+ },
+ {
+  "ats": "oracle",
+  "host": "hczw.fa.us2.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:hczw/CX_1001",
+  "name": "CSC"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdks.fa.ca2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hdks/CX_1",
+  "name": "Definity Financial"
+ },
+ {
+  "ats": "oracle",
+  "host": "ertd.fa.us2.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:ertd/CX_1001",
+  "name": "DeKalb County"
+ },
+ {
+  "ats": "oracle",
+  "id": "oracle:iawmqy/careers",
+  "name": "Dell Technologies",
+  "host": "iawmqy.fa.ocs.oraclecloud.com",
+  "site": "careers"
+ },
+ {
+  "ats": "oracle",
+  "host": "hcwt.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:hcwt/CX",
+  "name": "Denso"
+ },
+ {
+  "ats": "oracle",
+  "host": "eeug.fa.us6.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:eeug/CX",
+  "name": "Diebold Nixdorf"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdep.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:hdep/CX",
+  "name": "Digital Realty"
+ },
+ {
+  "ats": "oracle",
+  "host": "ecyq.fa.em2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ecyq/CX_1",
+  "name": "DNV"
+ },
+ {
+  "ats": "oracle",
+  "host": "ehpv.fa.em2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ehpv/CX_1",
+  "name": "DP World"
+ },
+ {
+  "ats": "oracle",
+  "host": "ebxr.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ebxr/CX_1",
+  "name": "DTCC"
+ },
+ {
+  "ats": "oracle",
+  "host": "gka.fa.us1.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:gka/CX",
+  "name": "Eastern Bank"
+ },
+ {
+  "ats": "oracle",
+  "host": "ejko.fa.us2.oraclecloud.com",
+  "site": "CX_5",
+  "id": "oracle:ejko/CX_5",
+  "name": "Emergent Holdings"
+ },
+ {
+  "ats": "oracle",
+  "host": "ejko.fa.us2.oraclecloud.com",
+  "site": "CX_2",
+  "id": "oracle:ejko/CX_2",
+  "name": "Emergent Holdings"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdjq.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hdjq/CX_1",
+  "name": "Emerson Electric"
+ },
+ {
+  "ats": "oracle",
+  "host": "ecer.fa.em2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ecer/CX_1",
+  "name": "England Rugby"
+ },
+ {
+  "ats": "oracle",
+  "host": "elcn.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:elcn/CX",
+  "name": "EXP"
+ },
+ {
+  "ats": "oracle",
+  "host": "ekmu.fa.em3.oraclecloud.com",
+  "site": "CX_6009",
+  "id": "oracle:ekmu/CX_6009",
+  "name": "Fife Council"
+ },
+ {
+  "ats": "oracle",
+  "host": "efds.fa.em5.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:efds/CX_1",
+  "name": "Ford Motor Company"
+ },
+ {
+  "ats": "oracle",
+  "host": "edel.fa.us2.oraclecloud.com",
+  "site": "CX_2001",
+  "id": "oracle:edel/CX_2001",
+  "name": "Fortinet"
+ },
+ {
+  "ats": "oracle",
+  "host": "ejta.fa.us6.oraclecloud.com",
+  "site": "CX_2001",
+  "id": "oracle:ejta/CX_2001",
+  "name": "Fortive"
+ },
+ {
+  "ats": "oracle",
+  "host": "edqv.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:edqv/CX",
+  "name": "GCI"
+ },
+ {
+  "ats": "oracle",
+  "host": "ejov.fa.ca2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:ejov/CX",
+  "name": "GHD"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdpc.fa.us2.oraclecloud.com",
+  "site": "LateralHiring",
+  "id": "oracle:hdpc/LateralHiring",
+  "name": "Goldman Sachs"
+ },
+ {
+  "ats": "oracle",
+  "host": "ehzq.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ehzq/CX_1",
+  "name": "Grant Thornton"
+ },
+ {
+  "ats": "oracle",
+  "host": "eexs.fa.us2.oraclecloud.com",
+  "site": "GreenwoodVillageSouth",
+  "id": "oracle:eexs/GreenwoodVillageSouth",
+  "name": "Greenwood Village South"
+ },
+ {
+  "ats": "oracle",
+  "host": "eevd.fa.us6.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:eevd/CX_1",
+  "name": "Hearst"
+ },
+ {
+  "ats": "oracle",
+  "host": "encd.fa.em3.oraclecloud.com",
+  "site": "CX_6005",
+  "id": "oracle:encd/CX_6005",
+  "name": "Heathrow"
+ },
+ {
+  "ats": "oracle",
+  "host": "efet.fa.us2.oraclecloud.com",
+  "site": "CX_1009",
+  "id": "oracle:efet/CX_1009",
+  "name": "Hilton Worldwide"
+ },
+ {
+  "ats": "oracle",
+  "host": "efsp.fa.us6.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:efsp/CX",
+  "name": "Hoffman Construction"
+ },
+ {
+  "ats": "oracle",
+  "host": "ebwb.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:ebwb/CX",
+  "name": "Hologic"
+ },
+ {
+  "ats": "oracle",
+  "host": "ibqbjb.fa.ocs.oraclecloud.com",
+  "site": "Honeywell",
+  "id": "oracle:ibqbjb/Honeywell",
+  "name": "Honeywell"
+ },
+ {
+  "ats": "oracle",
+  "host": "icfcjb.fa.ocs.oraclecloud.com",
+  "site": "Aerospace",
+  "id": "oracle:icfcjb/Aerospace",
+  "name": "Honeywell Aerospace"
+ },
+ {
+  "ats": "oracle",
+  "host": "ekkh.fa.us2.oraclecloud.com",
+  "site": "CX_2002",
+  "id": "oracle:ekkh/CX_2002",
+  "name": "Hormel Foods"
+ },
+ {
+  "ats": "oracle",
+  "host": "ibqbjb.fa.ocs.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ibqbjb/CX_1",
+  "name": "ibqbjb.fa.ocs.oraclecloud.com"
+ },
+ {
+  "ats": "oracle",
+  "host": "elar.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:elar/CX_1",
+  "name": "Inova"
+ },
+ {
+  "ats": "oracle",
+  "host": "ertr.fa.us2.oraclecloud.com",
+  "site": "CX_3001",
+  "id": "oracle:ertr/CX_3001",
+  "name": "INTEGRIS Health"
+ },
+ {
+  "ats": "oracle",
+  "host": "hcog.fa.em2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hcog/CX_1",
+  "name": "Intertek"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdid.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hdid/CX_1",
+  "name": "Jefferies"
+ },
+ {
+  "ats": "oracle",
+  "id": "oracle:jpmc/CX_1001",
   "name": "JPMorgan Chase",
   "host": "jpmc.fa.oraclecloud.com",
   "site": "CX_1001",
@@ -53056,17 +54910,1602 @@
  },
  {
   "ats": "oracle",
-  "id": "oracle:oracle",
-  "name": "Oracle",
-  "host": "eeho.fa.us2.oraclecloud.com",
-  "site": "jobsearch"
+  "host": "hcxs.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hcxs/CX_1",
+  "name": "Kroll"
  },
  {
   "ats": "oracle",
-  "id": "oracle:ti",
+  "host": "etyy.fa.ap2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:etyy/CX_1",
+  "name": "Kulicke & Soffa"
+ },
+ {
+  "ats": "oracle",
+  "host": "icbpjb.fa.ocs.oraclecloud.com",
+  "site": "LazardProfessionalCareers",
+  "id": "oracle:icbpjb/LazardProfessionalCareers",
+  "name": "Lazard"
+ },
+ {
+  "ats": "oracle",
+  "host": "iadugs.fa.ocs.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:iadugs/CX_1001",
+  "name": "Legrand"
+ },
+ {
+  "ats": "oracle",
+  "host": "ebwh.fa.us2.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:ebwh/CX_1001",
+  "name": "Macy's"
+ },
+ {
+  "ats": "oracle",
+  "host": "ejwl.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:ejwl/CX",
+  "name": "Marriott International"
+ },
+ {
+  "ats": "oracle",
+  "host": "egcu.fa.us6.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:egcu/CX",
+  "name": "Masimo"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdpn.fa.us6.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hdpn/CX_1",
+  "name": "Mauser Packaging Solutions"
+ },
+ {
+  "ats": "oracle",
+  "host": "ebxs.fa.us2.oraclecloud.com",
+  "site": "CX_2",
+  "id": "oracle:ebxs/CX_2",
+  "name": "Michael Baker International"
+ },
+ {
+  "ats": "oracle",
+  "host": "hcor.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hcor/CX_1",
+  "name": "Midmark"
+ },
+ {
+  "ats": "oracle",
+  "host": "hckd.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hckd/CX_1",
+  "name": "Molina Healthcare"
+ },
+ {
+  "ats": "oracle",
+  "host": "hcmn.fa.ap1.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:hcmn/CX_1001",
+  "name": "MUFG"
+ },
+ {
+  "ats": "oracle",
+  "host": "ewij.fa.us8.oraclecloud.com",
+  "site": "CX_2",
+  "id": "oracle:ewij/CX_2",
+  "name": "Nevada National Security Site"
+ },
+ {
+  "ats": "oracle",
+  "host": "elyq.fa.em3.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:elyq/CX",
+  "name": "Newham"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdow.fa.us6.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:hdow/CX_1001",
+  "name": "Newmark Group"
+ },
+ {
+  "ats": "oracle",
+  "host": "eppr.fa.us2.oraclecloud.com",
+  "site": "CX_2",
+  "id": "oracle:eppr/CX_2",
+  "name": "Northwell Health"
+ },
+ {
+  "ats": "oracle",
+  "host": "egay.fa.us6.oraclecloud.com",
+  "site": "CX_4001",
+  "id": "oracle:egay/CX_4001",
+  "name": "NOV"
+ },
+ {
+  "ats": "oracle",
+  "host": "elrj.fa.us2.oraclecloud.com",
+  "site": "CX_9001",
+  "id": "oracle:elrj/CX_9001",
+  "name": "Omnicell"
+ },
+ {
+  "ats": "oracle",
+  "host": "hctz.fa.us2.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:hctz/CX_1001",
+  "name": "onsemi"
+ },
+ {
+  "ats": "oracle",
+  "host": "eeho.fa.us2.oraclecloud.com",
+  "site": "CX_45001",
+  "id": "oracle:eeho/CX_45001",
+  "name": "Oracle"
+ },
+ {
+  "ats": "oracle",
+  "host": "hccz.fa.em3.oraclecloud.com",
+  "site": "CX_2",
+  "id": "oracle:hccz/CX_2",
+  "name": "Pearson"
+ },
+ {
+  "ats": "oracle",
+  "host": "ebgj.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ebgj/CX_1",
+  "name": "Pella"
+ },
+ {
+  "ats": "oracle",
+  "host": "ekcf.fa.us6.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ekcf/CX_1",
+  "name": "Powell"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdox.fa.us6.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hdox/CX_1",
+  "name": "Quest Diagnostics"
+ },
+ {
+  "ats": "oracle",
+  "host": "ibwujb.fa.ocs.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:ibwujb/CX_1001",
+  "name": "Ralliant"
+ },
+ {
+  "ats": "oracle",
+  "host": "ehtl.fa.us6.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:ehtl/CX",
+  "name": "Resideo"
+ },
+ {
+  "ats": "oracle",
+  "host": "hcqq.fa.us2.oraclecloud.com",
+  "site": "CX_5004",
+  "id": "oracle:hcqq/CX_5004",
+  "name": "RH"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdde.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:hdde/CX",
+  "name": "Rheem"
+ },
+ {
+  "ats": "oracle",
+  "host": "emdz.fa.us2.oraclecloud.com",
+  "site": "CX_2001",
+  "id": "oracle:emdz/CX_2001",
+  "name": "Rice University"
+ },
+ {
+  "ats": "oracle",
+  "host": "ejia.fa.us6.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:ejia/CX_1001",
+  "name": "S&C Electric Company"
+ },
+ {
+  "ats": "oracle",
+  "host": "eihu.fa.us8.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:eihu/CX",
+  "name": "SAIC"
+ },
+ {
+  "ats": "oracle",
+  "host": "ekkf.fa.em2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:ekkf/CX",
+  "name": "Samsonite"
+ },
+ {
+  "ats": "oracle",
+  "host": "ewvl.fa.us8.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ewvl/CX_1",
+  "name": "Savannah River National Laboratory"
+ },
+ {
+  "ats": "oracle",
+  "host": "ekbq.fa.em2.oraclecloud.com",
+  "site": "CX_2",
+  "id": "oracle:ekbq/CX_2",
+  "name": "Schroders"
+ },
+ {
+  "ats": "oracle",
+  "host": "hckz.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hckz/CX_1",
+  "name": "Seaspan"
+ },
+ {
+  "ats": "oracle",
+  "host": "ejhp.fa.us6.oraclecloud.com",
+  "site": "CX_2",
+  "id": "oracle:ejhp/CX_2",
+  "name": "Sherwin-Williams"
+ },
+ {
+  "ats": "oracle",
+  "host": "edyy.fa.us2.oraclecloud.com",
+  "site": "CX_2002",
+  "id": "oracle:edyy/CX_2002",
+  "name": "Sinclair"
+ },
+ {
+  "ats": "oracle",
+  "host": "eodq.fa.us6.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:eodq/CX",
+  "name": "Skidmore College"
+ },
+ {
+  "ats": "oracle",
+  "host": "emje.fa.us6.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:emje/CX_1001",
+  "name": "Southern Company"
+ },
+ {
+  "ats": "oracle",
+  "host": "cva.fa.us1.oraclecloud.com",
+  "site": "CX_3",
+  "id": "oracle:cva/CX_3",
+  "name": "Standard Aero"
+ },
+ {
+  "ats": "oracle",
+  "host": "hdhl.fa.us6.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:hdhl/CX_1",
+  "name": "Stantec"
+ },
+ {
+  "ats": "oracle",
+  "host": "hcal.fa.us2.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:hcal/CX_1001",
+  "name": "Subaru"
+ },
+ {
+  "ats": "oracle",
+  "host": "eoce.fa.em3.oraclecloud.com",
+  "site": "CX_1004",
+  "id": "oracle:eoce/CX_1004",
+  "name": "Suffolk County"
+ },
+ {
+  "ats": "oracle",
+  "host": "eewl.fa.us6.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:eewl/CX",
+  "name": "Sundt"
+ },
+ {
+  "ats": "oracle",
+  "id": "oracle:edbz/CX",
   "name": "Texas Instruments",
   "host": "edbz.fa.us2.oraclecloud.com",
   "site": "CX"
+ },
+ {
+  "ats": "oracle",
+  "host": "egsd.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:egsd/CX",
+  "name": "The State Bar of California"
+ },
+ {
+  "ats": "oracle",
+  "host": "elxw.fa.em3.oraclecloud.com",
+  "site": "CX_1001",
+  "id": "oracle:elxw/CX_1001",
+  "name": "The University of Edinburgh"
+ },
+ {
+  "ats": "oracle",
+  "host": "eljs.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:eljs/CX",
+  "name": "Tiffany & Co."
+ },
+ {
+  "ats": "oracle",
+  "host": "ecnf.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:ecnf/CX",
+  "name": "Tradeweb"
+ },
+ {
+  "ats": "oracle",
+  "host": "iaziqy.fa.ocs.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:iaziqy/CX_1",
+  "name": "Uber"
+ },
+ {
+  "ats": "oracle",
+  "host": "iazuqy.fa.ocs.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:iazuqy/CX_1",
+  "name": "UCSF"
+ },
+ {
+  "ats": "oracle",
+  "host": "eeik.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:eeik/CX_1",
+  "name": "University of Wyoming"
+ },
+ {
+  "ats": "oracle",
+  "host": "eimy.fa.us6.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:eimy/CX_1",
+  "name": "UW Health"
+ },
+ {
+  "ats": "oracle",
+  "host": "ecsr.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ecsr/CX_1",
+  "name": "Vanderbilt University"
+ },
+ {
+  "ats": "oracle",
+  "host": "egup.fa.us2.oraclecloud.com",
+  "site": "CX",
+  "id": "oracle:egup/CX",
+  "name": "Vertiv"
+ },
+ {
+  "ats": "oracle",
+  "host": "ejrz.fa.us2.oraclecloud.com",
+  "site": "CX_5001",
+  "id": "oracle:ejrz/CX_5001",
+  "name": "VITAS Healthcare"
+ },
+ {
+  "ats": "oracle",
+  "host": "emcm.fa.us2.oraclecloud.com",
+  "site": "WMCareers",
+  "id": "oracle:emcm/WMCareers",
+  "name": "Waste Management"
+ },
+ {
+  "ats": "oracle",
+  "host": "emqz.fa.us2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:emqz/CX_1",
+  "name": "Wayne County"
+ },
+ {
+  "ats": "oracle",
+  "host": "ehac.fa.us6.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ehac/CX_1",
+  "name": "Williams-Sonoma"
+ },
+ {
+  "ats": "oracle",
+  "host": "iaxmqy.fa.ocs.oraclecloud.com",
+  "site": "Wingstop",
+  "id": "oracle:iaxmqy/Wingstop",
+  "name": "Wingstop Restaurants"
+ },
+ {
+  "ats": "oracle",
+  "host": "ehif.fa.em2.oraclecloud.com",
+  "site": "CX_1",
+  "id": "oracle:ehif/CX_1",
+  "name": "Wood"
+ },
+ {
+  "ats": "oracle",
+  "host": "emit.fa.ca3.oraclecloud.com",
+  "site": "CX_2001",
+  "id": "oracle:emit/CX_2001",
+  "name": "WSP"
+ },
+ {
+  "ats": "oracle",
+  "host": "eedu.fa.em3.oraclecloud.com",
+  "site": "CX_1003",
+  "id": "oracle:eedu/CX_1003",
+  "name": "WTW"
+ },
+ {
+  "ats": "recruitee",
+  "slug": "ballysintralotsa",
+  "id": "recruitee:ballysintralotsa",
+  "name": "Bally's Intralot"
+ },
+ {
+  "ats": "recruitee",
+  "slug": "constructivedialogue",
+  "id": "recruitee:constructivedialogue",
+  "name": "Constructive Dialogue Institute"
+ },
+ {
+  "ats": "recruitee",
+  "slug": "gemcorehealth",
+  "id": "recruitee:gemcorehealth",
+  "name": "Edwards Health Care Services"
+ },
+ {
+  "ats": "recruitee",
+  "slug": "guardify",
+  "id": "recruitee:guardify",
+  "name": "Guardify"
+ },
+ {
+  "ats": "recruitee",
+  "slug": "hardrockdigital",
+  "id": "recruitee:hardrockdigital",
+  "name": "Hard Rock Digital"
+ },
+ {
+  "ats": "recruitee",
+  "slug": "huaweicanada",
+  "id": "recruitee:huaweicanada",
+  "name": "Huawei"
+ },
+ {
+  "ats": "recruitee",
+  "slug": "natuvion",
+  "id": "recruitee:natuvion",
+  "name": "Natuvion"
+ },
+ {
+  "ats": "recruitee",
+  "slug": "pugpig",
+  "id": "recruitee:pugpig",
+  "name": "Pugpig"
+ },
+ {
+  "ats": "rippling",
+  "slug": "4ag",
+  "id": "rippling:4ag",
+  "name": "4AG Robotics"
+ },
+ {
+  "ats": "rippling",
+  "slug": "aalyria-careers",
+  "id": "rippling:aalyria-careers",
+  "name": "Aalyria"
+ },
+ {
+  "ats": "rippling",
+  "slug": "acretrader-jobs",
+  "id": "rippling:acretrader-jobs",
+  "name": "AcreTrader"
+ },
+ {
+  "ats": "rippling",
+  "slug": "adelaide",
+  "id": "rippling:adelaide",
+  "name": "Adelaide Metrics"
+ },
+ {
+  "ats": "rippling",
+  "slug": "advocate-technologies-inc",
+  "id": "rippling:advocate-technologies-inc",
+  "name": "Advocate Technologies Inc."
+ },
+ {
+  "ats": "rippling",
+  "slug": "agilitypr",
+  "id": "rippling:agilitypr",
+  "name": "Agility PR Solutions"
+ },
+ {
+  "ats": "rippling",
+  "slug": "aapd-jobs",
+  "id": "rippling:aapd-jobs",
+  "name": "American Association of People With Disabilities"
+ },
+ {
+  "ats": "rippling",
+  "slug": "ampersand-biomedicines",
+  "id": "rippling:ampersand-biomedicines",
+  "name": "Ampersand"
+ },
+ {
+  "ats": "rippling",
+  "slug": "ampliwork-inc",
+  "id": "rippling:ampliwork-inc",
+  "name": "Ampliwork, Inc"
+ },
+ {
+  "ats": "rippling",
+  "slug": "ams",
+  "id": "rippling:ams",
+  "name": "AMS"
+ },
+ {
+  "ats": "rippling",
+  "slug": "analog-bits-inc",
+  "id": "rippling:analog-bits-inc",
+  "name": "Analog Bits"
+ },
+ {
+  "ats": "rippling",
+  "slug": "anthony-sylvan-pools",
+  "id": "rippling:anthony-sylvan-pools",
+  "name": "Anthony & Sylvan Pools"
+ },
+ {
+  "ats": "rippling",
+  "slug": "apexanalytix-careers",
+  "id": "rippling:apexanalytix-careers",
+  "name": "APEX Analytix"
+ },
+ {
+  "ats": "rippling",
+  "slug": "ascentt",
+  "id": "rippling:ascentt",
+  "name": "Ascentt"
+ },
+ {
+  "ats": "rippling",
+  "slug": "atlas-data-storage",
+  "id": "rippling:atlas-data-storage",
+  "name": "Atlas Data Storage"
+ },
+ {
+  "ats": "rippling",
+  "slug": "barrys-careers",
+  "id": "rippling:barrys-careers",
+  "name": "Barry's"
+ },
+ {
+  "ats": "rippling",
+  "slug": "bloomgrowth",
+  "id": "rippling:bloomgrowth",
+  "name": "Bloom Growth"
+ },
+ {
+  "ats": "rippling",
+  "slug": "blue-robotics",
+  "id": "rippling:blue-robotics",
+  "name": "Blue Robotics"
+ },
+ {
+  "ats": "rippling",
+  "slug": "bonsairoboticsmain",
+  "id": "rippling:bonsairoboticsmain",
+  "name": "Bonsai Robotics"
+ },
+ {
+  "ats": "rippling",
+  "slug": "boom-supersonic",
+  "id": "rippling:boom-supersonic",
+  "name": "Boom Supersonic"
+ },
+ {
+  "ats": "rippling",
+  "slug": "bound",
+  "id": "rippling:bound",
+  "name": "Bound"
+ },
+ {
+  "ats": "rippling",
+  "slug": "briowt",
+  "id": "rippling:briowt",
+  "name": "Brio Water Technology"
+ },
+ {
+  "ats": "rippling",
+  "slug": "buxtoncocareers",
+  "id": "rippling:buxtoncocareers",
+  "name": "Buxton"
+ },
+ {
+  "ats": "rippling",
+  "slug": "camlin-careers",
+  "id": "rippling:camlin-careers",
+  "name": "Camlin"
+ },
+ {
+  "ats": "rippling",
+  "slug": "canada-rocket-company",
+  "id": "rippling:canada-rocket-company",
+  "name": "Canada Rocket Company"
+ },
+ {
+  "ats": "rippling",
+  "slug": "capacity",
+  "id": "rippling:capacity",
+  "name": "Capacity"
+ },
+ {
+  "ats": "rippling",
+  "slug": "cardamom",
+  "id": "rippling:cardamom",
+  "name": "Cardamom Health"
+ },
+ {
+  "ats": "rippling",
+  "slug": "cintal",
+  "id": "rippling:cintal",
+  "name": "Cintal"
+ },
+ {
+  "ats": "rippling",
+  "slug": "citylogix",
+  "id": "rippling:citylogix",
+  "name": "Citylogix Inc."
+ },
+ {
+  "ats": "rippling",
+  "slug": "closinglock",
+  "id": "rippling:closinglock",
+  "name": "Closinglock"
+ },
+ {
+  "ats": "rippling",
+  "slug": "collieraerospace",
+  "id": "rippling:collieraerospace",
+  "name": "Collier Aerospace"
+ },
+ {
+  "ats": "rippling",
+  "slug": "colheli",
+  "id": "rippling:colheli",
+  "name": "Columbia Helicopters"
+ },
+ {
+  "ats": "rippling",
+  "slug": "cpi",
+  "id": "rippling:cpi",
+  "name": "Computational Physics"
+ },
+ {
+  "ats": "rippling",
+  "slug": "conceptplus",
+  "id": "rippling:conceptplus",
+  "name": "Concept Plus"
+ },
+ {
+  "ats": "rippling",
+  "slug": "cozey-internships",
+  "id": "rippling:cozey-internships",
+  "name": "Cozey"
+ },
+ {
+  "ats": "rippling",
+  "slug": "createmusicgroup",
+  "id": "rippling:createmusicgroup",
+  "name": "Create Music Group"
+ },
+ {
+  "ats": "rippling",
+  "slug": "critical-response-group",
+  "id": "rippling:critical-response-group",
+  "name": "Critical Response Group"
+ },
+ {
+  "ats": "rippling",
+  "slug": "cruiseplanners",
+  "id": "rippling:cruiseplanners",
+  "name": "Cruise Planners"
+ },
+ {
+  "ats": "rippling",
+  "slug": "cyngn",
+  "id": "rippling:cyngn",
+  "name": "Cyngyn"
+ },
+ {
+  "ats": "rippling",
+  "slug": "d-wave-quantum",
+  "id": "rippling:d-wave-quantum",
+  "name": "D-Wave Quantum"
+ },
+ {
+  "ats": "rippling",
+  "slug": "democratic-national-committee",
+  "id": "rippling:democratic-national-committee",
+  "name": "Democratic National Committee"
+ },
+ {
+  "ats": "rippling",
+  "slug": "denari",
+  "id": "rippling:denari",
+  "name": "Denari"
+ },
+ {
+  "ats": "rippling",
+  "slug": "dext-capital-llc",
+  "id": "rippling:dext-capital-llc",
+  "name": "Dext Capital"
+ },
+ {
+  "ats": "rippling",
+  "slug": "dgrsystems",
+  "id": "rippling:dgrsystems",
+  "name": "DGR Systems"
+ },
+ {
+  "ats": "rippling",
+  "slug": "dialogue-fr",
+  "id": "rippling:dialogue-fr",
+  "name": "Dialogue"
+ },
+ {
+  "ats": "rippling",
+  "slug": "dialogue-en",
+  "id": "rippling:dialogue-en",
+  "name": "Dialogue Health Technologies"
+ },
+ {
+  "ats": "rippling",
+  "slug": "careers-at-disco",
+  "id": "rippling:careers-at-disco",
+  "name": "Disco"
+ },
+ {
+  "ats": "rippling",
+  "slug": "dlb-associates",
+  "id": "rippling:dlb-associates",
+  "name": "DLB Associates"
+ },
+ {
+  "ats": "rippling",
+  "slug": "dlsengineering",
+  "id": "rippling:dlsengineering",
+  "name": "DLS Engineering Associates, Inc."
+ },
+ {
+  "ats": "rippling",
+  "slug": "door",
+  "id": "rippling:door",
+  "name": "DOOR"
+ },
+ {
+  "ats": "rippling",
+  "slug": "door-controls-usa",
+  "id": "rippling:door-controls-usa",
+  "name": "Door Controls"
+ },
+ {
+  "ats": "rippling",
+  "slug": "duku-ai",
+  "id": "rippling:duku-ai",
+  "name": "Duku AI"
+ },
+ {
+  "ats": "rippling",
+  "slug": "eagle-wireless",
+  "id": "rippling:eagle-wireless",
+  "name": "Eagle Wireless"
+ },
+ {
+  "ats": "rippling",
+  "slug": "ega-job-board",
+  "id": "rippling:ega-job-board",
+  "name": "Eastern Glass and Aluminum"
+ },
+ {
+  "ats": "rippling",
+  "slug": "edgehog-trading",
+  "id": "rippling:edgehog-trading",
+  "name": "Edgehog Trading"
+ },
+ {
+  "ats": "rippling",
+  "slug": "electrosonic-careers",
+  "id": "rippling:electrosonic-careers",
+  "name": "Electrosonic"
+ },
+ {
+  "ats": "rippling",
+  "slug": "elevationcapital",
+  "id": "rippling:elevationcapital",
+  "name": "Elevation Capital"
+ },
+ {
+  "ats": "rippling",
+  "slug": "empowerly",
+  "id": "rippling:empowerly",
+  "name": "Empowerly"
+ },
+ {
+  "ats": "rippling",
+  "slug": "encore-auctions",
+  "id": "rippling:encore-auctions",
+  "name": "Encore Auctions"
+ },
+ {
+  "ats": "rippling",
+  "slug": "energycap-external-career-page",
+  "id": "rippling:energycap-external-career-page",
+  "name": "EnergyCap"
+ },
+ {
+  "ats": "rippling",
+  "slug": "eridu-ai",
+  "id": "rippling:eridu-ai",
+  "name": "Eridu AI"
+ },
+ {
+  "ats": "rippling",
+  "slug": "eternal",
+  "id": "rippling:eternal",
+  "name": "eternal.ag"
+ },
+ {
+  "ats": "rippling",
+  "slug": "evgo-careers",
+  "id": "rippling:evgo-careers",
+  "name": "EVgo"
+ },
+ {
+  "ats": "rippling",
+  "slug": "exacare-inc",
+  "id": "rippling:exacare-inc",
+  "name": "exacare ai"
+ },
+ {
+  "ats": "rippling",
+  "slug": "etg",
+  "id": "rippling:etg",
+  "name": "Exploration Technology Corp."
+ },
+ {
+  "ats": "rippling",
+  "slug": "facereality",
+  "id": "rippling:facereality",
+  "name": "Face Reality"
+ },
+ {
+  "ats": "rippling",
+  "slug": "fieldpulse",
+  "id": "rippling:fieldpulse",
+  "name": "FieldPulse"
+ },
+ {
+  "ats": "rippling",
+  "slug": "external-job-board",
+  "id": "rippling:external-job-board",
+  "name": "FlexGen"
+ },
+ {
+  "ats": "rippling",
+  "slug": "fogsphere",
+  "id": "rippling:fogsphere",
+  "name": "Fogsphere"
+ },
+ {
+  "ats": "rippling",
+  "slug": "forterra",
+  "id": "rippling:forterra",
+  "name": "Forterra"
+ },
+ {
+  "ats": "rippling",
+  "slug": "foundation-robotics",
+  "id": "rippling:foundation-robotics",
+  "name": "Foundation"
+ },
+ {
+  "ats": "rippling",
+  "slug": "fragile",
+  "id": "rippling:fragile",
+  "name": "Fragile"
+ },
+ {
+  "ats": "rippling",
+  "slug": "framework",
+  "id": "rippling:framework",
+  "name": "Framework"
+ },
+ {
+  "ats": "rippling",
+  "slug": "free-market-health",
+  "id": "rippling:free-market-health",
+  "name": "Free Market Health"
+ },
+ {
+  "ats": "rippling",
+  "slug": "genlogs-corporation",
+  "id": "rippling:genlogs-corporation",
+  "name": "GenLogs"
+ },
+ {
+  "ats": "rippling",
+  "slug": "hearth-careers",
+  "id": "rippling:hearth-careers",
+  "name": "GetHearth.com"
+ },
+ {
+  "ats": "rippling",
+  "slug": "gitar-careers",
+  "id": "rippling:gitar-careers",
+  "name": "Gitar, Inc."
+ },
+ {
+  "ats": "rippling",
+  "slug": "glass-roots-construction-llc",
+  "id": "rippling:glass-roots-construction-llc",
+  "name": "Glass Roots Construction, LLC"
+ },
+ {
+  "ats": "rippling",
+  "slug": "gofishdigital",
+  "id": "rippling:gofishdigital",
+  "name": "Go Fish Digital"
+ },
+ {
+  "ats": "rippling",
+  "slug": "golden",
+  "id": "rippling:golden",
+  "name": "Golden Analytics"
+ },
+ {
+  "ats": "rippling",
+  "slug": "gournay-consulting",
+  "id": "rippling:gournay-consulting",
+  "name": "Gournay Consulting"
+ },
+ {
+  "ats": "rippling",
+  "slug": "greenlancer",
+  "id": "rippling:greenlancer",
+  "name": "GreenLancer"
+ },
+ {
+  "ats": "rippling",
+  "slug": "harness-careers",
+  "id": "rippling:harness-careers",
+  "name": "Harness"
+ },
+ {
+  "ats": "rippling",
+  "slug": "hunterstrategy",
+  "id": "rippling:hunterstrategy",
+  "name": "Hunter Strategy"
+ },
+ {
+  "ats": "rippling",
+  "slug": "inscipher-careers",
+  "id": "rippling:inscipher-careers",
+  "name": "InsCipher"
+ },
+ {
+  "ats": "rippling",
+  "slug": "intelliguard",
+  "id": "rippling:intelliguard",
+  "name": "Intelliguard"
+ },
+ {
+  "ats": "rippling",
+  "slug": "intersection",
+  "id": "rippling:intersection",
+  "name": "Intersection"
+ },
+ {
+  "ats": "rippling",
+  "slug": "ip-house",
+  "id": "rippling:ip-house",
+  "name": "IP House"
+ },
+ {
+  "ats": "rippling",
+  "slug": "jitsu",
+  "id": "rippling:jitsu",
+  "name": "Jitsu"
+ },
+ {
+  "ats": "rippling",
+  "slug": "journaltech",
+  "id": "rippling:journaltech",
+  "name": "Journal Technologies"
+ },
+ {
+  "ats": "rippling",
+  "slug": "kielo",
+  "id": "rippling:kielo",
+  "name": "Kielo Research"
+ },
+ {
+  "ats": "rippling",
+  "slug": "kraken-robotics-inc",
+  "id": "rippling:kraken-robotics-inc",
+  "name": "Kraken Robotics"
+ },
+ {
+  "ats": "rippling",
+  "slug": "legitscript-careers",
+  "id": "rippling:legitscript-careers",
+  "name": "Legit Script"
+ },
+ {
+  "ats": "rippling",
+  "slug": "les-olson-it",
+  "id": "rippling:les-olson-it",
+  "name": "Les Olson IT"
+ },
+ {
+  "ats": "rippling",
+  "slug": "lightguide",
+  "id": "rippling:lightguide",
+  "name": "LightGuide, Inc."
+ },
+ {
+  "ats": "rippling",
+  "slug": "linea-energy",
+  "id": "rippling:linea-energy",
+  "name": "Linea Energy"
+ },
+ {
+  "ats": "rippling",
+  "slug": "linenmaster",
+  "id": "rippling:linenmaster",
+  "name": "LinenMaster"
+ },
+ {
+  "ats": "rippling",
+  "slug": "logicbroker-inc",
+  "id": "rippling:logicbroker-inc",
+  "name": "Logicbroker, Inc."
+ },
+ {
+  "ats": "rippling",
+  "slug": "longevity-holdings",
+  "id": "rippling:longevity-holdings",
+  "name": "Longevity Holdings"
+ },
+ {
+  "ats": "rippling",
+  "slug": "longshot",
+  "id": "rippling:longshot",
+  "name": "Longshot Space Technologies"
+ },
+ {
+  "ats": "rippling",
+  "slug": "loop-careers",
+  "id": "rippling:loop-careers",
+  "name": "Loop"
+ },
+ {
+  "ats": "rippling",
+  "slug": "lynx-software-technologies",
+  "id": "rippling:lynx-software-technologies",
+  "name": "Lynx Software Technologies, Inc."
+ },
+ {
+  "ats": "rippling",
+  "slug": "lyte",
+  "id": "rippling:lyte",
+  "name": "Lyte AI"
+ },
+ {
+  "ats": "rippling",
+  "slug": "marcus-thomas-careers",
+  "id": "rippling:marcus-thomas-careers",
+  "name": "Marcus Thomas"
+ },
+ {
+  "ats": "rippling",
+  "slug": "memryx",
+  "id": "rippling:memryx",
+  "name": "MemryX"
+ },
+ {
+  "ats": "rippling",
+  "slug": "mei-employment",
+  "id": "rippling:mei-employment",
+  "name": "Middle East Institute"
+ },
+ {
+  "ats": "rippling",
+  "slug": "mile-marker",
+  "id": "rippling:mile-marker",
+  "name": "MILE MARKER"
+ },
+ {
+  "ats": "rippling",
+  "slug": "mindspan-institute",
+  "id": "rippling:mindspan-institute",
+  "name": "Mindspan Institute"
+ },
+ {
+  "ats": "rippling",
+  "slug": "greengas",
+  "id": "rippling:greengas",
+  "name": "Mobius Renewables"
+ },
+ {
+  "ats": "rippling",
+  "slug": "momentumcareers",
+  "id": "rippling:momentumcareers",
+  "name": "Momentum Engineering"
+ },
+ {
+  "ats": "rippling",
+  "slug": "moon",
+  "id": "rippling:moon",
+  "name": "Moon"
+ },
+ {
+  "ats": "rippling",
+  "slug": "msm",
+  "id": "rippling:msm",
+  "name": "MSM Inc."
+ },
+ {
+  "ats": "rippling",
+  "slug": "mytra",
+  "id": "rippling:mytra",
+  "name": "Mytra"
+ },
+ {
+  "ats": "rippling",
+  "slug": "nws",
+  "id": "rippling:nws",
+  "name": "National Water Services"
+ },
+ {
+  "ats": "rippling",
+  "slug": "naxo",
+  "id": "rippling:naxo",
+  "name": "NAXO"
+ },
+ {
+  "ats": "rippling",
+  "slug": "neosigma",
+  "id": "rippling:neosigma",
+  "name": "NeoSigma"
+ },
+ {
+  "ats": "rippling",
+  "slug": "nerdio-careers",
+  "id": "rippling:nerdio-careers",
+  "name": "Nerdio"
+ },
+ {
+  "ats": "rippling",
+  "slug": "fluidai-medical-careers",
+  "id": "rippling:fluidai-medical-careers",
+  "name": "NERv Technology Inc. D.B.A. FluidAI Medical"
+ },
+ {
+  "ats": "rippling",
+  "slug": "nesto",
+  "id": "rippling:nesto",
+  "name": "nesto"
+ },
+ {
+  "ats": "rippling",
+  "slug": "nestocloud",
+  "id": "rippling:nestocloud",
+  "name": "Nesto Cloud"
+ },
+ {
+  "ats": "rippling",
+  "slug": "neurospark",
+  "id": "rippling:neurospark",
+  "name": "NeuroSpark"
+ },
+ {
+  "ats": "rippling",
+  "slug": "north-cloud",
+  "id": "rippling:north-cloud",
+  "name": "North Cloud"
+ },
+ {
+  "ats": "rippling",
+  "slug": "noviam",
+  "id": "rippling:noviam",
+  "name": "Noviam Inc."
+ },
+ {
+  "ats": "rippling",
+  "slug": "nucleus-biologics-careers",
+  "id": "rippling:nucleus-biologics-careers",
+  "name": "Nucleus Biologics"
+ },
+ {
+  "ats": "rippling",
+  "slug": "octasic-inc",
+  "id": "rippling:octasic-inc",
+  "name": "Octasic"
+ },
+ {
+  "ats": "rippling",
+  "slug": "onware",
+  "id": "rippling:onware",
+  "name": "Onware"
+ },
+ {
+  "ats": "rippling",
+  "slug": "opiniion",
+  "id": "rippling:opiniion",
+  "name": "Opiniion"
+ },
+ {
+  "ats": "rippling",
+  "slug": "orderco",
+  "id": "rippling:orderco",
+  "name": "Order.co"
+ },
+ {
+  "ats": "rippling",
+  "slug": "overland-ai",
+  "id": "rippling:overland-ai",
+  "name": "Overland AI"
+ },
+ {
+  "ats": "rippling",
+  "slug": "oxbridge-health",
+  "id": "rippling:oxbridge-health",
+  "name": "Oxbridge Health"
+ },
+ {
+  "ats": "rippling",
+  "slug": "ozmocareers",
+  "id": "rippling:ozmocareers",
+  "name": "Ozmo"
+ },
+ {
+  "ats": "rippling",
+  "slug": "plmrcareers",
+  "id": "rippling:plmrcareers",
+  "name": "Palomar Holdings"
+ },
+ {
+  "ats": "rippling",
+  "slug": "pathos",
+  "id": "rippling:pathos",
+  "name": "Pathos"
+ },
+ {
+  "ats": "rippling",
+  "slug": "pcmi",
+  "id": "rippling:pcmi",
+  "name": "PCMI"
+ },
+ {
+  "ats": "rippling",
+  "slug": "peakhealth-ai",
+  "id": "rippling:peakhealth-ai",
+  "name": "Peakhealth AI Inc"
+ },
+ {
+  "ats": "rippling",
+  "slug": "pendulum-intelligence-jobs",
+  "id": "rippling:pendulum-intelligence-jobs",
+  "name": "Pendulum Intelligence"
+ },
+ {
+  "ats": "rippling",
+  "slug": "petfolk",
+  "id": "rippling:petfolk",
+  "name": "Petfolk"
+ },
+ {
+  "ats": "rippling",
+  "slug": "popstroke-job-board-1924",
+  "id": "rippling:popstroke-job-board-1924",
+  "name": "PopStroke Holdings LLC"
+ },
+ {
+  "ats": "rippling",
+  "slug": "positron",
+  "id": "rippling:positron",
+  "name": "Positron"
+ },
+ {
+  "ats": "rippling",
+  "slug": "potomac",
+  "id": "rippling:potomac",
+  "name": "Potomac"
+ },
+ {
+  "ats": "rippling",
+  "slug": "praos-smart-security",
+  "id": "rippling:praos-smart-security",
+  "name": "Praos Smart Security"
+ },
+ {
+  "ats": "rippling",
+  "slug": "proper-voltage",
+  "id": "rippling:proper-voltage",
+  "name": "Proper Voltage"
+ },
+ {
+  "ats": "rippling",
+  "slug": "purefacts_jobs",
+  "id": "rippling:purefacts_jobs",
+  "name": "PureFacts Financial Solutions"
+ },
+ {
+  "ats": "rippling",
+  "slug": "raptor-maps-inc",
+  "id": "rippling:raptor-maps-inc",
+  "name": "Raptor Maps"
+ },
+ {
+  "ats": "rippling",
+  "slug": "rev-robotics",
+  "id": "rippling:rev-robotics",
+  "name": "REV Robotics"
+ },
+ {
+  "ats": "rippling",
+  "slug": "reverb-careers",
+  "id": "rippling:reverb-careers",
+  "name": "Reverb"
+ },
+ {
+  "ats": "rippling",
+  "slug": "riot-platforms-careers",
+  "id": "rippling:riot-platforms-careers",
+  "name": "Riot Platforms"
+ },
+ {
+  "ats": "rippling",
+  "slug": "rippling",
+  "id": "rippling:rippling",
+  "name": "Rippling"
+ },
+ {
+  "ats": "rippling",
+  "slug": "joinroot",
+  "id": "rippling:joinroot",
+  "name": "Root Insurance"
+ },
+ {
+  "ats": "rippling",
+  "slug": "routeware-careers",
+  "id": "rippling:routeware-careers",
+  "name": "Routeware"
+ },
+ {
+  "ats": "rippling",
+  "slug": "rugsusa",
+  "id": "rippling:rugsusa",
+  "name": "RugsUSA"
+ },
+ {
+  "ats": "rippling",
+  "slug": "saliense",
+  "id": "rippling:saliense",
+  "name": "Saliense"
+ },
+ {
+  "ats": "rippling",
+  "slug": "sennos",
+  "id": "rippling:sennos",
+  "name": "Sennos"
+ },
+ {
+  "ats": "rippling",
+  "slug": "shadowdragon",
+  "id": "rippling:shadowdragon",
+  "name": "ShadowDragon"
+ },
+ {
+  "ats": "rippling",
+  "slug": "skytrac",
+  "id": "rippling:skytrac",
+  "name": "SKYTRAC"
+ },
+ {
+  "ats": "rippling",
+  "slug": "smarty",
+  "id": "rippling:smarty",
+  "name": "Smarty"
+ },
+ {
+  "ats": "rippling",
+  "slug": "sperry-rail-inc",
+  "id": "rippling:sperry-rail-inc",
+  "name": "Sperry Rail"
+ },
+ {
+  "ats": "rippling",
+  "slug": "spreeai",
+  "id": "rippling:spreeai",
+  "name": "SpreeAI"
+ },
+ {
+  "ats": "rippling",
+  "slug": "stag-careers",
+  "id": "rippling:stag-careers",
+  "name": "STAG"
+ },
+ {
+  "ats": "rippling",
+  "slug": "steelhead-technologies-inc",
+  "id": "rippling:steelhead-technologies-inc",
+  "name": "Steelhead Technologies"
+ },
+ {
+  "ats": "rippling",
+  "slug": "core-sound-imaging",
+  "id": "rippling:core-sound-imaging",
+  "name": "Studycast"
+ },
+ {
+  "ats": "rippling",
+  "slug": "studyfetch",
+  "id": "rippling:studyfetch",
+  "name": "StudyFetch"
+ },
+ {
+  "ats": "rippling",
+  "slug": "supernova-technology",
+  "id": "rippling:supernova-technology",
+  "name": "Supernova Technology"
+ },
+ {
+  "ats": "rippling",
+  "slug": "supper",
+  "id": "rippling:supper",
+  "name": "Supper"
+ },
+ {
+  "ats": "rippling",
+  "slug": "talent-101-inc",
+  "id": "rippling:talent-101-inc",
+  "name": "Talent 101 Inc"
+ },
+ {
+  "ats": "rippling",
+  "slug": "tavernresearch",
+  "id": "rippling:tavernresearch",
+  "name": "Tavern Research"
+ },
+ {
+  "ats": "rippling",
+  "slug": "redesigncareers",
+  "id": "rippling:redesigncareers",
+  "name": "The Redesign Group"
+ },
+ {
+  "ats": "rippling",
+  "slug": "the-tech",
+  "id": "rippling:the-tech",
+  "name": "The Tech Interactive"
+ },
+ {
+  "ats": "rippling",
+  "slug": "theguarantors-open-positions",
+  "id": "rippling:theguarantors-open-positions",
+  "name": "TheGuarantors"
+ },
+ {
+  "ats": "rippling",
+  "slug": "tive-careers",
+  "id": "rippling:tive-careers",
+  "name": "Tive"
+ },
+ {
+  "ats": "rippling",
+  "slug": "tombrascareers",
+  "id": "rippling:tombrascareers",
+  "name": "Tombras"
+ },
+ {
+  "ats": "rippling",
+  "slug": "topdoglaw",
+  "id": "rippling:topdoglaw",
+  "name": "TopDog Law"
+ },
+ {
+  "ats": "rippling",
+  "slug": "torus",
+  "id": "rippling:torus",
+  "name": "Torus"
+ },
+ {
+  "ats": "rippling",
+  "slug": "truepointcareers",
+  "id": "rippling:truepointcareers",
+  "name": "Truepoint Wealth Counsel"
+ },
+ {
+  "ats": "rippling",
+  "slug": "jobs-at-tuesday-health",
+  "id": "rippling:jobs-at-tuesday-health",
+  "name": "Tuesday Health"
+ },
+ {
+  "ats": "rippling",
+  "slug": "uhin-careers",
+  "id": "rippling:uhin-careers",
+  "name": "UHIN"
+ },
+ {
+  "ats": "rippling",
+  "slug": "uplinq",
+  "id": "rippling:uplinq",
+  "name": "Uplinq"
+ },
+ {
+  "ats": "rippling",
+  "slug": "veryable-careers",
+  "id": "rippling:veryable-careers",
+  "name": "Veryable"
+ },
+ {
+  "ats": "rippling",
+  "slug": "vortex-companies-llc",
+  "id": "rippling:vortex-companies-llc",
+  "name": "Vortex Companies, LLC"
+ },
+ {
+  "ats": "rippling",
+  "slug": "walden-robotics",
+  "id": "rippling:walden-robotics",
+  "name": "Walden Robotics"
+ },
+ {
+  "ats": "rippling",
+  "slug": "whc",
+  "id": "rippling:whc",
+  "name": "Whc"
+ },
+ {
+  "ats": "rippling",
+  "slug": "quilr-inc",
+  "id": "rippling:quilr-inc",
+  "name": "WhiteMatter"
+ },
+ {
+  "ats": "rippling",
+  "slug": "wdscareers",
+  "id": "rippling:wdscareers",
+  "name": "Wildfire Defense Systems, Inc."
+ },
+ {
+  "ats": "rippling",
+  "slug": "zededa",
+  "id": "rippling:zededa",
+  "name": "Zededa"
+ },
+ {
+  "ats": "rippling",
+  "slug": "zuckerman-investment-group",
+  "id": "rippling:zuckerman-investment-group",
+  "name": "Zuckerman Investment Group"
  },
  {
   "ats": "smartrecruiters",

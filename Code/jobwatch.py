@@ -800,6 +800,115 @@ class Fetcher:
                 break
         return out
 
+    async def eightfold(self, c):
+        """Eightfold career sites (Netflix, Qualcomm, PayPal, Starbucks...): newest US postings."""
+        host, dom = c["host"], c["domain"]
+        out = []
+        for start in (0, 10, 20, 30, 40):
+            try:
+                d = await self.request("GET", f"https://{host}/api/pcsx/search?domain={dom}&query="
+                                              f"&location=United%20States&start={start}&sort_by=timestamp")
+                rows = (d.get("data") or {}).get("positions") or []
+                for j in rows:
+                    out.append(job(c, "eightfold", j["id"], j.get("name"),
+                                   "; ".join(j.get("standardizedLocations") or j.get("locations") or []),
+                                   f"https://{host}/careers/job/{j['id']}",
+                                   datetime.fromtimestamp(j["postedTs"], tz=timezone.utc) if j.get("postedTs") else None))
+            except LookupError:
+                # older Eightfold sites only have the v2 API
+                d = await self.request("GET", f"https://{host}/api/apply/v2/jobs?domain={dom}&start={start}&num=10"
+                                              "&location=United%20States&sort_by=timestamp")
+                rows = d.get("positions") or []
+                for j in rows:
+                    ts = j.get("t_create") or j.get("t_update")
+                    out.append(job(c, "eightfold", j["id"], j.get("name"),
+                                   "; ".join(j.get("locations") or [j.get("location") or ""]),
+                                   j.get("canonicalPositionUrl") or f"https://{host}/careers/job/{j['id']}",
+                                   datetime.fromtimestamp(ts, tz=timezone.utc) if ts else None))
+            if len(rows) < 10:
+                break
+        return out
+
+    async def recruitee(self, c):
+        d = await self.request("GET", f"https://{c['slug']}.recruitee.com/api/offers/")
+        out = []
+        for j in d.get("offers") or []:
+            loc = ", ".join(x for x in [j.get("city"), j.get("state_code") or j.get("state_name"),
+                                        j.get("country_code") or j.get("country")] if x) or (j.get("location") or "")
+            if j.get("remote"):
+                loc = (loc + " (Remote)").strip()
+            out.append(job(c, "recruitee", j.get("id"), j.get("title"), loc,
+                           j.get("careers_url") or f"https://{c['slug']}.recruitee.com/o/{j.get('slug')}",
+                           parse_iso((j.get("published_at") or j.get("created_at") or "").replace(" UTC", "+00:00").replace(" ", "T", 1)),
+                           desc=html_to_text((j.get("description") or "") + " " + (j.get("requirements") or ""))))
+        return out
+
+    async def breezy(self, c):
+        d = await self.request("GET", f"https://{c['slug']}.breezy.hr/json")
+        out = []
+        for j in d if isinstance(d, list) else []:
+            L = j.get("location") or {}
+            loc = L.get("name") or ", ".join(x for x in [L.get("city"), (L.get("state") or {}).get("name"),
+                                                        (L.get("country") or {}).get("name")] if x)
+            if L.get("is_remote"):
+                loc = (loc + " (Remote)").strip()
+            out.append(job(c, "breezy", j.get("id") or j.get("friendly_id"), j.get("name"), loc,
+                           j.get("url") or f"https://{c['slug']}.breezy.hr/p/{j.get('friendly_id')}",
+                           parse_iso(j.get("published_date")), date_only=False))
+        return out
+
+    async def jazzhr(self, c):
+        base = f"https://{c['slug']}.applytojob.com"
+        page = await self.request("GET", f"{base}/apply", text=True)
+        out, seen_ids = [], set()
+        for m in re.finditer(r'<a[^>]+href="((?:https?://[a-z0-9-]+\.applytojob\.com)?/apply/([A-Za-z0-9]{6,})/[^"]*)"[^>]*>(.*?)</a>',
+                             page, re.S):
+            path, jid, title = m.group(1), m.group(2), re.sub(r"\s+", " ", html_to_text(m.group(3))).strip()
+            if jid in seen_ids or not title or jid.lower() in ("jobs", "apply"):
+                continue
+            seen_ids.add(jid)
+            near = page[m.end():m.end() + 900]
+            lm = re.search(r'fa-map-marker[^>]*>\s*</i>\s*([^<]{2,80})', near) or \
+                re.search(r'<li[^>]*>\s*(?:<[^>]+>\s*)*([A-Za-z .\'-]+,\s*[A-Z]{2}\b[^<]{0,30})', near)
+            loc = re.sub(r"\s+", " ", lm.group(1)).strip() if lm else ""
+            out.append(job(c, "jazzhr", jid, title, loc, path if path.startswith("http") else base + path, None))
+        return out
+
+    async def rippling(self, c):
+        page = await self.request("GET", f"https://ats.rippling.com/{c['slug']}/jobs", text=True)
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+        if not m:
+            raise LookupError("Rippling page format changed")
+        data = json.loads(m.group(1))
+        found = []
+
+        def walk(x):
+            # job postings are dicts with an id, a name/title and a work location; collect them wherever they sit
+            if isinstance(x, dict):
+                if x.get("id") and (x.get("name") or x.get("title")) and \
+                        any(k in x for k in ("workLocation", "workLocations", "locations", "location")):
+                    found.append(x)
+                    return
+                for v in x.values():
+                    walk(v)
+            elif isinstance(x, list):
+                for v in x:
+                    walk(v)
+        walk(data.get("props") or data)
+        out = []
+        for j in found:
+            locs = j.get("workLocations") or j.get("locations") or [j.get("workLocation") or j.get("location")]
+            names = []
+            for l in locs:
+                if isinstance(l, dict):
+                    names.append(l.get("label") or l.get("name") or ", ".join(
+                        str(l.get(k)) for k in ("city", "state", "country") if l.get(k)))
+                elif l:
+                    names.append(str(l))
+            out.append(job(c, "rippling", str(j["id"]), j.get("name") or j.get("title"), "; ".join(n for n in names if n),
+                           j.get("url") or f"https://ats.rippling.com/{c['slug']}/jobs/{j['id']}", None))
+        return out
+
     async def amazon(self, c):
         out = []
         for country in ("USA", "IND"):
@@ -928,6 +1037,36 @@ class Fetcher:
             if o.get("datePosted"):
                 j["posted"] = o["datePosted"]
             return html_to_text(o.get("description") or "")
+        if c["ats"] == "eightfold":
+            try:
+                d = await self.request("GET", f"https://{c['host']}/api/pcsx/position_details?position_id={jid}"
+                                              f"&domain={c['domain']}&hl=en")
+                t = html_to_text((d.get("data") or {}).get("jobDescription"))
+            except LookupError:
+                d = await self.request("GET", f"https://{c['host']}/api/apply/v2/jobs/{jid}?domain={c['domain']}")
+                t = html_to_text(d.get("job_description"))
+            return t
+        if c["ats"] == "rippling":
+            page = await self.request("GET", j["url"], text=True)
+            m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+            if m:
+                parts = []
+
+                def strings(x):
+                    if isinstance(x, str) and len(x) > 150:
+                        parts.append(x)
+                    elif isinstance(x, dict):
+                        for v in x.values():
+                            strings(v)
+                    elif isinstance(x, list):
+                        for v in x:
+                            strings(v)
+                strings(json.loads(m.group(1)))
+                return html_to_text(" \n".join(parts))
+            return html_to_text(re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", page))
+        if c["ats"] in ("breezy", "jazzhr"):
+            page = await self.request("GET", j["url"], text=True)
+            return html_to_text(re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", page))
         if c["ats"] in ("jobvite", "icims"):
             u = j["url"] + ("&" if "?" in j["url"] else "?") + "in_iframe=1" if c["ats"] == "icims" else j["url"]
             page = await self.request("GET", u, text=True)

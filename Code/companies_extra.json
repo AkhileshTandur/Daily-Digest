@@ -26,24 +26,45 @@
  },
  {
   "ats": "oracle",
-  "id": "oracle:oracle",
-  "name": "Oracle",
-  "host": "eeho.fa.us2.oraclecloud.com",
-  "site": "jobsearch"
- },
- {
-  "ats": "oracle",
-  "id": "oracle:ti",
+  "id": "oracle:edbz/CX",
   "name": "Texas Instruments",
   "host": "edbz.fa.us2.oraclecloud.com",
   "site": "CX"
  },
  {
   "ats": "oracle",
-  "id": "oracle:jpmorgan",
+  "id": "oracle:jpmc/CX_1001",
   "name": "JPMorgan Chase",
   "host": "jpmc.fa.oraclecloud.com",
   "site": "CX_1001",
   "site_number": "CX_1001"
+ },
+ {
+  "ats": "oracle",
+  "id": "oracle:iawmqy/careers",
+  "name": "Dell Technologies",
+  "host": "iawmqy.fa.ocs.oraclecloud.com",
+  "site": "careers"
+ },
+ {
+  "ats": "eightfold",
+  "id": "eightfold:netflix",
+  "name": "Netflix",
+  "host": "explore.jobs.netflix.net",
+  "domain": "netflix.com"
+ },
+ {
+  "ats": "eightfold",
+  "id": "eightfold:qualcomm",
+  "name": "Qualcomm",
+  "host": "qualcomm.eightfold.ai",
+  "domain": "qualcomm.com"
+ },
+ {
+  "ats": "eightfold",
+  "id": "eightfold:paypal",
+  "name": "PayPal",
+  "host": "paypal.eightfold.ai",
+  "domain": "paypal.com"
  }
 ]

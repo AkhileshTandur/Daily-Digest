@@ -36,6 +36,10 @@ PREFIXES = [
     "jobs.jobvite.com/",
     "*.bamboohr.com",   # a "*." entry means every subdomain (each company has its own)
     "*.icims.com",
+    "*.recruitee.com",
+    "*.breezy.hr",
+    "*.applytojob.com",
+    "ats.rippling.com/",
 ]
 UA = {"User-Agent": "jobwatch/1.0 (personal job alerts; reads the CC index politely)"}
 
@@ -87,7 +91,7 @@ async def crawl_slugs(session):
                         b = board_from_url(json.loads(line)["url"])
                     except Exception:
                         continue
-                    if b and b["ats"] != "workday":
+                    if b and b["ats"] != "workday" and "slug" in b:
                         boards.setdefault(b["id"], b)
                 await asyncio.sleep(1)
             print(f"  {prefix} in {api.rsplit('/', 1)[-1]}: {pages} pages, +{len(boards) - before} board names")
@@ -107,8 +111,12 @@ async def check_board(session, sem, b):
         "bamboohr": f"https://{slug}.bamboohr.com/careers/list",
         "jobvite": f"https://jobs.jobvite.com/{slug}/jobs",
         "icims": f"https://{slug}.icims.com/jobs/search?ss=1&in_iframe=1",
+        "recruitee": f"https://{slug}.recruitee.com/api/offers/",
+        "breezy": f"https://{slug}.breezy.hr/json",
+        "jazzhr": f"https://{slug}.applytojob.com/apply",
+        "rippling": f"https://ats.rippling.com/{slug}/jobs",
     }[b["ats"]]
-    html_board = b["ats"] in ("jobvite", "icims")
+    html_board = b["ats"] in ("jobvite", "icims", "jazzhr", "rippling")
     async with sem:
         for attempt in range(4):
             try:
@@ -121,7 +129,7 @@ async def check_board(session, sem, b):
                     if html_board:
                         page = await r.text()
                         # keep it only if the page lists at least one job
-                        if not re.search(r"/job/[A-Za-z0-9]+|icims\.com/jobs/\d+/", page):
+                        if not re.search(r"/job/[A-Za-z0-9]+|icims\.com/jobs/\d+/|/apply/[A-Za-z0-9]{6,}/|/jobs/[0-9a-f-]{8,}", page):
                             return None
                         return {"ats": b["ats"], "slug": b["slug"], "id": b["id"],
                                 "name": b["slug"].replace("careers-", "").replace("-", " ").title()}
@@ -137,6 +145,8 @@ async def check_board(session, sem, b):
         jobs = d.get("content") or []
     elif b["ats"] == "bamboohr":
         jobs = d.get("result") or []
+    elif b["ats"] == "recruitee":
+        jobs = d.get("offers") or []
     else:
         jobs = d.get("jobs") or []
     if not jobs:
