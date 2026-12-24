@@ -2174,50 +2174,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 2
- },
- {
-  "date_only": false,
-  "key": "lever:beghouconsulting#e36e0b9a-7363-4261-835a-1026ab1e8e13",
-  "company": "Beghou Consulting",
-  "ats": "lever",
-  "title": "Consultant, Commercial Analytics",
-  "location": "Boston",
-  "url": "https://jobs.lever.co/beghouconsulting/e36e0b9a-7363-4261-835a-1026ab1e8e13",
-  "posted": "2026-12-21T16:51:29.026000+00:00",
-  "region": "US",
-  "found": "2026-12-21T17:00:01.202565+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#435ee893-0347-47f2-b2f1-31eeaf3a8a55",
-  "company": "ION Group",
-  "ats": "newgrad_list",
-  "title": "New Grad 2027: Software Developer, Leadership Development Program",
-  "location": "Uniondale, NY",
-  "url": "https://go.vansh.nyc/26G",
-  "posted": "2026-12-21T16:00:14+00:00",
-  "region": "US",
-  "found": "2026-12-21T17:00:01.202565+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#31750794-de33-4ba5-a671-4f4e6c4c45ee",
-  "company": "ION Group",
-  "ats": "newgrad_list",
-  "title": "New Grad 2027: Product Management Quantitative Analyst, Leadership Development Program",
-  "location": "Uniondale, NY",
-  "url": "https://go.vansh.nyc/26H",
-  "posted": "2026-12-21T16:00:14+00:00",
-  "region": "US",
-  "found": "2026-12-21T17:00:01.202565+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
