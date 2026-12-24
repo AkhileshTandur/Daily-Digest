@@ -2309,35 +2309,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:expeditors#744000168268557",
-  "company": "Expeditors",
-  "ats": "smartrecruiters",
-  "title": "Cloud Data Engineer (Azure)",
-  "location": "Bellevue, WA (United States)",
-  "url": "https://jobs.smartrecruiters.com/expeditors/744000168268557",
-  "posted": "2026-12-21T16:06:55.775000+00:00",
-  "region": "US",
-  "found": "2026-12-21T16:15:00.931519+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:veolia#744000168268529",
-  "company": "Veolia",
-  "ats": "smartrecruiters",
-  "title": "GIS & Data Management Analyst",
-  "location": "Holyoke, MA (United States)",
-  "url": "https://jobs.smartrecruiters.com/Veolia/744000168268529",
-  "posted": "2026-12-21T16:06:23.455000+00:00",
-  "region": "US",
-  "found": "2026-12-21T16:15:00.931519+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
