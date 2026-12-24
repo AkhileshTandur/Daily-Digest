@@ -1,6 +1,21 @@
 [
  {
   "date_only": true,
+  "key": "oracle:eeho/CX_45001#355411",
+  "company": "Oracle",
+  "ats": "oracle",
+  "title": "Software Developer 2",
+  "location": "Austin, TX, United States (US)",
+  "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/355411",
+  "posted": "2026-12-24T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-24T15:35:00.713687+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": true,
   "key": "amazon:amazon#10637359",
   "company": "Amazon",
   "ats": "amazon",
