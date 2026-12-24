@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "ashby:clera#780a113e-b96c-49d9-93b7-8318cb05d66f",
+  "company": "Clera",
+  "ats": "ashby",
+  "title": "Research Engineer, Synthetic Data",
+  "location": "United States",
+  "url": "https://jobs.ashbyhq.com/Clera/780a113e-b96c-49d9-93b7-8318cb05d66f",
+  "posted": "2026-12-24T17:13:49.831000+00:00",
+  "region": "US",
+  "found": "2026-12-24T17:15:00.950062+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "Visa sponsorship is available.",
+  "years": 2
+ },
+ {
+  "date_only": true,
+  "key": "amazon:amazon#10637086",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Dev Engineer II - AMZ10646202",
+  "location": "Dallas, Texas, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10637086/software-dev-engineer-ii-amz10646202",
+  "posted": "2026-12-23T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-24T17:15:00.950062+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "ashby:clera#61a36f28-da94-4389-971a-9d63ae7c569a",
   "company": "Clera",
   "ats": "ashby",
