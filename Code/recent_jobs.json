@@ -1663,35 +1663,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 1
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#a9ceea68-0e42-4c94-ab6d-fd1d84c3355c",
-  "company": "Churchill Downs",
-  "ats": "newgrad_list",
-  "title": "Junior Data Analyst",
-  "location": "Louisville, KY",
-  "url": "https://jobs.churchilldowns.com/job/Louisville-Junior-Data-Analyst-KY-40222/1455831600/?ats=successfactors",
-  "posted": "2026-12-21T23:30:35+00:00",
-  "region": "US",
-  "found": "2026-12-22T00:09:49.470457+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#f291dc92-b01d-489f-aac8-a1a389232900",
-  "company": "UMRF Ventures Website",
-  "ats": "newgrad_list",
-  "title": "Associate AI Solutions Developer",
-  "location": "Memphis, TN",
-  "url": "https://job-boards.greenhouse.io/umrfventures/jobs/4559317009",
-  "posted": "2026-12-21T21:46:32+00:00",
-  "region": "US",
-  "found": "2026-12-22T00:09:49.470457+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
