@@ -1048,35 +1048,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 2
- },
- {
-  "date_only": false,
-  "key": "greenhouse:ultimagenomics#6304790004",
-  "company": "Ultima Genomics",
-  "ats": "greenhouse",
-  "title": "Systems Engineer II",
-  "location": "Fremont, California, United States",
-  "url": "https://job-boards.greenhouse.io/ultimagenomics/jobs/6304790004",
-  "posted": "2026-12-22T21:34:15+00:00",
-  "region": "US",
-  "found": "2026-12-22T21:45:00.689342+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "apple:apple#200702274",
-  "company": "Apple",
-  "ats": "apple",
-  "title": "Applied AI Engineer, Sales Engineering",
-  "location": "United States of America",
-  "url": "https://jobs.apple.com/en-us/details/200702274/applied-ai-engineer-sales-engineering",
-  "posted": "2026-12-22T21:31:47.116000+00:00",
-  "region": "US",
-  "found": "2026-12-22T21:45:00.689342+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
