@@ -1108,50 +1108,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#4491cdd3-5cf1-4d83-91f3-1203313519a3",
-  "company": "Cast & Crew",
-  "ats": "newgrad_list",
-  "title": "Junior Software Engineer",
-  "location": "California",
-  "url": "https://castandcrew.wd503.myworkdayjobs.com/CastandCrew/job/California/Junior-Software-Engineer_JR100785-1",
-  "posted": "2026-12-22T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-22T20:15:00.979951+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
- },
- {
-  "date_only": false,
-  "key": "greenhouse:boomilp#6303431004",
-  "company": "Boomi",
-  "ats": "greenhouse",
-  "title": "Data Engineer I",
-  "location": "United States of America",
-  "url": "https://job-boards.greenhouse.io/boomilp/jobs/6303431004",
-  "posted": "2026-12-22T19:56:00+00:00",
-  "region": "US",
-  "found": "2026-12-22T20:00:01.254888+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:averydennison#744000168606755",
-  "company": "Avery Dennison",
-  "ats": "smartrecruiters",
-  "title": "Software Engineer II (Hybrid - 2x/week)",
-  "location": "Little Rock, AR (United States)",
-  "url": "https://jobs.smartrecruiters.com/AveryDennison/744000168606755",
-  "posted": "2026-12-22T19:47:05.123000+00:00",
-  "region": "US",
-  "found": "2026-12-22T20:00:01.254888+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
