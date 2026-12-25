@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#508b2abd-c90b-447f-8804-f3826e073ed2",
+  "company": "Nova Biomedical",
+  "ats": "newgrad_list",
+  "title": "Software Engineer 1",
+  "location": "Waltham, MA",
+  "url": "https://job-boards.greenhouse.io/novabiomedical/jobs/4562784009",
+  "posted": "2026-12-22T16:30:37+00:00",
+  "region": "US",
+  "found": "2026-12-25T00:05:01.171048+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#42a06841-fb86-40b0-8e14-39d18fd989ca",
   "company": "Gainwell Technologies",
   "ats": "newgrad_list",
