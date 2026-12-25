@@ -1243,50 +1243,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:true-talent-solutions-partners#06184589-4615-4df3-8b9e-6d7efc8305fc",
-  "company": "True Talent Solutions Partners",
-  "ats": "ashby",
-  "title": "Software Engineer, Marketplace",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/06184589-4615-4df3-8b9e-6d7efc8305fc",
-  "posted": "2026-12-22T18:02:53.446000+00:00",
-  "region": "US",
-  "found": "2026-12-22T18:15:01.067834+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "Visa sponsorship is available.",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "ashby:true-talent-solutions-partners#ad422f1a-ff3a-488c-b2e7-550ae6053883",
-  "company": "True Talent Solutions Partners",
-  "ats": "ashby",
-  "title": "Applied AI Engineer",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/ad422f1a-ff3a-488c-b2e7-550ae6053883",
-  "posted": "2026-12-22T17:46:49.246000+00:00",
-  "region": "US",
-  "found": "2026-12-22T18:00:01.165785+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:vericast#744000168306899",
-  "company": "Vericast",
-  "ats": "smartrecruiters",
-  "title": "Business Intelligence Engineer",
-  "location": "San Antonio, TX (United States)",
-  "url": "https://jobs.smartrecruiters.com/Vericast/744000168306899",
-  "posted": "2026-12-21T20:18:42.682000+00:00",
-  "region": "US",
-  "found": "2026-12-22T18:00:01.165785+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
