@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#aea3bd1b-cc77-46cb-9160-1daeb9cfb950",
+  "company": "Sterling Computers",
+  "ats": "newgrad_list",
+  "title": "Backend ML Engineer",
+  "location": "North Sioux City, SD",
+  "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=da76a366-c959-4b2c-a12e-7c294e0c1658&jobId=9201451717624_1&requisitionId=9201451717624_1",
+  "posted": "2026-12-25T20:09:19+00:00",
+  "region": "US",
+  "found": "2026-12-25T20:40:00.425326+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#6dfe2966-2f53-4655-997f-7261f5a16948",
   "company": "Spatial Front",
   "ats": "newgrad_list",
