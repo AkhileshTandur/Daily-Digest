@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:clera#62c0acf7-266d-484e-9725-39eae0623089",
+  "company": "Clera",
+  "ats": "ashby",
+  "title": "Mid-Level AI Engineer",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/Clera/62c0acf7-266d-484e-9725-39eae0623089",
+  "posted": "2026-12-25T17:02:50.565000+00:00",
+  "region": "US",
+  "found": "2026-12-25T17:05:00.664676+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#f6d401be-69be-4b1a-8831-faa41d81fe6d",
   "company": "Ipsos",
   "ats": "newgrad_list",
