@@ -1603,50 +1603,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#2a0a8c2b-0621-4a69-81de-9f0d30de99e8",
-  "company": "Verisk",
-  "ats": "newgrad_list",
-  "title": "Data Analyst - Commercial Property Insurance Programs",
-  "location": "Jersey City, NJ",
-  "url": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/5278",
-  "posted": "2026-12-22T00:09:25+00:00",
-  "region": "US",
-  "found": "2026-12-22T00:45:01.090889+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#32d98dd4-d531-4242-960e-4d03372a0fe9",
-  "company": "Intel",
-  "ats": "newgrad_list",
-  "title": "TD Memory Quality and Reliability Engineer",
-  "location": "Santa Clara, CA; Hillsboro, OR; Folsom, CA",
-  "url": "https://intel.wd1.myworkdayjobs.com/en-us/external/job/US-California-Folsom/TD-memory-Quality-and-Reliability-Engineer_JR0290032",
-  "posted": "2026-12-21T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-22T00:45:01.090889+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#4b20627d-0c8a-4e6a-8091-a9907c2cb6bb",
-  "company": "NVIDIA",
-  "ats": "newgrad_list",
-  "title": "Postdoctoral Researcher New Grad - Quantum Simulation and AI Research",
-  "location": "Austin, TX; Santa Clara, CA",
-  "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Postdoctoral-Researcher--Quantum-Simulation-and-AI-Research---New-College-Grad-2027_JR2032089",
-  "posted": "2026-12-21T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-22T00:45:01.090889+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
