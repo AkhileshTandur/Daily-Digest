@@ -1318,35 +1318,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#f765f019-534c-489e-b6f2-4e2b8498cd5a",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "Applied AI Researcher",
-  "location": "New York (United States)",
-  "url": "https://jobs.ashbyhq.com/Clera/f765f019-534c-489e-b6f2-4e2b8498cd5a",
-  "posted": "2026-12-22T17:06:24.854000+00:00",
-  "region": "US",
-  "found": "2026-12-22T17:15:01.077288+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "Visa sponsorship is available.",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#f00face0-0366-4970-b76f-25a04ffd0728",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "AI Researcher / Engineer",
-  "location": "Remote (United States)",
-  "url": "https://jobs.ashbyhq.com/Clera/f00face0-0366-4970-b76f-25a04ffd0728",
-  "posted": "2026-12-22T17:07:26.141000+00:00",
-  "region": "US",
-  "found": "2026-12-22T17:15:01.077288+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
  }
 ]
