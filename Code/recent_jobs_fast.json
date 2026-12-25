@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#a7b62bf2-5de1-4c89-abc6-5d006dd847eb",
+  "company": "Securitas Technology",
+  "ats": "newgrad_list",
+  "title": "Application Engineer - Robotics",
+  "location": "Uniontown, OH",
+  "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=dc06b8e7-58c0-4a04-bed7-f7fc807d3866&jobId=9201260679474_605&requisitionId=9201260679474_605",
+  "posted": "2026-12-25T19:13:47+00:00",
+  "region": "US",
+  "found": "2026-12-25T19:35:01.039649+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
+  "key": "lists:newgrad#e46ceaa5-e16d-4dc2-a8d7-a94c4b861445",
+  "company": "Curinos",
+  "ats": "newgrad_list",
+  "title": "Data Analyst - Technical Success",
+  "location": "NYC",
+  "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=4d6d36b1-bedf-4c57-88e7-3817e50bbf21&jobId=9202280454211_1&requisitionId=9202280454211_1",
+  "posted": "2026-12-25T19:11:37+00:00",
+  "region": "US",
+  "found": "2026-12-25T19:35:01.039649+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
   "key": "ashby:clera#9a033205-5355-4454-9efc-4ab474d024d9",
   "company": "Clera",
   "ats": "ashby",
