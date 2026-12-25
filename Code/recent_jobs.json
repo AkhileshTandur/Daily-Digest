@@ -1693,35 +1693,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "ashby:factory#6af9d125-d9cd-4539-b75e-1090813d2e99",
-  "company": "Factory",
-  "ats": "ashby",
-  "title": "IT Engineer",
-  "location": "San Francisco, CA (United States)",
-  "url": "https://jobs.ashbyhq.com/factory/6af9d125-d9cd-4539-b75e-1090813d2e99",
-  "posted": "2026-12-21T23:40:29.795000+00:00",
-  "region": "US",
-  "found": "2026-12-21T23:45:00.823575+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#c8fc41ea-7be1-470b-af9e-c1ad534d8b3b",
-  "company": "Alloy Partners",
-  "ats": "newgrad_list",
-  "title": "Software Engineer - Digital Health & AI",
-  "location": "Atlanta, GA",
-  "url": "https://apply.workable.com/alloy-partners/j/427D8B6A74/apply",
-  "posted": "2026-12-21T23:20:33+00:00",
-  "region": "US",
-  "found": "2026-12-21T23:45:00.823575+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
