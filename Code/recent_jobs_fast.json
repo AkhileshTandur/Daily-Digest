@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#e1037ac0-adae-40b8-81cd-18dea73adbc3",
+  "company": "HMSA",
+  "ats": "newgrad_list",
+  "title": "Associate Technical Product Manager",
+  "location": "Honolulu, HI",
+  "url": "https://myjobs.adp.com/hmsacareers/cx/job-details?reqId=5001239989406",
+  "posted": "2026-12-25T15:11:18+00:00",
+  "region": "US",
+  "found": "2026-12-25T15:35:01.015754+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
+  "key": "lists:newgrad#c649691d-feec-49b4-ac5d-10a40947c3a4",
+  "company": "Genuine Parts Company",
+  "ats": "newgrad_list",
+  "title": "PIM Data Analyst",
+  "location": "Birmingham, AL",
+  "url": "https://genpt.wd1.myworkdayjobs.com/Careers/job/Birmingham-AL-USA/PIM-Data-Analyst_R26_0000004892",
+  "posted": "2026-12-25T15:06:47+00:00",
+  "region": "US",
+  "found": "2026-12-25T15:35:01.015754+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#b834bb52-72c2-420b-a033-e2403b06f83a",
   "company": "University of Redlands",
   "ats": "newgrad_list",
