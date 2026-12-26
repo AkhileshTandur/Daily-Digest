@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#e331193c-f405-462c-b9f9-0e85e6a262a1",
+  "company": "Salute",
+  "ats": "newgrad_list",
+  "title": "Data Analyst",
+  "location": "Remote in USA",
+  "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d5856577-2c4f-400c-bcf3-4f80afedad61&jobId=9203188216758_133&requisitionId=9203188216758_133",
+  "posted": "2026-12-26T11:21:15+00:00",
+  "region": "US",
+  "found": "2026-12-26T11:35:01.207129+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#863abfef-10be-430a-ae97-2bf97c4ad1e9",
   "company": "TSMC",
   "ats": "newgrad_list",
