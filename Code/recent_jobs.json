@@ -343,35 +343,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#db7b710c-03b9-41c3-ac88-47a945abd884",
-  "company": "PlanetiQ",
-  "ats": "newgrad_list",
-  "title": "Embedded Software Engineer",
-  "location": "Golden, CO",
-  "url": "https://go.vansh.nyc/28m",
-  "posted": "2026-12-23T20:14:40+00:00",
-  "region": "US",
-  "found": "2026-12-23T20:30:00.401882+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#f7893bc5-0b29-4605-b6f6-5af76116cd9b",
-  "company": "PlanetiQ",
-  "ats": "newgrad_list",
-  "title": "Full-Stack Software Engineer",
-  "location": "Golden, CO",
-  "url": "https://go.vansh.nyc/28n",
-  "posted": "2026-12-23T20:14:40+00:00",
-  "region": "US",
-  "found": "2026-12-23T20:30:00.401882+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
