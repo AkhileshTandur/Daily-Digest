@@ -1674,6 +1674,12 @@
   "name": "Latent"
  },
  {
+  "ats": "ashby",
+  "slug": "lato",
+  "id": "ashby:lato",
+  "name": "LATO"
+ },
+ {
   "ats": "greenhouse",
   "slug": "lattice",
   "id": "greenhouse:lattice",
