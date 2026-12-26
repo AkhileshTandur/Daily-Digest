@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:signalandstrand#4568891009",
+  "company": "Signal and Strand",
+  "ats": "greenhouse",
+  "title": "AV Design Engineer, Immersive Cinema & Projection Systems",
+  "location": "Burbank, California, United States",
+  "url": "https://job-boards.greenhouse.io/signalandstrand/jobs/4568891009",
+  "posted": "2026-12-26T03:30:00+00:00",
+  "region": "US",
+  "found": "2026-12-26T03:30:00.925555+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "jobvite:nutanix#oxOWAfwB",
   "company": "Nutanix",
   "ats": "jobvite",
@@ -853,20 +868,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": false,
-  "key": "greenhouse:chime#8662237002",
-  "company": "Chime Financial, Inc",
-  "ats": "greenhouse",
-  "title": "Software Engineer, Membership Experience",
-  "location": "San Francisco, CA, USA",
-  "url": "https://boards.greenhouse.io/chime/jobs/8662237002?gh_jid=8662237002",
-  "posted": "2026-12-23T03:25:53+00:00",
-  "region": "US",
-  "found": "2026-12-23T03:30:00.401036+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
