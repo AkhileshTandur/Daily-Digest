@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:true-talent-solutions-partners#782c63ef-12c4-40b9-bc29-7ee0b97839b6",
+  "company": "True Talent Solutions Partners",
+  "ats": "ashby",
+  "title": "Infrastructure Engineer",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/782c63ef-12c4-40b9-bc29-7ee0b97839b6",
+  "posted": "2026-12-27T03:17:04.853000+00:00",
+  "region": "US",
+  "found": "2026-12-27T03:20:00.744662+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "microsoft:microsoft#1970393557072549",
   "company": "Microsoft",
   "ats": "microsoft",
