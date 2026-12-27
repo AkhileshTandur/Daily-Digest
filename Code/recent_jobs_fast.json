@@ -808,35 +808,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": true,
-  "key": "oracle:eeho/CX_45001#355411",
-  "company": "Oracle",
-  "ats": "oracle",
-  "title": "Software Developer 2",
-  "location": "Austin, TX, United States (US)",
-  "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/355411",
-  "posted": "2026-12-24T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-24T15:35:00.713687+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10637359",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Network Dev Engineer II - AMZ10593792",
-  "location": "Arlington, Virginia, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10637359/network-dev-engineer-ii-amz10593792",
-  "posted": "2026-12-24T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-24T15:30:00.773056+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
