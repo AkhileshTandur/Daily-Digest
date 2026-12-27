@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:true-talent-solutions-partners#8f5c0999-3992-4aac-8ce7-179be46330de",
+  "company": "True Talent Solutions Partners",
+  "ats": "ashby",
+  "title": "Software Engineer",
+  "location": "Salt Lake City; San Mateo (United States)",
+  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/8f5c0999-3992-4aac-8ce7-179be46330de",
+  "posted": "2026-12-27T00:51:07.997000+00:00",
+  "region": "US",
+  "found": "2026-12-27T00:55:01.418991+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#70afa913-db89-4628-8864-09665fd6e0af",
   "company": "OpenBots",
   "ats": "newgrad_list",
