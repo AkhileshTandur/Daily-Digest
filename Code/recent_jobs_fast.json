@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:true-talent-solutions-partners#d303d628-af36-46d0-a82c-cb0473165463",
+  "company": "True Talent Solutions Partners",
+  "ats": "ashby",
+  "title": "Product Engineer",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/d303d628-af36-46d0-a82c-cb0473165463",
+  "posted": "2026-12-27T17:46:08.678000+00:00",
+  "region": "US",
+  "found": "2026-12-27T17:50:01.352499+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "ashby:true-talent-solutions-partners#40c312f9-a501-45d3-b868-aad48600a816",
   "company": "True Talent Solutions Partners",
   "ats": "ashby",
@@ -777,21 +792,6 @@
   "found": "2026-12-24T20:10:00.732134+00:00",
   "sponsorship": "unknown",
   "sponsor_quote": "",
-  "years": 0
- },
- {
-  "date_only": false,
-  "key": "ashby:true-talent-solutions-partners#af758114-78df-4e3b-91ff-f257cdf6e32c",
-  "company": "True Talent Solutions Partners",
-  "ats": "ashby",
-  "title": "Research Scientist, Post-Training",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/af758114-78df-4e3b-91ff-f257cdf6e32c",
-  "posted": "2026-12-24T17:48:52.413000+00:00",
-  "region": "US",
-  "found": "2026-12-24T17:50:00.671431+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "Visa sponsorship is available.",
   "years": 0
  }
 ]
