@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:clera#f7b720bb-6605-425f-8053-a8fe1c40d187",
+  "company": "Clera",
+  "ats": "ashby",
+  "title": "Research Engineer, Privacy and Anonymization",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/Clera/f7b720bb-6605-425f-8053-a8fe1c40d187",
+  "posted": "2026-12-27T17:06:12.694000+00:00",
+  "region": "US",
+  "found": "2026-12-27T17:10:00.862723+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "Visa sponsorship is available.",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:clera#02712348-8d9a-42ec-b625-e22200df7539",
   "company": "Clera",
   "ats": "ashby",
@@ -808,20 +823,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 1
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#61a36f28-da94-4389-971a-9d63ae7c569a",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "QA Engineer",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/Clera/61a36f28-da94-4389-971a-9d63ae7c569a",
-  "posted": "2026-12-24T17:02:53.873000+00:00",
-  "region": "US",
-  "found": "2026-12-24T17:05:00.785742+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
