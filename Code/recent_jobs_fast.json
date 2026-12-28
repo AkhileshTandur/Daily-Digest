@@ -1,6 +1,22 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#5a175b12-b5ee-42b1-a705-512e4ad77c02",
+  "company": "Symbotic",
+  "ats": "newgrad_list",
+  "title": "New Grad: Software Engineer, Platform",
+  "location": "Wilmington, MA",
+  "url": "https://go.vansh.nyc/2c1",
+  "posted": "2026-12-28T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-28T21:45:01.527320+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null,
+  "desc_unread": true
+ },
+ {
+  "date_only": false,
   "key": "eightfold:starbucks#481082556515",
   "company": "Starbucks",
   "ats": "eightfold",
