@@ -1711,6 +1711,12 @@
  },
  {
   "ats": "ashby",
+  "slug": "letterai",
+  "id": "ashby:letterai",
+  "name": "Letter AI"
+ },
+ {
+  "ats": "ashby",
   "slug": "lightdash",
   "id": "ashby:lightdash",
   "name": "Lightdash"
@@ -2782,6 +2788,12 @@
   "slug": "sf-tensor",
   "id": "ashby:sf-tensor",
   "name": "SF Tensor"
+ },
+ {
+  "ats": "ashby",
+  "slug": "shasta",
+  "id": "ashby:shasta",
+  "name": "Shasta Health"
  },
  {
   "ats": "ashby",
