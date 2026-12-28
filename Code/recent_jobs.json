@@ -1,6 +1,21 @@
 [
  {
   "date_only": true,
+  "key": "oracle:iadugs/CX_1001#2364",
+  "company": "Legrand",
+  "ats": "oracle",
+  "title": "Associate Product Manager",
+  "location": "Syracuse, NY, United States (US)",
+  "url": "https://iadugs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2364",
+  "posted": "2026-12-28T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-28T15:15:01.044383+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": true,
   "key": "oracle:ejrz/CX_5001#47219",
   "company": "VITAS Healthcare",
   "ats": "oracle",
