@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "bamboohr:prentkeromich#529",
+  "company": "Prentkeromich",
+  "ats": "bamboohr",
+  "title": "Software Engineer",
+  "location": "Wooster, Ohio, United States",
+  "url": "https://prentkeromich.bamboohr.com/careers/529",
+  "posted": "2026-12-28",
+  "region": "US",
+  "found": "2026-12-28T22:30:00.540527+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "bamboohr:prometheusgroup#104",
   "company": "Prometheus Group",
   "ats": "bamboohr",
