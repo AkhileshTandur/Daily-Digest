@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "bamboohr:prometheusgroup#104",
+  "company": "Prometheus Group",
+  "ats": "bamboohr",
+  "title": "Solutions Engineer",
+  "location": "",
+  "url": "https://prometheusgroup.bamboohr.com/careers/104",
+  "posted": "2026-12-28",
+  "region": "US",
+  "found": "2026-12-28T22:15:01.312741+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
   "date_only": true,
   "key": "workable:pavago#FD7918512A",
   "company": "Pavago",
