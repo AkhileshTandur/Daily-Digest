@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#fb646042-7362-4176-8adb-17d15c288a2d",
+  "company": "Fiery",
+  "ats": "newgrad_list",
+  "title": "Software Engineer",
+  "location": "Fremont, CA",
+  "url": "https://fiery.jobs.hr.cloud.sap/job/Fremont-Software-Engineer-CA-94555/1442582300/?ats=successfactors",
+  "posted": "2026-12-28T20:12:12+00:00",
+  "region": "US",
+  "found": "2026-12-28T20:40:01.127433+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
+  "key": "lists:newgrad#28e7bf27-d47c-4132-b708-f015ed141d31",
+  "company": "Fiery",
+  "ats": "newgrad_list",
+  "title": "Software Engineer - Color, RIP & Imaging",
+  "location": "Fremont, CA",
+  "url": "https://fiery.jobs.hr.cloud.sap/job/Fremont-Software-Engineer,-Color,-RIP-&-Imaging-CA-94555/1444833500/?ats=successfactors",
+  "posted": "2026-12-28T20:12:12+00:00",
+  "region": "US",
+  "found": "2026-12-28T20:40:01.127433+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#fac92338-8e65-4a32-852b-b5854a9f63b8",
   "company": "Infineon Technologies",
   "ats": "newgrad_list",
@@ -685,21 +715,6 @@
   "posted": "2026-12-25T23:22:28+00:00",
   "region": "US",
   "found": "2026-12-25T23:35:01.423318+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#aea3bd1b-cc77-46cb-9160-1daeb9cfb950",
-  "company": "Sterling Computers",
-  "ats": "newgrad_list",
-  "title": "Backend ML Engineer",
-  "location": "North Sioux City, SD",
-  "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=da76a366-c959-4b2c-a12e-7c294e0c1658&jobId=9201451717624_1&requisitionId=9201451717624_1",
-  "posted": "2026-12-25T20:09:19+00:00",
-  "region": "US",
-  "found": "2026-12-25T20:40:00.425326+00:00",
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
