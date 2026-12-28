@@ -1,6 +1,36 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:myfitnesspal#8517760",
+  "company": "MyFitnessPal",
+  "ats": "greenhouse",
+  "title": "Software Engineer 2, Backend - AI Products",
+  "location": "Remote - US",
+  "url": "https://job-boards.greenhouse.io/myfitnesspal/jobs/8517760",
+  "posted": "2026-12-28T18:56:25+00:00",
+  "region": "US",
+  "found": "2026-12-28T19:00:00.635995+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "bamboohr:a3#619",
+  "company": "A3",
+  "ats": "bamboohr",
+  "title": "Junior Systems Engineer",
+  "location": "",
+  "url": "https://a3.bamboohr.com/careers/619",
+  "posted": "2026-12-28",
+  "region": "US",
+  "found": "2026-12-28T19:00:00.635995+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:parallel#5338688007",
   "company": "Parallel Systems",
   "ats": "greenhouse",
