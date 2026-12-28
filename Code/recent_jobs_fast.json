@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "oracle:hdpc/LateralHiring#180216",
+  "company": "Goldman Sachs",
+  "ats": "oracle",
+  "title": "The Core Engineering, New York, Associate, Quantitative Engineering",
+  "location": "New York, NY, United States (US)",
+  "url": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/180216",
+  "posted": "2026-12-28T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-28T17:20:01.083259+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "ashby:clera#242842ef-92a4-44fd-81e7-c3bafdaeabb3",
   "company": "Clera",
