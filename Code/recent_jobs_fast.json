@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10638061",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Business Intel Engineer II - AMZ27163.1",
+  "location": "Bellevue, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10638061/business-intel-engineer-ii-amz27163-1",
+  "posted": "2026-12-28T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-28T18:55:00.591262+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
   "date_only": false,
   "key": "greenhouse:verkada#5328023007",
   "company": "Verkada",
