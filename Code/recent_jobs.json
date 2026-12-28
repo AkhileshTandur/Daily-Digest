@@ -1,5 +1,35 @@
 [
  {
+  "date_only": true,
+  "key": "oracle:ejrz/CX_5001#47219",
+  "company": "VITAS Healthcare",
+  "ats": "oracle",
+  "title": "Network Systems Engineer",
+  "location": "Jacksonville, FL, United States; St Augustine, FL, United States; Macclenny, FL, United States; Fernandina Beach, FL, United States (US)",
+  "url": "https://ejrz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5001/job/47219",
+  "posted": "2026-12-28T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-28T05:15:01.125829+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": true,
+  "key": "oracle:ejrz/CX_5001#48346",
+  "company": "VITAS Healthcare",
+  "ats": "oracle",
+  "title": "Business Systems Analyst (ITAM)",
+  "location": "Miramar, FL, United States (US)",
+  "url": "https://ejrz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5001/job/48346",
+  "posted": "2026-12-28T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-28T05:15:01.125829+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "greenhouse:thenewyorktimes#4766965005",
   "company": "The New York Times",
