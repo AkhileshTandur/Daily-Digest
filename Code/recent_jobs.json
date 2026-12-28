@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "greenhouse:bridgeway#8995162002",
+  "company": "Bridgeway Benefit Technologies",
+  "ats": "greenhouse",
+  "title": "AI Engineer",
+  "location": "Tampa, Fl",
+  "url": "https://www.bridgewaybentech.com/job-posting?gh_jid=8995162002",
+  "posted": "2026-12-28T15:37:11+00:00",
+  "region": "US",
+  "found": "2026-12-28T15:30:01.012725+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": true,
   "key": "oracle:iadugs/CX_1001#2364",
   "company": "Legrand",
