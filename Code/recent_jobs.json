@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:winklevosscapital#fc6cc76c-3a3e-49d2-8e00-7c750954c54f",
+  "company": "Winklevoss Capital",
+  "ats": "ashby",
+  "title": "Software Engineer",
+  "location": "New York City (United States)",
+  "url": "https://jobs.ashbyhq.com/winklevosscapital/fc6cc76c-3a3e-49d2-8e00-7c750954c54f",
+  "posted": "2026-12-28T17:03:43.865000+00:00",
+  "region": "US",
+  "found": "2026-12-28T17:15:00.821241+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:horizon3ai#e03315b4-1b46-4b70-9c95-a4c548464aa8",
   "company": "Horizon3.ai",
   "ats": "ashby",
