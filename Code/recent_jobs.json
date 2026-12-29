@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lever:allegiantair#8b483b27-3d7e-4898-b1c9-f69ac3745ed5",
+  "company": "Allegiant Air",
+  "ats": "lever",
+  "title": "Data Engineer",
+  "location": "Las Vegas, NV; Minneapolis, MN",
+  "url": "https://jobs.lever.co/allegiantair/8b483b27-3d7e-4898-b1c9-f69ac3745ed5",
+  "posted": "2026-12-29T21:31:05.305000+00:00",
+  "region": "US",
+  "found": "2026-12-29T21:45:01.491862+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "Visa Sponsorship Available: No Minimum Requirements Combination of Education and Experience will be considered.",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "ashby:cogent-security#48394f3c-2cb6-4dd8-9b80-e0e645825702",
   "company": "Cogent Security",
   "ats": "ashby",
