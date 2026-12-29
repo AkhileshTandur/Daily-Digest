@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "eightfold:paypal#274923558958",
+  "company": "PayPal",
+  "ats": "eightfold",
+  "title": "Software Engineer, iOS",
+  "location": "New York, NY, US; San Jose, CA, US",
+  "url": "https://paypal.eightfold.ai/careers/job/274923558958",
+  "posted": "2026-12-29T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-29T21:45:00.455370+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "eightfold:ralliant#1133917719974",
   "company": "Tektronix",
   "ats": "eightfold",
