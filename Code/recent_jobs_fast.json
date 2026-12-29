@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "lists:newgrad#8bbc1e7e-41ea-4609-aa18-525ea80f01d1",
+  "company": "Washington Nationals",
+  "ats": "newgrad_list",
+  "title": "Junior Analyst - Game Strategy",
+  "location": "Washington, DC",
+  "url": "https://washnats.rec.pro.ukg.net/MON1001WNBC/JobBoard/769be41b-7ab1-40e5-b837-33d7c87b5787/OpportunityDetail?opportunityId=528ea71d-673a-4aae-af91-5817eace29ec",
+  "posted": "2026-12-29T16:02:02+00:00",
+  "region": "US",
+  "found": "2026-12-29T16:35:00.725594+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
   "date_only": true,
   "key": "oracle:eofe/CX_1001#84983",
   "company": "BNY",
