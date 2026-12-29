@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "oracle:hdep/CX#9357",
+  "company": "Digital Realty",
+  "ats": "oracle",
+  "title": "Data Workflow Engineer",
+  "location": "Austin, TX, United States; Boston, MA, United States (US)",
+  "url": "https://hdep.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/9357",
+  "posted": "2026-12-29T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-29T18:30:00.650442+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "breezy:bitdeer#0781b7282214",
   "company": "Bitdeer",
