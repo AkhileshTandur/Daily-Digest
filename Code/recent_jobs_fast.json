@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "smartrecruiters:intuitive#744000169289294",
+  "company": "Intuitive Surgical",
+  "ats": "smartrecruiters",
+  "title": "Full Stack Engineer",
+  "location": "Sunnyvale, CA (United States)",
+  "url": "https://jobs.smartrecruiters.com/Intuitive/744000169289294",
+  "posted": "2026-12-29T21:55:17.628000+00:00",
+  "region": "US",
+  "found": "2026-12-29T22:00:01.321958+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": true,
   "key": "amazon:amazon#10638298",
   "company": "Amazon",
