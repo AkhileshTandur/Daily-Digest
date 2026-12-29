@@ -749,35 +749,5 @@
   "sponsorship": "yes",
   "sponsor_quote": "Visa sponsorship is available.",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#23adc9a7-2447-4654-9126-b7b8e525d91c",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "Forward Deployed Research Engineer",
-  "location": "United States",
-  "url": "https://jobs.ashbyhq.com/Clera/23adc9a7-2447-4654-9126-b7b8e525d91c",
-  "posted": "2026-12-26T17:02:54.226000+00:00",
-  "region": "US",
-  "found": "2026-12-26T17:05:01.340273+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "Visa sponsorship is available.",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#b0a0dd5e-6e3a-4160-b0e4-cf905bc4a2ec",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "Research Engineer, AI Evals",
-  "location": "Palo Alto (United States)",
-  "url": "https://jobs.ashbyhq.com/Clera/b0a0dd5e-6e3a-4160-b0e4-cf905bc4a2ec",
-  "posted": "2026-12-26T17:02:14.774000+00:00",
-  "region": "US",
-  "found": "2026-12-26T17:05:01.340273+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "Visa sponsorship is available.",
-  "years": 0
  }
 ]
