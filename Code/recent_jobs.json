@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "oracle:eicl/CORP#14683",
+  "company": "Carnival Corporation",
+  "ats": "oracle",
+  "title": "Analyst, Revenue Strategy and Analytics",
+  "location": "Miami, FL, United States (US)",
+  "url": "https://eicl.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CORP/job/14683",
+  "posted": "2026-12-29T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-29T20:30:00.936734+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
   "date_only": false,
   "key": "ashby:heritage-holding#0f18d0c0-f76e-4b70-b80b-18adbe33b573",
   "company": "Heritage Holding",
