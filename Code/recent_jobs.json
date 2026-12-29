@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "ashby:heritage-holding#0f18d0c0-f76e-4b70-b80b-18adbe33b573",
+  "company": "Heritage Holding",
+  "ats": "ashby",
+  "title": "Systems Integration Analyst (Miter & Sage Intacct)",
+  "location": "St. Louis (United States)",
+  "url": "https://jobs.ashbyhq.com/heritage-holding/0f18d0c0-f76e-4b70-b80b-18adbe33b573",
+  "posted": "2026-12-29T19:45:07.872000+00:00",
+  "region": "US",
+  "found": "2026-12-29T20:00:00.363644+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": true,
   "key": "oracle:hdep/CX#9357",
   "company": "Digital Realty",
