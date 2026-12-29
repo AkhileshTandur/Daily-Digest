@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "eightfold:paypal#274922421914",
+  "company": "PayPal",
+  "ats": "eightfold",
+  "title": "Data Scientist - Payments Risk Management & Data analytics",
+  "location": "San Jose, CA, US; Chicago, IL, US",
+  "url": "https://paypal.eightfold.ai/careers/job/274922421914",
+  "posted": "2026-12-29T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-29T18:45:01.447210+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:robinhood#8521254",
   "company": "Robinhood",
   "ats": "greenhouse",
