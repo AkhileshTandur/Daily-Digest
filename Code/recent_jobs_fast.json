@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:robinhood#8521254",
+  "company": "Robinhood",
+  "ats": "greenhouse",
+  "title": "Support Engineer",
+  "location": "Menlo Park, CA",
+  "url": "https://boards.greenhouse.io/robinhood/jobs/8521254?t=gh_src=&gh_jid=8521254",
+  "posted": "2026-12-29T18:17:48+00:00",
+  "region": "US",
+  "found": "2026-12-29T18:20:00.735735+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "ashby:true-talent-solutions-partners#58098f4f-5756-4b1a-8374-8c0c555f2a22",
   "company": "True Talent Solutions Partners",
   "ats": "ashby",
