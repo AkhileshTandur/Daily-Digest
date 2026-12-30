@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:newlimit#6309965004",
+  "company": "NewLimit",
+  "ats": "greenhouse",
+  "title": "Scientific Data Engineer",
+  "location": "South San Francisco",
+  "url": "https://job-boards.greenhouse.io/newlimit/jobs/6309965004",
+  "posted": "2026-12-30T19:50:24+00:00",
+  "region": "US",
+  "found": "2026-12-30T20:00:00.695678+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:horizon3ai#17176038-68a7-458d-a5ed-17ed3b883060",
   "company": "Horizon3.ai",
   "ats": "ashby",
