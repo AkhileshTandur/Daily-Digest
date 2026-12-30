@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10639303",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Applied Scientist - Contextual Understanding, Fauna",
+  "location": "New York, New York, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10639303/applied-scientist-contextual-understanding-fauna",
+  "posted": "2026-12-30T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-30T17:50:01.158904+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "ashby:clera#60a4bbd3-9777-4312-b17d-1a402254e492",
   "company": "Clera",
@@ -945,20 +960,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 1
- },
- {
-  "date_only": false,
-  "key": "ashby:true-talent-solutions-partners#40c312f9-a501-45d3-b868-aad48600a816",
-  "company": "True Talent Solutions Partners",
-  "ats": "ashby",
-  "title": "Forward Deployed Engineer",
-  "location": "San Francisco; New York (United States)",
-  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/40c312f9-a501-45d3-b868-aad48600a816",
-  "posted": "2026-12-27T17:42:57.945000+00:00",
-  "region": "US",
-  "found": "2026-12-27T17:45:00.951731+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "Visa sponsorship is available.",
-  "years": 2
  }
 ]
