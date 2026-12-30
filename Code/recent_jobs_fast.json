@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "greenhouse:coreweave#4739270006",
+  "company": "CoreWeave",
+  "ats": "greenhouse",
+  "title": "Business Systems Engineer",
+  "location": "Dallas, TX",
+  "url": "https://coreweave.com/careers/job?4739270006&board=coreweave&gh_jid=4739270006",
+  "posted": "2026-12-30T18:20:06+00:00",
+  "region": "US",
+  "found": "2026-12-30T18:25:01.230258+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
   "date_only": true,
   "key": "amazon:amazon#10639359",
   "company": "Amazon",
