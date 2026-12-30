@@ -975,20 +975,5 @@
   "sponsorship": "yes",
   "sponsor_quote": "Visa sponsorship is available.",
   "years": 2
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#02712348-8d9a-42ec-b625-e22200df7539",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "Full-Stack Software Engineer, Reinforcement Learning",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/Clera/02712348-8d9a-42ec-b625-e22200df7539",
-  "posted": "2026-12-27T17:03:02.490000+00:00",
-  "region": "US",
-  "found": "2026-12-27T17:05:00.470976+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
