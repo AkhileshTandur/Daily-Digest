@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "eightfold:starbucks#481082255992",
+  "company": "Starbucks",
+  "ats": "eightfold",
+  "title": "logistics network analyst",
+  "location": "Seattle, WA, US",
+  "url": "https://starbucks.eightfold.ai/careers/job/481082255992",
+  "posted": "2026-12-30T17:03:17+00:00",
+  "region": "US",
+  "found": "2026-12-30T17:10:00.967903+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": true,
   "key": "oracle:eeho/CX_45001#355446",
   "company": "Oracle",
@@ -959,21 +974,6 @@
   "found": "2026-12-27T17:20:00.908269+00:00",
   "sponsorship": "unknown",
   "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "ashby:clera#f7b720bb-6605-425f-8053-a8fe1c40d187",
-  "company": "Clera",
-  "ats": "ashby",
-  "title": "Research Engineer, Privacy and Anonymization",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/Clera/f7b720bb-6605-425f-8053-a8fe1c40d187",
-  "posted": "2026-12-27T17:06:12.694000+00:00",
-  "region": "US",
-  "found": "2026-12-27T17:10:00.862723+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "Visa sponsorship is available.",
   "years": 2
  }
 ]
