@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#9a14fd93-fd38-4aef-b16a-1ab877ceb461",
+  "company": "Loop",
+  "ats": "newgrad_list",
+  "title": "AI Software Engineer New Grad",
+  "location": "Chicago, IL; SF; NYC",
+  "url": "https://ats.rippling.com/loop/jobs/a093ba53-8fd1-4b30-b44b-624e3c285e16",
+  "posted": "2026-12-30T15:25:46+00:00",
+  "region": "US",
+  "found": "2026-12-30T15:35:00.669106+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "Visa Sponsorship Loop may provide employment visa sponsorship for this role.",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#f5c212f1-da74-4519-a7fd-33be57f50fb4",
   "company": "Mujin",
   "ats": "newgrad_list",
