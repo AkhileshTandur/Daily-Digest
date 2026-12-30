@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:lyft#9003112002",
+  "company": "Lyft",
+  "ats": "greenhouse",
+  "title": "Software Engineer",
+  "location": "New York, NY",
+  "url": "https://app.careerpuck.com/job-board/lyft/job/9003112002?gh_jid=9003112002",
+  "posted": "2026-12-30T00:48:07+00:00",
+  "region": "US",
+  "found": "2026-12-30T00:50:00.611136+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#64ef8b1a-e8d3-473b-965e-817ff23e1568",
   "company": "IBM",
   "ats": "newgrad_list",
