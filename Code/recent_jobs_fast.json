@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10639359",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Dev Engineer II - AMZ10593743",
+  "location": "Portland, Oregon, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10639359/software-dev-engineer-ii-amz10593743",
+  "posted": "2026-12-30T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-30T18:20:00.973490+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
   "date_only": false,
   "key": "ashby:true-talent-solutions-partners#43ce1e0d-478d-4ea0-8f9a-567af1a81914",
   "company": "True Talent Solutions Partners",
