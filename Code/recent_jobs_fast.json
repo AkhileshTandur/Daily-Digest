@@ -1,5 +1,35 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10639512",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Development Engineer, Agent Platforms & Services",
+  "location": "New York, New York, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10639512/software-development-engineer-agent-platforms-services",
+  "posted": "2026-12-30T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-30T19:08:14.574848+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "lists:newgrad#9e547055-1ab4-4508-849b-b82ba40d4edc",
+  "company": "UT MD Anderson Cancer Center",
+  "ats": "newgrad_list",
+  "title": "Associate Cybersecurity Analyst",
+  "location": "Houston, TX",
+  "url": "https://go.vansh.nyc/2d9",
+  "posted": "2026-12-29T13:39:24+00:00",
+  "region": "US",
+  "found": "2026-12-30T19:08:14.574848+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
   "date_only": false,
   "key": "greenhouse:coreweave#4739270006",
   "company": "CoreWeave",
