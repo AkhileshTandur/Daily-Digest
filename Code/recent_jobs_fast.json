@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#485784fc-326d-478c-b4b6-bdea28c83383",
+  "company": "Together AI",
+  "ats": "newgrad_list",
+  "title": "New Grad 2027: Software Engineer",
+  "location": "San Francisco, CA",
+  "url": "https://go.vansh.nyc/2cS",
+  "posted": "2026-12-30T00:13:28+00:00",
+  "region": "US",
+  "found": "2026-12-30T00:25:00.589556+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#de42d279-b3e2-46ae-a6a7-dd89840f4eba",
   "company": "Ventura Foods",
   "ats": "newgrad_list",
