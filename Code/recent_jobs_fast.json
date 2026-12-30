@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "lists:newgrad#16e494cd-c3f9-4295-afc1-d865bbfac7e0",
+  "company": "The Jackson Laboratory",
+  "ats": "newgrad_list",
+  "title": "Associate Scientific Software Engineer",
+  "location": "Bar Harbor, ME; Farmington, CT",
+  "url": "https://thejacksonlaboratory.wd503.myworkdayjobs.com/External_JAX/job/Bar-Harbor-Maine/Associate-Scientific-Software-Engineer_JR006495",
+  "posted": "2026-12-30T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-30T19:35:00.961378+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 0
+ },
+ {
   "date_only": true,
   "key": "amazon:amazon#10639512",
   "company": "Amazon",
