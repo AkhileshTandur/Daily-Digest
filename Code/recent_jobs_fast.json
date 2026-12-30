@@ -1,5 +1,35 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10637904",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Solutions Architect II - AMZ26538.2",
+  "location": "New York, New York, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10637904/solutions-architect-ii-amz26538-2",
+  "posted": "2026-12-28T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-30T14:30:01.259754+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": true,
+  "key": "amazon:amazon#10637987",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Quality Assurance Engineer II - AMZ27724.1",
+  "location": "Bellevue, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10637987/quality-assurance-engineer-ii-amz27724-1",
+  "posted": "2026-12-28T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-30T14:30:01.259754+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "lists:newgrad#8e4eb854-b702-4698-9cd0-87b64dd00cba",
   "company": "Qualcomm",
