@@ -990,20 +990,5 @@
   "sponsor_quote": "",
   "years": null,
   "desc_unread": true
- },
- {
-  "date_only": false,
-  "key": "eightfold:starbucks#481082556515",
-  "company": "Starbucks",
-  "ats": "eightfold",
-  "title": "data engineer II, Cloud FinOps & Cost Analytics (Seattle, WA)",
-  "location": "Seattle, WA, US",
-  "url": "https://starbucks.eightfold.ai/careers/job/481082556515",
-  "posted": "2026-12-28T20:40:11+00:00",
-  "region": "US",
-  "found": "2026-12-28T21:10:01.163548+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
