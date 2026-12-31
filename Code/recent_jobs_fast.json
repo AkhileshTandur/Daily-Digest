@@ -1,6 +1,21 @@
 [
  {
   "date_only": true,
+  "key": "amazon:amazon#10639357",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Front-End Engineer II - AMZ10608668",
+  "location": "New York, New York, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10639357/front-end-engineer-ii-amz10608668",
+  "posted": "2026-12-30T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-31T19:00:00.944109+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
+  "date_only": true,
   "key": "amazon:amazon#10640266",
   "company": "Amazon",
   "ats": "amazon",
