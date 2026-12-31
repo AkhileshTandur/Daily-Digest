@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "lists:newgrad#d01c76b4-234e-46df-b428-6158d345c91d",
+  "company": "HMSA",
+  "ats": "newgrad_list",
+  "title": "Associate AI Engineer",
+  "location": "Honolulu, HI",
+  "url": "https://myjobs.adp.com/hmsacareers/cx/job-details?reqId=5001245930006",
+  "posted": "2026-12-31T23:10:33+00:00",
+  "region": "US",
+  "found": "2026-12-31T23:40:01.095684+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
+  "date_only": false,
   "key": "lists:newgrad#0f4e0eaf-020c-465c-b7e3-118e39a53384",
   "company": "Northwestern Mutual",
   "ats": "newgrad_list",
