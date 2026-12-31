@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:clera#ca1bca04-699f-4d45-9ff2-772800890a48",
+  "company": "Clera",
+  "ats": "ashby",
+  "title": "Platform Engineer (Kubernetes)",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/Clera/ca1bca04-699f-4d45-9ff2-772800890a48",
+  "posted": "2026-12-31T17:20:37.894000+00:00",
+  "region": "US",
+  "found": "2026-12-31T17:25:01.012103+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "Visa sponsorship is available.",
+  "years": 2
+ },
+ {
+  "date_only": false,
   "key": "ashby:meridianlink#45fc3e3a-475c-49d9-ab81-6468b8231eff",
   "company": "Meridianlink",
   "ats": "ashby",
