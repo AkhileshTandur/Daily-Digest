@@ -959,36 +959,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:true-talent-solutions-partners#f4c8dc92-b4f1-438f-834a-737397f9ed8e",
-  "company": "True Talent Solutions Partners",
-  "ats": "ashby",
-  "title": "AI Research Scientist, Adaptive Intelligence",
-  "location": "San Mateo (United States)",
-  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/f4c8dc92-b4f1-438f-834a-737397f9ed8e",
-  "posted": "2026-12-28T21:46:21.543000+00:00",
-  "region": "US",
-  "found": "2026-12-28T21:50:00.635489+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#5a175b12-b5ee-42b1-a705-512e4ad77c02",
-  "company": "Symbotic",
-  "ats": "newgrad_list",
-  "title": "New Grad: Software Engineer, Platform",
-  "location": "Wilmington, MA",
-  "url": "https://go.vansh.nyc/2c1",
-  "posted": "2026-12-28T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-28T21:45:01.527320+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null,
-  "desc_unread": true
  }
 ]
