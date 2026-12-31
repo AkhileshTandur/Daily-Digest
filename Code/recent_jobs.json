@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "greenhouse:caseguard#5522411008",
+  "company": "CaseGuard",
+  "ats": "greenhouse",
+  "title": "DevOps Engineer",
+  "location": "Arlington, VA",
+  "url": "https://job-boards.greenhouse.io/caseguard/jobs/5522411008",
+  "posted": "2026-12-31T21:52:05+00:00",
+  "region": "US",
+  "found": "2026-12-31T22:00:01.069603+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
   "key": "greenhouse:caseguard#5522408008",
   "company": "CaseGuard",
   "ats": "greenhouse",
