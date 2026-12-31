@@ -1,6 +1,36 @@
 [
  {
   "date_only": true,
+  "key": "amazon:amazon#10640266",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Development Engineer II - Amazon MSK, Managed Streaming Kafka (MSK)",
+  "location": "Seattle, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10640266/software-development-engineer-ii-amazon-msk-managed-streaming-kafka-msk",
+  "posted": "2026-12-31T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-31T18:55:01.232674+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
+  "date_only": false,
+  "key": "lists:newgrad#65f32e63-3002-4934-8cfa-1cfb9017ee95",
+  "company": "eGourmet Solutions",
+  "ats": "newgrad_list",
+  "title": "Junior Software Developer",
+  "location": "Kansas City, KS",
+  "url": "https://go.vansh.nyc/2dS",
+  "posted": "2026-12-30T05:44:54+00:00",
+  "region": "US",
+  "found": "2026-12-31T18:55:01.232674+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": true,
   "key": "amazon:amazon#10640257",
   "company": "Amazon",
   "ats": "amazon",
@@ -1080,20 +1110,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": true,
-  "key": "amazon:amazon#10638061",
-  "company": "Amazon",
-  "ats": "amazon",
-  "title": "Business Intel Engineer II - AMZ27163.1",
-  "location": "Bellevue, Washington, USA",
-  "url": "https://www.amazon.jobs/en/jobs/10638061/business-intel-engineer-ii-amz27163-1",
-  "posted": "2026-12-28T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-28T18:55:00.591262+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
