@@ -778,35 +778,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 1
- },
- {
-  "date_only": false,
-  "key": "greenhouse:parallel#5338688007",
-  "company": "Parallel Systems",
-  "ats": "greenhouse",
-  "title": "Software Engineer II, Real-Time Systems (Rust/C++)",
-  "location": "Los Angeles, CA",
-  "url": "https://boards.greenhouse.io/parallel/jobs/5338688007?gh_jid=5338688007",
-  "posted": "2026-12-28T18:01:27+00:00",
-  "region": "US",
-  "found": "2026-12-28T18:00:00.787201+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:boschgroup#744000169154480",
-  "company": "Robert Bosch Venture Capital",
-  "ats": "smartrecruiters",
-  "title": "AI Research Scientist - Safety",
-  "location": "Sunnyvale, CA (United States)",
-  "url": "https://jobs.smartrecruiters.com/BoschGroup/744000169154480",
-  "posted": "2026-12-28T17:56:33.096000+00:00",
-  "region": "US",
-  "found": "2026-12-28T18:00:00.787201+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
