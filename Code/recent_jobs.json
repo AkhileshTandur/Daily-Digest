@@ -1,5 +1,35 @@
 [
  {
+  "date_only": false,
+  "key": "lever:distro#9972704a-7179-406e-9e8c-2b104be1b38f",
+  "company": "Distro",
+  "ats": "lever",
+  "title": "Outside Sales Solutions Consultant",
+  "location": "Detroit, Michigan",
+  "url": "https://jobs.lever.co/distro/9972704a-7179-406e-9e8c-2b104be1b38f",
+  "posted": "2026-12-31T15:39:55.893000+00:00",
+  "region": "US",
+  "found": "2026-12-31T19:45:00.608960+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
+  "date_only": false,
+  "key": "lever:distro#00568f89-ea94-4af1-bd1c-8fe2790e22d7",
+  "company": "Distro",
+  "ats": "lever",
+  "title": "Outside Sales Solutions Consultant (Copy)",
+  "location": "Chicago, Illinois",
+  "url": "https://jobs.lever.co/distro/00568f89-ea94-4af1-bd1c-8fe2790e22d7",
+  "posted": "2026-12-31T15:34:25.695000+00:00",
+  "region": "US",
+  "found": "2026-12-31T19:45:00.608960+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
   "date_only": true,
   "key": "oracle:ebhu/CX#7060",
   "company": "Cetera Financial Group",
