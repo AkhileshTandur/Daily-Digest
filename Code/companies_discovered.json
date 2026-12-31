@@ -960,6 +960,12 @@
   "name": "Enveritas"
  },
  {
+  "ats": "ashby",
+  "slug": "epsilab",
+  "id": "ashby:epsilab",
+  "name": "Epsilab"
+ },
+ {
   "ats": "lever",
   "slug": "epsilon3",
   "id": "lever:epsilon3",
@@ -1150,6 +1156,12 @@
   "slug": "flutterflow",
   "id": "ashby:flutterflow",
   "name": "FlutterFlow"
+ },
+ {
+  "ats": "ashby",
+  "slug": "fluxcap",
+  "id": "ashby:fluxcap",
+  "name": "FluxCap"
  },
  {
   "ats": "lever",
@@ -2326,6 +2338,12 @@
   "slug": "people-ai",
   "id": "lever:people-ai",
   "name": "People.ai"
+ },
+ {
+  "ats": "ashby",
+  "slug": "perceptuallabs",
+  "id": "ashby:perceptuallabs",
+  "name": "Perceptual Labs"
  },
  {
   "ats": "ashby",
