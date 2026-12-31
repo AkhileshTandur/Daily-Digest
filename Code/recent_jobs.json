@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "oracle:ebhu/CX#7060",
+  "company": "Cetera Financial Group",
+  "ats": "oracle",
+  "title": "AI Engineer",
+  "location": "Dallas, TX, United States (US)",
+  "url": "https://ebhu.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/7060",
+  "posted": "2026-12-31T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-31T18:45:01.074138+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "smartrecruiters:wellmarkinc#744000169536154",
   "company": "Wellmark",
