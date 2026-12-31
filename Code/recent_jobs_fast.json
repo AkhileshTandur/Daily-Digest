@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10640257",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Dev Engineer II - AMZ10593785",
+  "location": "Seattle, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10640257/software-dev-engineer-ii-amz10593785",
+  "posted": "2026-12-31T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-31T18:20:00.555115+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 1
+ },
+ {
   "date_only": false,
   "key": "ashby:true-talent-solutions-partners#b872e074-cf91-4040-a132-6eba13b7f7c7",
   "company": "True Talent Solutions Partners",
