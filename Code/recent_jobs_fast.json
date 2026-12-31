@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "lists:newgrad#0f4e0eaf-020c-465c-b7e3-118e39a53384",
+  "company": "Northwestern Mutual",
+  "ats": "newgrad_list",
+  "title": "Data Engineer 1",
+  "location": "Milwaukee, WI",
+  "url": "https://northwesternmutual.wd5.myworkdayjobs.com/corporate-careers/job/Milwaukee-WI-Corporate/Data-Engineer-I_JR-46561-1",
+  "posted": "2026-12-31T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-31T20:05:00.956593+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
   "date_only": true,
   "key": "amazon:amazon#10639357",
   "company": "Amazon",
@@ -1047,21 +1062,6 @@
   "posted": "2026-12-28T19:47:45+00:00",
   "region": "US",
   "found": "2026-12-28T20:25:01.045890+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#17c22624-ef00-425d-9d92-9c5585ec7cd6",
-  "company": "Infineon Technologies",
-  "ats": "newgrad_list",
-  "title": "Graduate Digital Design Engineer",
-  "location": "San Jose, CA",
-  "url": "https://infineon.eightfold.ai/careers/job/563808972366947",
-  "posted": "2026-12-28T19:47:45+00:00",
-  "region": "US",
-  "found": "2026-12-28T20:05:00.571603+00:00",
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
