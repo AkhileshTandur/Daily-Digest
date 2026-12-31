@@ -1,5 +1,20 @@
 [
  {
+  "date_only": false,
+  "key": "lists:newgrad#3faa5516-6c48-4609-96bd-6d08fb829821",
+  "company": "Neon",
+  "ats": "newgrad_list",
+  "title": "New Grad 2027: AI FDE (Forward Deployed Engineer)",
+  "location": "San Francisco, CA; New York, NY",
+  "url": "https://go.vansh.nyc/2dN",
+  "posted": "2026-12-31T11:34:25+00:00",
+  "region": "US",
+  "found": "2026-12-31T13:25:01.094877+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": null
+ },
+ {
   "date_only": true,
   "key": "amazon:amazon#10639823",
   "company": "Amazon",
