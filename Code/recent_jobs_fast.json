@@ -1065,20 +1065,5 @@
   "sponsorship": "yes",
   "sponsor_quote": "Visa sponsorship is available.",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "smartrecruiters:syncreonconsulting#744000169135555",
-  "company": "Syncreonconsulting",
-  "ats": "smartrecruiters",
-  "title": "Research Cryptography Engineer – Post-Quantum Cryptography (PQC)",
-  "location": "New York, NY (United States)",
-  "url": "https://jobs.smartrecruiters.com/syncreonconsulting/744000169135555",
-  "posted": "2026-12-28T15:49:31.283000+00:00",
-  "region": "US",
-  "found": "2026-12-28T15:50:00.768827+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
