@@ -1065,35 +1065,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "microsoft:microsoft#1970393557138088",
-  "company": "Microsoft",
-  "ats": "microsoft",
-  "title": "Software Engineer II",
-  "location": "Redmond, WA, US",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393557138088",
-  "posted": "2026-12-28T19:39:39+00:00",
-  "region": "US",
-  "found": "2026-12-28T19:45:01.334313+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": false,
-  "key": "microsoft:microsoft#1970393557159027",
-  "company": "Microsoft",
-  "ats": "microsoft",
-  "title": "Software Engineer",
-  "location": "Redmond, WA, US",
-  "url": "https://apply.careers.microsoft.com/careers/job/1970393557159027",
-  "posted": "2026-12-28T19:30:31+00:00",
-  "region": "US",
-  "found": "2026-12-28T19:45:01.334313+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
