@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "amazon:amazon#10639823",
+  "company": "Amazon",
+  "ats": "amazon",
+  "title": "Software Development Engineer II, AWS Compliance & Security Assurance, AWS Compliance & Security Assurance",
+  "location": "Seattle, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10639823/software-development-engineer-ii-aws-compliance-security-assurance-aws-compliance-security-assurance",
+  "posted": "2026-12-31T00:00:00+00:00",
+  "region": "US",
+  "found": "2026-12-31T03:00:00.367824+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 3
+ },
+ {
   "date_only": false,
   "key": "lists:newgrad#855f20c1-b1ff-4b71-8f79-a0094f844f58",
   "company": "Agiliti",
