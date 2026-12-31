@@ -1095,35 +1095,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 2
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#e989dc62-f94f-47a8-822d-3e2b95a23e54",
-  "company": "NIKSUN",
-  "ats": "newgrad_list",
-  "title": "Junior Engineer, Product Management",
-  "location": "Princeton, NJ",
-  "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=93255b69-ce44-4514-81d7-ad6c3af766a4&jobId=9207477132141_4&requisitionId=9207477132141_4",
-  "posted": "2026-12-28T19:10:34+00:00",
-  "region": "US",
-  "found": "2026-12-28T19:35:00.587305+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
- },
- {
-  "date_only": false,
-  "key": "lists:newgrad#61fadc99-6f96-4e9f-85fa-70222348d8c9",
-  "company": "Wash U",
-  "ats": "newgrad_list",
-  "title": "Data Analyst - Nephrology",
-  "location": "Remote in USA",
-  "url": "https://wustl.wd1.myworkdayjobs.com/external/job/Remote/Data-Analyst--Part-Time-Remote----Nephrology_JR99270",
-  "posted": "2026-12-28T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-28T19:35:00.587305+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": null
  }
 ]
