@@ -899,35 +899,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": false,
-  "key": "google:google#137245359217746630",
-  "company": "Google",
-  "ats": "google",
-  "title": "Platform Customer Engineer Startups, Google Cloud",
-  "location": "500 W 2nd St, Austin, TX 78701, USA; Austin, TX, USA",
-  "url": "https://www.google.com/about/careers/applications/jobs/results/137245359217746630-platform-customer-engineer-startups-google-cloud",
-  "posted": null,
-  "region": "US",
-  "found": "2026-12-29T08:40:01.076504+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
- },
- {
-  "date_only": false,
-  "key": "google:google#74757914387980998",
-  "company": "Google",
-  "ats": "google",
-  "title": "Data Engineer, Users and Products Engineering",
-  "location": "2930 Pearl St, Boulder, CO 80301, USA; Boulder, CO, USA",
-  "url": "https://www.google.com/about/careers/applications/jobs/results/74757914387980998-data-engineer-users-and-products-engineering",
-  "posted": null,
-  "region": "US",
-  "found": "2026-12-29T08:40:01.076504+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
