@@ -688,35 +688,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": false,
-  "key": "greenhouse:allenintegratedsolutions#8244881003",
-  "company": "Allen Integrated Solutions",
-  "ats": "greenhouse",
-  "title": "Insider Threat System Analyst - Data Scientist - #977",
-  "location": "Springfield, Virginia, United States",
-  "url": "https://job-boards.greenhouse.io/allenintegratedsolutions/jobs/8244881003",
-  "posted": "2026-12-29T17:16:10+00:00",
-  "region": "US",
-  "found": "2026-12-29T17:15:00.615293+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
- },
- {
-  "date_only": false,
-  "key": "lever:orcabiosystems#a870e1cf-7da6-4c24-8666-7b81c8e2213a",
-  "company": "Orcabiosystems",
-  "ats": "lever",
-  "title": "Engineer, Computer Systems Validation (CSV)",
-  "location": "Sacramento, CA",
-  "url": "https://jobs.lever.co/orcabiosystems/a870e1cf-7da6-4c24-8666-7b81c8e2213a",
-  "posted": "2026-12-29T16:52:10.666000+00:00",
-  "region": "US",
-  "found": "2026-12-29T17:00:01.527733+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 1
  }
 ]
