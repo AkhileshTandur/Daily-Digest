@@ -854,20 +854,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "greenhouse:esri#5328146007",
-  "company": "Esri",
-  "ats": "greenhouse",
-  "title": "Python DevOps Engineer II, Security",
-  "location": "Redlands, CA",
-  "url": "https://www.esri.com/careers/5328146007?gh_jid=5328146007",
-  "posted": "2026-12-29T16:48:31+00:00",
-  "region": "US",
-  "found": "2026-12-29T16:50:00.539350+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
