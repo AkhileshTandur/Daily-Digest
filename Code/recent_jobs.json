@@ -523,35 +523,5 @@
   "sponsorship": "yes",
   "sponsor_quote": "Visa Sponsorship Available: No Minimum Requirements Combination of Education and Experience will be considered.",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:cogent-security#48394f3c-2cb6-4dd8-9b80-e0e645825702",
-  "company": "Cogent Security",
-  "ats": "ashby",
-  "title": "Product Engineer (Specular)",
-  "location": "San Francisco, CA; New York, NY (United States)",
-  "url": "https://jobs.ashbyhq.com/cogent-security/48394f3c-2cb6-4dd8-9b80-e0e645825702",
-  "posted": "2026-12-29T21:00:42.195000+00:00",
-  "region": "US",
-  "found": "2026-12-29T21:15:01.069076+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
- },
- {
-  "date_only": true,
-  "key": "oracle:eppr/CX_2#207148",
-  "company": "Northwell Health",
-  "ats": "oracle",
-  "title": "Associate Product Services & Management Analyst",
-  "location": "Lake Success, Nassau, United States (US)",
-  "url": "https://eppr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/207148",
-  "posted": "2026-12-29T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-29T21:15:01.069076+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
  }
 ]
