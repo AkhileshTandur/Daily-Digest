@@ -1,5 +1,20 @@
 [
  {
+  "date_only": true,
+  "key": "oracle:eeho/CX_45001#348052",
+  "company": "Oracle",
+  "ats": "oracle",
+  "title": "System Administrator 2-IT - Storage Engineer",
+  "location": "Lee's Summit, MO, United States (US)",
+  "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/348052",
+  "posted": "2027-01-01T00:00:00+00:00",
+  "region": "US",
+  "found": "2027-01-01T00:50:01.035592+00:00",
+  "sponsorship": "unknown",
+  "sponsor_quote": "",
+  "years": 2
+ },
+ {
   "date_only": false,
   "key": "lists:newgrad#3db7fec6-aa39-4fcf-89f6-f9784349a457",
   "company": "Medical Mutual of Ohio",
