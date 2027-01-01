@@ -884,20 +884,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": true,
-  "key": "oracle:eofe/CX_1001#84983",
-  "company": "BNY",
-  "ats": "oracle",
-  "title": "Associate, Full-Stack Engineer",
-  "location": "New York, NY, United States (US)",
-  "url": "https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/84983",
-  "posted": "2026-12-29T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-29T14:20:01.085414+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 0
  }
 ]
