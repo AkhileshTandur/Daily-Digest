@@ -1,6 +1,21 @@
 [
  {
   "date_only": false,
+  "key": "ashby:true-talent-solutions-partners#faeb3668-407e-47e7-aff5-2ef88e23a84c",
+  "company": "True Talent Solutions Partners",
+  "ats": "ashby",
+  "title": "Software Engineer, RL Environments",
+  "location": "San Francisco (United States)",
+  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/faeb3668-407e-47e7-aff5-2ef88e23a84c",
+  "posted": "2027-01-01T17:48:49.205000+00:00",
+  "region": "US",
+  "found": "2027-01-01T17:50:01.498624+00:00",
+  "sponsorship": "yes",
+  "sponsor_quote": "Visa sponsorship is available.",
+  "years": 1
+ },
+ {
+  "date_only": false,
   "key": "ashby:clera#a50d6e13-bc34-46c7-8255-0c99a106567b",
   "company": "Clera",
   "ats": "ashby",
@@ -839,20 +854,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 3
- },
- {
-  "date_only": false,
-  "key": "ashby:true-talent-solutions-partners#58098f4f-5756-4b1a-8374-8c0c555f2a22",
-  "company": "True Talent Solutions Partners",
-  "ats": "ashby",
-  "title": "Software Engineer, Marketplace",
-  "location": "San Francisco (United States)",
-  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/58098f4f-5756-4b1a-8374-8c0c555f2a22",
-  "posted": "2026-12-29T17:48:47.646000+00:00",
-  "region": "US",
-  "found": "2026-12-29T17:50:01.050780+00:00",
-  "sponsorship": "yes",
-  "sponsor_quote": "Visa sponsorship is available.",
-  "years": 2
  }
 ]
