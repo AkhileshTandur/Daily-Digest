@@ -553,20 +553,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": 0
- },
- {
-  "date_only": true,
-  "key": "oracle:ibwujb/CX_1001#11646",
-  "company": "Ralliant",
-  "ats": "oracle",
-  "title": "Test Engineering",
-  "location": "Boxborough, MA, United States (US)",
-  "url": "https://ibwujb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/11646",
-  "posted": "2026-12-29T00:00:00+00:00",
-  "region": "US",
-  "found": "2026-12-29T20:45:00.936649+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 3
  }
 ]
