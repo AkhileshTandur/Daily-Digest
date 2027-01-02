@@ -689,20 +689,5 @@
   "sponsorship": "unknown",
   "sponsor_quote": "",
   "years": null
- },
- {
-  "date_only": false,
-  "key": "greenhouse:lyft#9003096002",
-  "company": "Lyft",
-  "ats": "greenhouse",
-  "title": "Data Scientist",
-  "location": "San Francisco, CA",
-  "url": "https://app.careerpuck.com/job-board/lyft/job/9003096002?gh_jid=9003096002",
-  "posted": "2026-12-30T00:25:40+00:00",
-  "region": "US",
-  "found": "2026-12-30T00:30:01.410655+00:00",
-  "sponsorship": "unknown",
-  "sponsor_quote": "",
-  "years": 2
  }
 ]
